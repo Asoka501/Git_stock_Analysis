@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JP Sector & NISA High-Dividend Quant Lab | TOPIX-17 期間別分析 & 高配当ウォッチ</title>
+  <title>日本株セクター＆NISA高配当 分析ラボ | 業種別パターン & 高配当ウォッチ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="./data/processed/web_payload.js"></script>
@@ -41,6 +41,10 @@
     .num {
       font-family: "JetBrains Mono", monospace;
       font-variant-numeric: tabular-nums;
+    }
+    .term-help {
+      border-bottom: 1px dotted #64748b;
+      cursor: help;
     }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #090d16; }
@@ -91,23 +95,26 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">JP Sector &amp; NISA Quant Lab</h1>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">TOPIX-17 + NISA高配当7選</span>
-              <span id="hdrUpdatedBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">月次自動更新</span>
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">日本株セクター＆NISA高配当 分析ラボ</h1>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">東証17業種 + NISA高配当7選</span>
+              <span id="hdrUpdatedBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">毎月1日自動更新</span>
             </div>
             <p id="hdrPeriodText" class="text-xs text-slate-400">読み込み中...</p>
           </div>
         </div>
 
-        <!-- グローバル期間切替 + リンク -->
+        <!-- グローバル期間切替 + 用語ガイド + リンク -->
         <div class="flex items-center gap-2 flex-wrap">
-          <div class="inline-flex items-center rounded-lg bg-quantCard p-1 border border-quantBorder" title="タブ1〜4の分析期間を切り替え">
-            <span class="text-[11px] text-slate-400 px-2 hidden sm:inline">分析期間:</span>
+          <div class="inline-flex items-center rounded-lg bg-quantCard p-1 border border-quantBorder" title="タブ1〜4の集計期間をまとめて切り替えます">
+            <span class="text-[11px] text-slate-400 px-2 hidden sm:inline">集計期間:</span>
             <button data-win="all" class="win-btn active px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 border border-transparent transition">全期間</button>
             <button data-win="5y" class="win-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 border border-transparent transition">直近5年</button>
             <button data-win="3y" class="win-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 border border-transparent transition">直近3年</button>
           </div>
-          <a href="./reports/jp_sector_qlib_report.html" class="px-2.5 py-1.5 rounded-md bg-quantCard border border-quantBorder text-xs font-mono text-slate-200 hover:border-emerald-500/50 transition">
+          <button id="glossaryToggleBtn" class="px-2.5 py-1.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-xs font-medium text-amber-200 hover:bg-amber-500/25 transition">
+            ❓ 見方・用語ガイド
+          </button>
+          <a href="./reports/jp_sector_qlib_report.html" class="px-2.5 py-1.5 rounded-md bg-quantCard border border-quantBorder text-xs text-slate-200 hover:border-emerald-500/50 transition">
             📄 静的レポート
           </a>
           <a id="repoHeaderLink" href="#" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-md bg-quantCard border border-quantBorder text-xs font-mono text-slate-200 hover:border-blue-500/50 transition">
@@ -116,32 +123,68 @@
         </div>
       </div>
 
-      <!-- タブナビゲーション (全7タブ) -->
+      <!-- タブナビゲーション (全7タブ・直感日本語) -->
       <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1" aria-label="Analysis Sections">
         <button data-tab="summary" class="tab-btn active shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
-          1. 総合サマリー
+          1. 結論まとめ
         </button>
         <button data-tab="monthly" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
-          2. 月別折れ線 &amp; ヒートマップ
+          2. 月ごとの上がりやすさ
         </button>
         <button data-tab="calendar" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
-          3. Sell in May &amp; 需給
+          3. 冬と夏・決算月・曜日のクセ
         </button>
         <button data-tab="riskreturn" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
-          4. リスク・リターン (3年/5年比較)
+          4. 業種別の成績比較 (3年/5年)
         </button>
         <button data-tab="backtest" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
-          5. バックテスト &amp; LightGBM
+          5. 自動売買ルール &amp; AI予測検証
         </button>
         <button data-tab="nisa" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-950/30 text-xs sm:text-sm font-semibold text-emerald-200 hover:text-white hover:border-emerald-400 transition">
           6. 💰 NISA高配当ウォッチ
         </button>
         <button data-tab="assets" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
-          7. 画像 &amp; データ一覧
+          7. グラフ画像 &amp; 元データ
         </button>
       </nav>
     </div>
   </header>
+
+  <!-- 折りたたみ式：30秒でわかる見方・用語ガイド -->
+  <div id="glossaryDrawer" class="hidden border-b border-amber-500/30 bg-slate-900/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-amber-300">❓ 30秒でわかる画面の見方・用語ガイド</h2>
+        <button id="glossaryCloseBtn" class="text-xs text-slate-400 hover:text-white">閉じる ✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-quantCard border border-quantBorder">
+          <div class="font-bold text-emerald-300">年率リターン（年平均の増え方）</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">配当金も再投資した場合、1年あたり平均何%増えたか。たとえば年率+20%なら約3.8年で資産が2倍になるペースです。</p>
+        </div>
+        <div class="p-3 rounded-lg bg-quantCard border border-quantBorder">
+          <div class="font-bold text-blue-300">効率スコア（シャープレシオ）</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">「値動きの怖さ（ブレ幅）」に対してどれだけ効率よく増えたかの点数。<strong class="text-white">1.0以上ならかなり優秀</strong>、0.5前後が普通です。</p>
+        </div>
+        <div class="p-3 rounded-lg bg-quantCard border border-quantBorder">
+          <div class="font-bold text-rose-300">最大下落幅（高値からの落ち込み）</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">一番高いところから一時的に最大何%下がったか。-10%以内ならかなり底堅く、-30%超は暴落時の揺れが大きい業種です。</p>
+        </div>
+        <div class="p-3 rounded-lg bg-quantCard border border-quantBorder">
+          <div class="font-bold text-cyan-300">市場平均(TOPIX)との勝ち負け差</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">日本株全体の平均(TOPIX)と比べて何%勝ったか・負けたか。プラスならその月は日本株全体より強く、マイナスなら出遅れです。</p>
+        </div>
+        <div class="p-3 rounded-lg bg-quantCard border border-quantBorder">
+          <div class="font-bold text-amber-300">100万円投資イメージ（累積推移）</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">スタート時に100万円を投資したとして、毎月の成績を積み上げると最終的にいくらになるかを見たグラフです。</p>
+        </div>
+        <div class="p-3 rounded-lg bg-quantCard border border-quantBorder">
+          <div class="font-bold text-purple-300">AI予測（未来データなし検証）</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">過去の株価パターンだけをAIに学習させ、「未来の答えを一切見せずに」翌月の強い業種を当てられるかテストした結果です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- メインコンテンツ -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -149,22 +192,22 @@
     <div id="errorBanner" class="hidden rounded-xl bg-rose-950/60 border border-rose-500/40 p-4 text-sm text-rose-200"></div>
 
     <!-- =========================================================
-         TAB 1: 総合サマリー & 発見
+         TAB 1: 結論まとめ
     ========================================================== -->
     <section id="tab-summary" class="tab-panel space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 bg-quantCard/70 border border-quantBorder rounded-xl px-4 py-2.5 text-xs">
         <div class="text-slate-300">
-          表示中の分析ウィンドウ: <strong id="activeWinBadge" class="text-emerald-400 font-mono">全期間</strong>
+          表示中の期間: <strong id="activeWinBadge" class="text-emerald-400">全期間</strong>
           <span id="activeWinRange" class="text-slate-400 font-mono ml-2"></span>
         </div>
-        <div class="text-slate-400">右上の「全期間 / 直近5年 / 直近3年」でタブ1〜4の数値を連動切替できます</div>
+        <div class="text-slate-400">右上の「全期間 / 直近5年 / 直近3年」を押すと、タブ1〜4の数字とグラフがすべて連動して切り替わります</div>
       </div>
 
       <!-- KPI カード 4枚 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 relative overflow-hidden">
           <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-500/10 rounded-bl-full"></div>
-          <p class="text-xs font-medium text-slate-400">選択期間 首位セクター (CAGR / Sharpe)</p>
+          <p class="text-xs font-medium text-slate-400">この期間で最も優秀だった業種</p>
           <p id="kpiTopSecVal" class="mt-2 text-2xl font-bold text-emerald-400 num">--%</p>
           <p id="kpiTopSecSub" class="mt-1 text-xs text-slate-300">--</p>
           <p id="kpiTopSecRef" class="mt-0.5 text-[11px] text-slate-500">--</p>
@@ -172,15 +215,15 @@
 
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 relative overflow-hidden">
           <div class="absolute top-0 right-0 w-20 h-20 bg-blue-500/10 rounded-bl-full"></div>
-          <p class="text-xs font-medium text-slate-400">最強の季節性エッジ (冬 vs 夏)</p>
+          <p class="text-xs font-medium text-slate-400">冬と夏の季節差が最も大きい業種</p>
           <p id="kpiSimVal" class="mt-2 text-2xl font-bold text-blue-400 num">--%</p>
           <p id="kpiSimSub" class="mt-1 text-xs text-slate-300">--</p>
-          <p class="mt-0.5 text-[11px] text-slate-500">冬相場(11〜4月) vs 夏相場(5〜10月)</p>
+          <p class="mt-0.5 text-[11px] text-slate-500">冬(11〜4月)と夏(5〜10月)の月平均差</p>
         </div>
 
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 relative overflow-hidden">
           <div class="absolute top-0 right-0 w-20 h-20 bg-amber-500/10 rounded-bl-full"></div>
-          <p class="text-xs font-medium text-slate-400">NISA高配当 首位 (直近5年 円建て)</p>
+          <p class="text-xs font-medium text-slate-400">NISA高配当 成績1位（直近5年・円建て）</p>
           <p id="kpiNisaTopVal" class="mt-2 text-2xl font-bold text-amber-400 num">--%</p>
           <p id="kpiNisaTopSub" class="mt-1 text-xs text-slate-300">--</p>
           <p id="kpiNisaTopRef" class="mt-0.5 text-[11px] text-slate-500">--</p>
@@ -188,35 +231,35 @@
 
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 relative overflow-hidden">
           <div class="absolute top-0 right-0 w-20 h-20 bg-rose-500/10 rounded-bl-full"></div>
-          <p class="text-xs font-medium text-slate-400">最優秀ルール戦略 / Qlib LightGBM</p>
+          <p class="text-xs font-medium text-slate-400">自動ルール1位 / AI予測テスト結果</p>
           <p id="kpiLowVolVal" class="mt-2 text-2xl font-bold text-cyan-400 num">--</p>
-          <p id="kpiLowVolSub" class="mt-1 text-xs text-slate-300">低ボラティリティ (60日Vol下位3)</p>
-          <p id="kpiLgbmVal" class="mt-0.5 text-[11px] text-rose-400 num">LightGBM OOS Rank IC --</p>
+          <p id="kpiLowVolSub" class="mt-1 text-xs text-slate-300">値動きが安定した3業種を選ぶ戦略</p>
+          <p id="kpiLgbmVal" class="mt-0.5 text-[11px] text-rose-400">AI翌月予測の的中度: --</p>
         </div>
       </div>
 
-      <!-- 4つの確定的結論 -->
+      <!-- 4つの結論カード -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">発見 ① 期間シフト</span>
-            <h2 class="text-base font-bold text-white">直近3年・5年は「金融・高配当・バリュー」へ主役交代</h2>
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">結論 ① 直近の主役</span>
+            <h2 class="text-base font-bold text-white">直近3〜5年は「高配当・銀行・金融・商社」が主役に交代</h2>
           </div>
           <p class="text-sm text-slate-300 leading-relaxed">
-            全期間（2008〜）では情報通信・食品・小売の安定感が上位でしたが、直近5年・直近3年では日銀の金利正常化と東証PBR改善要請により、<strong class="text-emerald-300">日経高配当50 (1489)・銀行 (1631)・金融(除く銀行) (1632)・商社 (1629)</strong>がシャープレシオ 1.5〜2.1 超で圧倒的上位へ浮上しています。
+            約18年の全期間では情報通信・食品・小売の安定感が目立ちましたが、直近3〜5年では金利上昇や株主還元強化の流れで、<strong class="text-emerald-300">日経高配当50 (1489)・銀行・金融・商社</strong>が効率スコア1.5〜2.1超の圧倒的トップに立っています。
           </p>
           <button onclick="switchTab('riskreturn')" class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">
-            全期間 vs 5年 vs 3年 比較を見る →
+            全期間・5年・3年の順位変化を見る →
           </button>
         </div>
 
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 text-xs font-bold rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">発見 ② NISA高配当</span>
-            <h2 class="text-base font-bold text-white">Tracers日経高配当50 × 楽天SCHD の日米補完</h2>
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">結論 ② NISA高配当</span>
+            <h2 class="text-base font-bold text-white">「日経高配当50」×「米国SCHD」の日米ペアが低コストで堅調</h2>
           </div>
           <p class="text-sm text-slate-300 leading-relaxed">
-            <strong class="text-blue-300">日経高配当50 (1489/Tracers)</strong>は直近5年 CAGR 31.4%・MaxDD -8.62% と株価・分配の両面で突出。一方、<strong class="text-blue-300">米国SCHD円換算</strong>は利回り3.19%・3年増配率+6.05%・直近3年円建てCAGR 18.8%と堅調で、奇数月分配(Tracers)＋2・5・8・11月分配(楽天SCHD)の組み合わせが極めて低コストです。
+            <strong class="text-blue-300">Tracers 日経高配当50 (1489連動)</strong>は直近5年で年率+31.4%・最大下落-8.6%と極めて堅調。これに<strong class="text-blue-300">楽天SCHD (米国高配当・円換算)</strong>の利回り3.19%・増配率+6.1%を組み合わせると、年8回分配を受け取りつつ日米分散できます。
           </p>
           <button onclick="switchTab('nisa')" class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300 transition">
             NISA高配当ウォッチを開く →
@@ -225,27 +268,27 @@
 
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">発見 ③ 季節性と過学習</span>
-            <h2 class="text-base font-bold text-white">単月聖杯はゼロだが、半期(冬vs夏)には構造差</h2>
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">結論 ③ 季節のクセ</span>
+            <h2 class="text-base font-bold text-white">「特定の1ヶ月だけ絶対勝てる」はなし。ただし冬と夏の差は明確</h2>
           </div>
           <p class="text-sm text-slate-300 leading-relaxed">
-            17業種×12ヶ月（204通り）に多重検定FDR補正をかけると有意残存は <strong id="fdrZeroText" class="text-white">0件</strong>。一方、冬相場(11〜4月) vs 夏相場(5〜10月)では鉄鋼・機械・素材化学で統計的有意差があり、月初・月末効果(TOM)は日本株ETFでは逆効果として棄却されました。
+            17業種×12ヶ月（204通り）から「たまたま当たり」を厳格に除外すると確実な単月パターンは <strong id="fdrZeroText" class="text-white">0件</strong>。一方、冬(11〜4月) vs 夏(5〜10月)の半年単位では鉄鋼・機械・素材化学で明確な冬高・夏安の差が出ています。
           </p>
           <button onclick="switchTab('monthly')" class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-400 hover:text-amber-300 transition">
-            月別折れ線グラフ＆ヒートマップを見る →
+            月ごとの上がりやすさグラフを見る →
           </button>
         </div>
 
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 text-xs font-bold rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">発見 ④ Qlib運用の結論</span>
-            <h2 class="text-base font-bold text-white">低ボラ防衛が有効・LightGBMは個別株イベント向き</h2>
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">結論 ④ 自動ルール vs AI予測</span>
+            <h2 class="text-base font-bold text-white">「値動きの安定した業種選び」は有効。AIの短期予想は難しい</h2>
           </div>
           <p class="text-sm text-slate-300 leading-relaxed">
-            60日低ボラティリティ上位3セクター戦略は MaxDD -23.94%・Sharpe 0.78 でTOPIXを上回る防衛力を発揮。一方、17銘柄ETF×テクニカル因子のみの LightGBM は OOS Rank IC +0.0083 にとどまり、今後は個別株×TDnet優待/決算イベント因子への拡張が本命です。
+            直近3ヶ月の値動きが穏やかな3業種を持つ単純ルールは、最大下落を -23.9% に抑え効率スコアで市場平均を上回りました。逆に、株価の形だけで翌月の順位を当てるAI予測は的中度が低く、過信は禁物という検証結果です。
           </p>
           <button onclick="switchTab('backtest')" class="inline-flex items-center gap-1.5 text-xs font-medium text-rose-400 hover:text-rose-300 transition">
-            バックテスト &amp; LightGBM 詳細を見る →
+            自動売買ルール &amp; AI検証結果を見る →
           </button>
         </div>
       </div>
@@ -254,15 +297,15 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rounded-xl bg-gradient-to-r from-emerald-950/60 via-quantCard to-blue-950/60 border border-emerald-500/30 p-5 flex items-center justify-between gap-4">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-white">月別セクター推移折れ線 (全期間 / 5年 / 3年)</h3>
-            <p class="text-xs text-slate-300 mt-1">単月・年間累積・対TOPIX超過を3期間で切替比較。</p>
+            <h3 class="text-sm sm:text-base font-bold text-white">月ごとの上がりやすさ折れ線グラフ</h3>
+            <p class="text-xs text-slate-300 mt-1">単月の平均・1年の100万円推移・市場平均との差を3期間で比較。</p>
           </div>
           <button onclick="switchTab('monthly')" class="shrink-0 px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">開く →</button>
         </div>
         <div class="rounded-xl bg-gradient-to-r from-blue-950/60 via-quantCard to-purple-950/60 border border-blue-500/30 p-5 flex items-center justify-between gap-4">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-white">💰 NISA高配当ウォッチ (毎月自動更新)</h3>
-            <p class="text-xs text-slate-300 mt-1">Tracers日経高配当50 / 楽天SCHD / VYM / DGRO / 1478 / 1651 / 2564。</p>
+            <h3 class="text-sm sm:text-base font-bold text-white">💰 NISA高配当ウォッチ (毎月1日自動更新)</h3>
+            <p class="text-xs text-slate-300 mt-1">日経高配当50 / 米国SCHD / VYM / DGRO / 1478 / 1651 / 2564。</p>
           </div>
           <button onclick="switchTab('nisa')" class="shrink-0 px-3.5 py-2 rounded-lg bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold text-xs transition">開く →</button>
         </div>
@@ -270,34 +313,34 @@
     </section>
 
     <!-- =========================================================
-         TAB 2: 月別セクター折れ線 & ヒートマップ
+         TAB 2: 月ごとの上がりやすさ
     ========================================================== -->
     <section id="tab-monthly" class="tab-panel hidden space-y-6">
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2 flex-wrap">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              月別セクターパフォーマンス折れ線グラフ <span id="monthlyWinTag" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">全期間</span>
+              月ごとの業種別パフォーマンス推移 <span id="monthlyWinTag" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">全期間</span>
             </h2>
             <p id="monthlyChartDesc" class="text-xs sm:text-sm text-slate-400 mt-1">
-              各月の平均リターン (%) をセクター別に比較。白い太破線はベンチマーク TOPIX (1306)。
+              各月の平均リターン (%) を業種ごとに比較。白い太破線が日本株全体の平均 (TOPIX) です。
             </p>
           </div>
-          <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder self-start">
-            <button data-mode="single" class="mode-btn active px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition">単月平均 (%)</button>
-            <button data-mode="cumulative" class="mode-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition">年間累積 (起点=100)</button>
-            <button data-mode="excess" class="mode-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition">対TOPIX超過 (%)</button>
+          <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder self-start flex-wrap">
+            <button data-mode="single" class="mode-btn active px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition" title="1月〜12月それぞれの月平均リターン(%)">単月の平均 (%)</button>
+            <button data-mode="cumulative" class="mode-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition" title="年始に100万円投資したと仮定し、各月の平均騰落率を12月まで積み上げた推移">1年の推移 (100万円換算)</button>
+            <button data-mode="excess" class="mode-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition" title="日本株全体(TOPIX)と比べて何%勝ったか・負けたかの差">市場平均との差 (%)</button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-400 mr-1">プリセット:</span>
-          <button data-preset="major" class="preset-btn active px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">主要比較 (商社・電機・情報通信・銀行 + TOPIX)</button>
-          <button data-preset="defensive" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">ディフェンシブ (食品・小売・医薬・電力ガス + TOPIX)</button>
-          <button data-preset="cyclical" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">景気敏感 (機械・鉄鋼・エネ・銀行・不動産 + TOPIX)</button>
-          <button data-preset="reproducible" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">注目上位 (小売・食品・商社・鉄鋼 + TOPIX)</button>
-          <button data-preset="all" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">全17セクター</button>
+          <span class="text-xs font-semibold text-slate-400 mr-1">かんたん選択:</span>
+          <button data-preset="major" class="preset-btn active px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">主要4業種 (商社・電機・情報通信・銀行)</button>
+          <button data-preset="defensive" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">守りの業種 (食品・小売・医薬・電力ガス)</button>
+          <button data-preset="cyclical" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">景気に連動 (機械・鉄鋼・エネ・銀行・不動産)</button>
+          <button data-preset="reproducible" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">季節のクセが強い4業種 (小売・食品・商社・鉄鋼)</button>
+          <button data-preset="all" class="preset-btn px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">全17業種すべて</button>
         </div>
 
         <div class="relative w-full h-[420px] sm:h-[460px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
@@ -306,7 +349,7 @@
 
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400">個別セクター ON / OFF 切替（クリックで自由に重ね合わせ）:</span>
+            <span class="text-xs font-semibold text-slate-400">表示する業種を自由にON / OFF:</span>
             <button id="clearSectorsBtn" class="text-xs text-slate-400 hover:text-rose-400 transition">すべて解除 (TOPIXのみ)</button>
           </div>
           <div id="sectorToggleChips" class="flex flex-wrap gap-2"></div>
@@ -316,12 +359,12 @@
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-white">全17セクター × 12ヶ月 ヒートマップ</h2>
-            <p class="text-xs text-slate-400 mt-0.5">選択中の期間（全期間 / 5年 / 3年）に応じて自動切替されます。</p>
+            <h2 class="text-base sm:text-lg font-bold text-white">全17業種 × 12ヶ月 色分け早見表（ヒートマップ）</h2>
+            <p class="text-xs text-slate-400 mt-0.5">緑色が濃いほど上がりやすい月、赤色が濃いほど下がりやすい月です。</p>
           </div>
           <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder self-start">
-            <button id="hmModeAbs" class="px-3 py-1.5 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition">絶対リターン (%)</button>
-            <button id="hmModeEx" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">対TOPIX超過 (%)</button>
+            <button id="hmModeAbs" class="px-3 py-1.5 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition">通常の騰落率 (%)</button>
+            <button id="hmModeEx" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">市場平均(TOPIX)との差 (%)</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -331,20 +374,20 @@
 
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h2 id="robustSectionTitle" class="text-base sm:text-lg font-bold text-white">再現性・高勝率 注目ペア</h2>
-          <p id="robustSectionDesc" class="text-xs text-slate-400 mt-0.5">選択期間に応じた強い月・弱い月ペアを自動抽出。</p>
+          <h2 id="robustSectionTitle" class="text-base sm:text-lg font-bold text-white">安定して強い月・弱い月の組み合わせ</h2>
+          <p id="robustSectionDesc" class="text-xs text-slate-400 mt-0.5">過去の期間を分けても傾向が崩れにくい注目ペアを自動抽出。</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="rounded-lg bg-quantBg border border-emerald-500/30 p-4 space-y-2.5">
-            <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">絶対リターン強</h3>
+            <h3 class="text-xs font-bold text-emerald-400">単純に上がりやすい月・業種</h3>
             <ul id="robustPosList" class="space-y-2 text-xs"></ul>
           </div>
           <div class="rounded-lg bg-quantBg border border-blue-500/30 p-4 space-y-2.5">
-            <h3 class="text-xs font-bold text-blue-400 uppercase tracking-wider">対TOPIX超過強</h3>
+            <h3 class="text-xs font-bold text-blue-400">市場平均(TOPIX)に勝ちやすい月</h3>
             <ul id="robustExPosList" class="space-y-2 text-xs"></ul>
           </div>
           <div class="rounded-lg bg-quantBg border border-rose-500/30 p-4 space-y-2.5">
-            <h3 class="text-xs font-bold text-rose-400 uppercase tracking-wider">対TOPIX超過弱 (回避対象)</h3>
+            <h3 class="text-xs font-bold text-rose-400">市場平均(TOPIX)に負けやすい月</h3>
             <ul id="robustExNegList" class="space-y-2 text-xs"></ul>
           </div>
         </div>
@@ -352,13 +395,13 @@
     </section>
 
     <!-- =========================================================
-         TAB 3: Sell in May & 需給カレンダー
+         TAB 3: 冬と夏・決算月・曜日のクセ
     ========================================================== -->
     <section id="tab-calendar" class="tab-panel hidden space-y-6">
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">Sell in May 検証：冬相場 (11〜4月) vs 夏相場 (5〜10月) <span id="calWinTag" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 ml-1">全期間</span></h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">冬−夏の格差が大きい順に整列。★印は統計的有意 (p &lt; 0.05)。</p>
+          <h2 class="text-base sm:text-lg font-bold text-white">「5月に売れ」格言の検証：冬相場 (11〜4月) vs 夏相場 (5〜10月) <span id="calWinTag" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 ml-1">全期間</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">冬と夏の差が大きい順に並べています。★印は「偶然とは言いにくい統計的な差」がある業種です。</p>
         </div>
         <div class="relative w-full h-[440px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
           <canvas id="sellInMayChart"></canvas>
@@ -368,19 +411,19 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
           <div>
-            <h2 class="text-base font-bold text-white">3月・9月 決算月の権利取り vs 権利落ち (月末3営業日)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">選択中の期間に応じて集計が切り替わります。</p>
+            <h2 class="text-base font-bold text-white">3月・9月 決算月の「配当取り（前半）」vs「権利落ち（月末3日）」</h2>
+            <p class="text-xs text-slate-400 mt-0.5">配当権利日までの前半と、月末3営業日の平均値動きを比較。</p>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-left">
               <thead class="text-slate-400 border-b border-quantBorder">
                 <tr>
                   <th class="py-2 pr-2">対象月</th>
-                  <th class="py-2 px-2">セクター</th>
-                  <th class="py-2 px-2 text-right">前半〜権利付</th>
-                  <th class="py-2 px-2 text-right">前半勝率</th>
-                  <th class="py-2 px-2 text-right">月末3営業日</th>
-                  <th class="py-2 pl-2 text-right">月末勝率</th>
+                  <th class="py-2 px-2">業種</th>
+                  <th class="py-2 px-2 text-right">前半の平均</th>
+                  <th class="py-2 px-2 text-right">前半の勝率</th>
+                  <th class="py-2 px-2 text-right">月末3日の平均</th>
+                  <th class="py-2 pl-2 text-right">月末の勝率</th>
                 </tr>
               </thead>
               <tbody id="dividendTableBody" class="divide-y divide-quantBorder/60"></tbody>
@@ -391,8 +434,8 @@
         <div class="space-y-6">
           <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
             <div>
-              <h2 class="text-base font-bold text-white">曜日効果 (TOPIX 1306 日次平均 bps)</h2>
-              <p class="text-xs text-slate-400 mt-0.5">緑バーは p &lt; 0.05 の統計的有意曜日。</p>
+              <h2 class="text-base font-bold text-white">曜日ごとの上がりやすさ（TOPIX 1日あたり平均 %）</h2>
+              <p class="text-xs text-slate-400 mt-0.5">緑色のバーは統計的に明確なプラス傾向が出ている曜日です。</p>
             </div>
             <div class="relative w-full h-[220px]">
               <canvas id="weekdayChart"></canvas>
@@ -400,11 +443,11 @@
           </div>
 
           <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold text-white">月初・月末効果 (Turn of Month) 検証</h2>
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h2 class="text-base font-bold text-white">「月末・月初は上がりやすい説」の検証</h2>
               <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">日本株ETFでは逆傾向</span>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">月末2営業日〜月初3営業日 (TOM) vs その他営業日の日次リターン差。</p>
+            <p class="text-xs text-slate-300 leading-relaxed">月末2営業日〜月初3営業日の1日平均リターンと、それ以外の営業日の差を比較（米国株で有名な説ですが、日本株ETFでは逆に弱め）。</p>
             <div id="tomCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs"></div>
           </div>
         </div>
@@ -412,13 +455,13 @@
     </section>
 
     <!-- =========================================================
-         TAB 4: リスク・リターン & 3年/5年/全期間比較
+         TAB 4: 業種別の成績比較 (全期間 / 5年 / 3年)
     ========================================================== -->
     <section id="tab-riskreturn" class="tab-panel hidden space-y-6">
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">セクター別 期間シフト比較：全期間 vs 直近5年 vs 直近3年 (年率CAGR %)</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">直近3年CAGRが高い順に配列。長期停滞していた銀行・金融・電力ガス・商社の急伸が一目でわかります。</p>
+          <h2 class="text-base sm:text-lg font-bold text-white">最近の主役交代を見る：全期間 vs 直近5年 vs 直近3年（年率リターン %）</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">直近3年の成績が良い順に並べています。長期では控えめだった銀行・金融・商社の急浮上が一目でわかります。</p>
         </div>
         <div class="relative w-full h-[460px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
           <canvas id="periodCompChart"></canvas>
@@ -427,8 +470,8 @@
 
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">全21銘柄 リスク × リターン マップ <span id="rrWinTag" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 ml-1">全期間</span></h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">左上に行くほど「低リスク・高リターン（高シャープレシオ）」。</p>
+          <h2 class="text-base sm:text-lg font-bold text-white">全21銘柄の「増えやすさ × 値動きの荒さ」分布図 <span id="rrWinTag" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 ml-1">全期間</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1"><strong>左上にある銘柄ほど優秀</strong>（値動きが落ち着いているのに、しっかり増えている）。</p>
         </div>
         <div class="relative w-full h-[420px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
           <canvas id="riskReturnScatter"></canvas>
@@ -437,23 +480,23 @@
 
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">全21銘柄 パフォーマンス一覧 (ヘッダクリックでソート可能)</h2>
-          <p id="overviewPeriodSub" class="text-xs text-slate-400 mt-0.5">配当再投資トータルリターン</p>
+          <h2 class="text-base sm:text-lg font-bold text-white">全21銘柄 成績一覧表（見出しクリックで並び替え）</h2>
+          <p id="overviewPeriodSub" class="text-xs text-slate-400 mt-0.5">配当金を含めたトータル成績</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
             <thead class="text-slate-400 border-b border-quantBorder select-none">
               <tr>
                 <th class="py-2.5 px-2">コード</th>
-                <th class="py-2.5 px-2">銘柄・セクター</th>
-                <th class="py-2.5 px-2">分類</th>
-                <th data-sort="CAGR(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right">CAGR (%) ↕</th>
-                <th data-sort="Vol(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right">Vol (%) ↕</th>
-                <th data-sort="Sharpe" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right text-emerald-400">Sharpe ↕</th>
-                <th data-sort="Sortino" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right">Sortino ↕</th>
-                <th data-sort="MaxDD(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right">MaxDD (%) ↕</th>
-                <th data-sort="WinRate(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right">勝率 (%) ↕</th>
-                <th data-sort="Beta_TOPIX" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right">対TOPIX β ↕</th>
+                <th class="py-2.5 px-2">銘柄・業種名</th>
+                <th class="py-2.5 px-2">タイプ</th>
+                <th data-sort="CAGR(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right" title="配当再投資を含めた1年あたり平均リターン (CAGR)">年率リターン ↕</th>
+                <th data-sort="Vol(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right" title="年間の価格ブレ幅 (ボラティリティ)。小さいほど安定">値動きの荒さ ↕</th>
+                <th data-sort="Sharpe" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right text-emerald-400" title="リスクに対する増え方の効率 (シャープレシオ)。1.0超なら優秀">効率スコア ↕</th>
+                <th data-sort="Sortino" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right" title="下落時のブレだけを考慮した効率スコア (ソルティノレシオ)">下落耐性 ↕</th>
+                <th data-sort="MaxDD(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right" title="高値から一時的に最大何%下がったか (最大ドローダウン)">最大下落幅 ↕</th>
+                <th data-sort="WinRate(%)" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right" title="月単位でプラスになった割合">月間勝率 ↕</th>
+                <th data-sort="Beta_TOPIX" class="sort-th cursor-pointer hover:text-white py-2.5 px-2 text-right" title="TOPIXが1%動いたときに平均何%動くか (β値)">市場連動度 ↕</th>
               </tr>
             </thead>
             <tbody id="overviewTableBody" class="divide-y divide-quantBorder/60"></tbody>
@@ -463,18 +506,18 @@
     </section>
 
     <!-- =========================================================
-         TAB 5: 戦略バックテスト & Qlib LightGBM
+         TAB 5: 自動売買ルール & AI予測検証
     ========================================================== -->
     <section id="tab-backtest" class="tab-panel hidden space-y-6">
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-white">ルールベース戦略 累積リターン推移 (開始=100)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">片道取引コスト 0.1% 控除済。季節ローテーションと低ボラティリティが安定推移。</p>
+            <h2 class="text-base sm:text-lg font-bold text-white">毎月自動で業種を入れ替えた場合の資産推移（100万円スタート想定）</h2>
+            <p class="text-xs text-slate-400 mt-0.5">入替時の売買コスト（片道0.1%）を差し引いた現実的なシミュレーション結果。</p>
           </div>
           <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder self-start">
-            <button id="scaleLinearBtn" class="px-3 py-1.5 rounded-md text-xs font-bold bg-blue-500 text-slate-950 transition">線形スケール</button>
-            <button id="scaleLogBtn" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">対数スケール</button>
+            <button id="scaleLinearBtn" class="px-3 py-1.5 rounded-md text-xs font-bold bg-blue-500 text-slate-950 transition">通常表示</button>
+            <button id="scaleLogBtn" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">倍率表示（対数）</button>
           </div>
         </div>
         <div class="relative w-full h-[420px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
@@ -485,15 +528,15 @@
           <table class="w-full text-xs text-left">
             <thead class="text-slate-400 border-b border-quantBorder">
               <tr>
-                <th class="py-2 pr-2">戦略名</th>
-                <th class="py-2 px-2 text-right">CAGR</th>
-                <th class="py-2 px-2 text-right">対TOPIX</th>
-                <th class="py-2 px-2 text-right">Vol</th>
-                <th class="py-2 px-2 text-right">Sharpe</th>
-                <th class="py-2 px-2 text-right">Sortino</th>
-                <th class="py-2 px-2 text-right">MaxDD</th>
-                <th class="py-2 px-2 text-right">勝率</th>
-                <th class="py-2 pl-2 text-right">月回転率</th>
+                <th class="py-2 pr-2">運用ルール</th>
+                <th class="py-2 px-2 text-right" title="年平均リターン (CAGR)">年率リターン</th>
+                <th class="py-2 px-2 text-right" title="TOPIXに毎年平均で何%勝ったか・負けたか">市場平均との差</th>
+                <th class="py-2 px-2 text-right" title="年間の値動きの荒さ (Vol)">値動きの荒さ</th>
+                <th class="py-2 px-2 text-right" title="効率スコア (シャープレシオ)">効率スコア</th>
+                <th class="py-2 px-2 text-right" title="下落耐性スコア (ソルティノ)">下落耐性</th>
+                <th class="py-2 px-2 text-right" title="最大下落幅 (MaxDD)">最大下落幅</th>
+                <th class="py-2 px-2 text-right">月間勝率</th>
+                <th class="py-2 pl-2 text-right" title="毎月ポートフォリオの何%を入れ替えるか">毎月の入替割合</th>
               </tr>
             </thead>
             <tbody id="strategyTableBody" class="divide-y divide-quantBorder/60"></tbody>
@@ -501,16 +544,20 @@
         </div>
       </div>
 
+      <!-- AI予測テスト（わかりやすい説明ボックス付き） -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-white">Qlib流 Alpha158 × Walk-Forward LightGBM (完全OOS)</h2>
-              <p id="lgbmMetricsSub" class="text-xs text-slate-400 mt-0.5 num">読み込み中...</p>
+              <h2 class="text-base font-bold text-white">AIによる「翌月の強い業種」予測テスト（未来データなしの本番検証）</h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                過去データだけを毎月AI（決定木モデル LightGBM / Qlib流）に学習させ、未来の答えを見せずに翌月の上位3業種を買い続けた結果です。
+              </p>
+              <p id="lgbmMetricsSub" class="text-xs text-amber-300 mt-1">読み込み中...</p>
             </div>
-            <span id="lgbmMonthsBadge" class="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 self-start">--ヶ月 完全OOS</span>
+            <span id="lgbmMonthsBadge" class="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 self-start shrink-0">--ヶ月 本番検証</span>
           </div>
-          <div class="relative w-full h-[360px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
+          <div class="relative w-full h-[340px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
             <canvas id="lgbmOosChart"></canvas>
           </div>
           <div id="lgbmCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
@@ -518,8 +565,8 @@
 
         <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
           <div>
-            <h2 class="text-base font-bold text-white">特徴量重要度 Top10 (Mean Gain)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">短期移動平均乖離と季節性に偏重。</p>
+            <h2 class="text-base font-bold text-white">AIが重視した判断材料 Top10</h2>
+            <p class="text-xs text-slate-400 mt-0.5">「直近5日の勢い」や「季節」に強く反応しており、長期的な優位性はまだ限定的です。</p>
           </div>
           <div class="relative w-full h-[360px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
             <canvas id="featureImpChart"></canvas>
@@ -529,7 +576,7 @@
 
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
         <div>
-          <h2 class="text-base font-bold text-white">LightGBM 最新クロスセクショナル予測（参考値）</h2>
+          <h2 class="text-base font-bold text-white">AIによる翌月の業種別スコア（参考値）</h2>
           <p id="lgbmSigDateSub" class="text-xs text-slate-400 mt-0.5">基準日: --</p>
         </div>
         <div id="lgbmSignalsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
@@ -537,19 +584,18 @@
     </section>
 
     <!-- =========================================================
-         TAB 6: NISA 高配当ウォッチ (Tracers/1489・SCHD・VYM・DGRO・1478・1651・2564)
+         TAB 6: NISA 高配当ウォッチ
     ========================================================== -->
     <section id="tab-nisa" class="tab-panel hidden space-y-6">
-      <!-- NISA ヘッダー & 期間切替 -->
       <div class="rounded-xl bg-gradient-to-r from-emerald-950/60 via-quantCard to-blue-950/60 border border-emerald-500/30 p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 flex-wrap mb-1">
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">NISA 成長投資枠 対象</span>
-            <span id="nisaFxBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-quantBg text-blue-300 border border-blue-500/30">USD/JPY: --</span>
+            <span id="nisaFxBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-quantBg text-blue-300 border border-blue-500/30">ドル円レート: --</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">NISA 分配金重視 × 株価堅調ウォッチ（円建てトータルリターン自動観測）</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-white">NISA 分配金重視 × 株価堅調ウォッチ（円建て・毎月自動更新）</h2>
           <p class="text-xs sm:text-sm text-slate-300 mt-1">
-            Tracers 日経高配当50 (1489連動)・楽天SCHD (SCHD円換算)・楽天VYM・DGRO (2014連動)・1478・1651・2564 を毎月1日に自動更新。
+            Tracers 日経高配当50 (1489連動)・楽天SCHD・楽天VYM・DGRO (2014連動)・1478・1651・2564 の7銘柄を円建てで一括比較。
           </p>
         </div>
         <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder self-start shrink-0">
@@ -558,12 +604,11 @@
         </div>
       </div>
 
-      <!-- 2カラムグラフ: 円建て累積推移 & 利回り×成長力散布図 -->
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div class="lg:col-span-3 rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
           <div>
-            <h3 class="text-base font-bold text-white">円建て累積トータルリターン推移（配当再投資・開始=100）</h3>
-            <p class="text-xs text-slate-400">米国ETF（SCHD/VYM/DGRO）は日次USD/JPYで円換算済み。白破線はTOPIX(1306)。</p>
+            <h3 class="text-base font-bold text-white">円建て資産の推移（100万円投資・配当再投資イメージ）</h3>
+            <p class="text-xs text-slate-400">米国株ETF（SCHD/VYM/DGRO）は毎日のドル円レートで円換算済み。白破線はTOPIX(1306)。</p>
           </div>
           <div class="relative w-full h-[380px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
             <canvas id="nisaEquityChart"></canvas>
@@ -572,8 +617,8 @@
 
         <div class="lg:col-span-2 rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
           <div>
-            <h3 class="text-base font-bold text-white">分配利回り (TTM) × 円建てCAGR</h3>
-            <p class="text-xs text-slate-400">右上ほど「高利回り＋高成長」。円サイズ＝Sharpe。</p>
+            <h3 class="text-base font-bold text-white">分配利回り × 円建ての増え方</h3>
+            <p class="text-xs text-slate-400">右上にあるほど「高利回り＋値上がりも強い」。丸が大きいほど効率スコアが高い。</p>
           </div>
           <div class="relative w-full h-[380px] bg-quantBg/60 rounded-xl border border-quantBorder/80 p-3">
             <canvas id="nisaScatterChart"></canvas>
@@ -581,28 +626,25 @@
         </div>
       </div>
 
-      <!-- 7銘柄 徹底比較テーブル -->
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-white">NISA高配当ウォッチ 7銘柄 徹底比較（信託報酬・利回り・3年/5年成績・楽天NISA対応）</h3>
-            <p class="text-xs text-slate-400 mt-0.5">※ 3年増配率は直近12ヶ月(TTM) vs 3年前TTMで算出。米国株ファンドの分配金には米国現地課税10%がかかります。</p>
-          </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">NISA高配当ウォッチ 7銘柄 徹底比較（手数料・利回り・3年/5年成績・押し目月）</h3>
+          <p class="text-xs text-slate-400 mt-0.5">※ 分配金の伸び率は直近1年と3年前の合計分配額を比較。米国株ファンドの分配金には米国で10%課税されます。</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
             <thead class="text-slate-400 border-b border-quantBorder">
               <tr>
-                <th class="py-2.5 px-2">銘柄（プロキシ）</th>
-                <th class="py-2.5 px-2">信託報酬 (投信/ETF)</th>
+                <th class="py-2.5 px-2">銘柄（連動する代表ETF）</th>
+                <th class="py-2.5 px-2">年間コスト (投信/ETF)</th>
                 <th class="py-2.5 px-2">分配月 / 楽天NISA</th>
-                <th class="py-2.5 px-2 text-right">TTM利回り</th>
-                <th class="py-2.5 px-2 text-right">3年増配率</th>
-                <th class="py-2.5 px-2 text-right">3年CAGR(円)</th>
-                <th class="py-2.5 px-2 text-right">3年Sharpe</th>
-                <th class="py-2.5 px-2 text-right">5年CAGR(円)</th>
-                <th class="py-2.5 px-2 text-right">5年MaxDD</th>
-                <th class="py-2.5 px-2 text-center">押し目月(5年)</th>
+                <th class="py-2.5 px-2 text-right" title="直近12ヶ月の合計分配金 ÷ 最新株価">直近1年利回り</th>
+                <th class="py-2.5 px-2 text-right" title="過去3年間の年平均増配ペース">増配ペース(3年)</th>
+                <th class="py-2.5 px-2 text-right">3年年率(円)</th>
+                <th class="py-2.5 px-2 text-right" title="直近3年の効率スコア (シャープレシオ)">3年効率</th>
+                <th class="py-2.5 px-2 text-right">5年年率(円)</th>
+                <th class="py-2.5 px-2 text-right" title="直近5年の最大下落幅 (MaxDD)">5年最大下落</th>
+                <th class="py-2.5 px-2 text-center" title="過去5年で平均的に下がりやすかった上位2ヶ月">押し目候補月</th>
               </tr>
             </thead>
             <tbody id="nisaTableBody" class="divide-y divide-quantBorder/60"></tbody>
@@ -610,120 +652,117 @@
         </div>
       </div>
 
-      <!-- 月別買い場・押し目パターン ヒートマップ -->
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-white">NISA高配当 7銘柄 × 12ヶ月 パフォーマンス（押し目・買い場パターン観測）</h3>
-          <p class="text-xs text-slate-400 mt-0.5">赤色（マイナス・低迷月）は過去パターン上の押し目候補、緑色は上昇しやすい月（選択中の5年/3年ウィンドウ連動）。</p>
+          <h3 class="text-base sm:text-lg font-bold text-white">NISA高配当 7銘柄 × 12ヶ月 押し目・買い場早見表</h3>
+          <p class="text-xs text-slate-400 mt-0.5">赤色（下がりやすい月）が過去の押し目候補、緑色が上がりやすい月です（上の「直近5年 / 直近3年」に連動）。</p>
         </div>
         <div class="overflow-x-auto">
           <table id="nisaHeatmapTable" class="w-full text-xs border-separate border-spacing-1"></table>
         </div>
       </div>
 
-      <!-- 制度・楽天証券運用の実践メモ -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 space-y-2.5">
-          <h3 class="text-sm font-bold text-emerald-400">NISA「つみたて投資枠」のルールと他証券との差</h3>
+          <h3 class="text-sm font-bold text-emerald-400">NISA「つみたて投資枠」のルールと証券会社の違い</h3>
           <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-            <li><strong class="text-white">全証券共通で「成長投資枠」のみ</strong>：高配当指数（日経高配当50・SCHD・VYM等）や隔月/四半期分配型は、金融庁のつみたて投資枠要件外のため、楽天・SBI・マネックス等どこでも成長投資枠での買付になります。</li>
-            <li><strong class="text-white">成長投資枠での自動積立は可能</strong>：楽天証券の成長投資枠（年240万円）で毎月/毎日の自動積立・クレカ積立がそのまま設定できます。</li>
-            <li><strong class="text-white">SBI証券との差</strong>：SBIには専用ファンド（SBI日本高配当0.099%・SBI-SCHD 0.1227%＋保有P）がありますが、楽天SCHDとの実質コスト差は年0.02%（100万円で年200円）程度です。</li>
+            <li><strong class="text-white">全証券共通で「成長投資枠」のみ</strong>：高配当系や分配金が出る投資信託は金融庁ルール上「つみたて投資枠」に入らないため、楽天でもSBIでも成長投資枠で買付します。</li>
+            <li><strong class="text-white">成長投資枠での自動積立OK</strong>：楽天証券の成長投資枠（年240万円）で毎月・毎日の自動積立やクレカ積立がそのまま設定できます。</li>
+            <li><strong class="text-white">SBI証券との差</strong>：SBI専用の高配当投信もありますが、楽天SCHDとの年間コスト差は0.02%（100万円で年200円）程度です。</li>
           </ul>
         </div>
         <div class="rounded-xl bg-quantCard border border-quantBorder p-5 space-y-2.5">
           <h3 class="text-sm font-bold text-blue-400">楽天証券での日米キャッシュフロー組み合わせ例</h3>
           <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-            <li><strong class="text-white">軸① Tracers 日経高配当50 (0.10725%)</strong>：奇数月（1・3・5・7・9・11月）分配、日本株非課税、直近5年は1489連動で年率+31%・MaxDD -8.6%と極めて堅調。</li>
-            <li><strong class="text-white">軸② 楽天・SCHD (0.1238%)</strong>：2・5・8・11月分配。軸①と合わせるだけで<strong class="text-emerald-300">年8ヶ月受取＆日米分散</strong>が完成。</li>
-            <li><strong class="text-white">補完③ 楽天VYM / 1489 / 1651</strong>：4・10月分配を加えると年10ヶ月受取に拡大。下落耐性重視なら <strong class="text-amber-300">1478 (MaxDD -7.0%)</strong> も有力。</li>
+            <li><strong class="text-white">軸① Tracers 日経高配当50 (年0.10725%)</strong>：奇数月（1・3・5・7・9・11月）分配。日本株なのでNISA完全非課税＆直近5年は年率+31%・最大下落-8.6%と強力。</li>
+            <li><strong class="text-white">軸② 楽天・SCHD (年0.1238%)</strong>：2・5・8・11月分配。軸①と合わせるだけで<strong class="text-emerald-300">年8ヶ月受取＆日米分散</strong>が完成します。</li>
+            <li><strong class="text-white">補完③ 楽天VYM / 1489 / 1651</strong>：4・10月分配も足すと年10ヶ月受取へ。下げ相場への強さ重視なら <strong class="text-amber-300">1478 (最大下落-7.0%)</strong> も有力です。</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         TAB 7: 作成画像 (8枚) & 元データ / 成形データ
+         TAB 7: グラフ画像 & 元データ
     ========================================================== -->
     <section id="tab-assets" class="tab-panel hidden space-y-6">
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">作成画像ギャラリー（高解像度 180dpi PNG・毎月自動再生成）</h2>
-          <p class="text-xs text-slate-400 mt-0.5">画像クリックで原寸表示できます。</p>
+          <h2 class="text-base sm:text-lg font-bold text-white">高解像度グラフ画像一覧（毎月1日に自動更新）</h2>
+          <p class="text-xs text-slate-400 mt-0.5">画像をクリックすると別タブで拡大表示できます。</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <a href="./charts/07_nisa_high_dividend.png" target="_blank" class="block bg-quantBg border border-emerald-500/40 rounded-xl p-3 hover:border-emerald-400 transition">
-            <div class="text-xs font-semibold text-emerald-300 mb-2">07. NISA高配当ウォッチ（直近5年 円建て推移 &amp; 利回り×3年CAGR）</div>
+            <div class="text-xs font-semibold text-emerald-300 mb-2">07. NISA高配当ウォッチ（直近5年 円建て推移 &amp; 利回り×成長力）</div>
             <img src="./charts/07_nisa_high_dividend.png" alt="NISA High Dividend" class="w-full rounded-lg" loading="lazy" />
           </a>
           <a href="./charts/08_period_comparison_3y_5y.png" target="_blank" class="block bg-quantBg border border-blue-500/40 rounded-xl p-3 hover:border-blue-400 transition">
-            <div class="text-xs font-semibold text-blue-300 mb-2">08. セクター別 期間シフト比較（全期間 vs 直近5年 vs 直近3年）</div>
+            <div class="text-xs font-semibold text-blue-300 mb-2">08. 業種別 期間比較（全期間 vs 直近5年 vs 直近3年）</div>
             <img src="./charts/08_period_comparison_3y_5y.png" alt="Period Comparison" class="w-full rounded-lg" loading="lazy" />
           </a>
           <a href="./charts/06_monthly_sector_lines.png" target="_blank" class="block bg-quantBg border border-quantBorder rounded-xl p-3 hover:border-emerald-500/60 transition">
-            <div class="text-xs font-semibold text-slate-200 mb-2">06. 月別セクターパフォーマンス折れ線グラフ</div>
+            <div class="text-xs font-semibold text-slate-200 mb-2">06. 月ごとの業種別パフォーマンス折れ線</div>
             <img src="./charts/06_monthly_sector_lines.png" alt="Monthly Sector Lines" class="w-full rounded-lg" loading="lazy" />
           </a>
           <a href="./charts/01_monthly_heatmap.png" target="_blank" class="block bg-quantBg border border-quantBorder rounded-xl p-3 hover:border-emerald-500/60 transition">
-            <div class="text-xs font-semibold text-slate-200 mb-2">01. 月次平均リターン ヒートマップ</div>
+            <div class="text-xs font-semibold text-slate-200 mb-2">01. 月ごとの騰落率ヒートマップ</div>
             <img src="./charts/01_monthly_heatmap.png" alt="Monthly Heatmap" class="w-full rounded-lg" loading="lazy" />
           </a>
           <a href="./charts/02_sell_in_may.png" target="_blank" class="block bg-quantBg border border-quantBorder rounded-xl p-3 hover:border-emerald-500/60 transition">
-            <div class="text-xs font-semibold text-slate-200 mb-2">02. Sell in May（冬相場 vs 夏相場）</div>
+            <div class="text-xs font-semibold text-slate-200 mb-2">02. 冬相場 vs 夏相場（5月に売れ検証）</div>
             <img src="./charts/02_sell_in_may.png" alt="Sell in May" class="w-full rounded-lg" loading="lazy" />
           </a>
           <a href="./charts/03_risk_return_scatter.png" target="_blank" class="block bg-quantBg border border-quantBorder rounded-xl p-3 hover:border-emerald-500/60 transition">
-            <div class="text-xs font-semibold text-slate-200 mb-2">03. TOPIX-17 リスク・リターン分布</div>
+            <div class="text-xs font-semibold text-slate-200 mb-2">03. 業種別の増えやすさ×値動きの荒さ分布</div>
             <img src="./charts/03_risk_return_scatter.png" alt="Risk Return Scatter" class="w-full rounded-lg" loading="lazy" />
           </a>
           <a href="./charts/04_strategy_backtest.png" target="_blank" class="block bg-quantBg border border-quantBorder rounded-xl p-3 hover:border-emerald-500/60 transition">
-            <div class="text-xs font-semibold text-slate-200 mb-2">04. セクター・ローテーション戦略バックテスト</div>
+            <div class="text-xs font-semibold text-slate-200 mb-2">04. 自動売買ルール シミュレーション比較</div>
             <img src="./charts/04_strategy_backtest.png" alt="Strategy Backtest" class="w-full rounded-lg" loading="lazy" />
           </a>
           <a href="./charts/05_qlib_lgbm_oos.png" target="_blank" class="block bg-quantBg border border-quantBorder rounded-xl p-3 hover:border-emerald-500/60 transition">
-            <div class="text-xs font-semibold text-slate-200 mb-2">05. Qlib Alpha158 × LightGBM OOS &amp; 特徴量重要度</div>
-            <img src="./charts/05_qlib_lgbm_oos.png" alt="Qlib LightGBM" class="w-full rounded-lg" loading="lazy" />
+            <div class="text-xs font-semibold text-slate-200 mb-2">05. AI翌月予測テスト &amp; 判断材料ランキング</div>
+            <img src="./charts/05_qlib_lgbm_oos.png" alt="AI Prediction" class="w-full rounded-lg" loading="lazy" />
           </a>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
-          <h3 class="text-base font-bold text-white">成形済み分析データ (<code>data/processed/</code>)</h3>
+          <h3 class="text-base font-bold text-white">集計済みデータ (<code>data/processed/</code>)</h3>
           <ul class="space-y-2 text-xs font-mono">
             <li><a class="text-emerald-400 hover:underline" href="./data/processed/web_payload.json" target="_blank">data/processed/web_payload.json</a> <span class="text-slate-500">- 全期間/5年/3年＋NISA統合JSON</span></li>
             <li><a class="text-emerald-400 hover:underline" href="./data/processed/nisa_high_dividend.csv" target="_blank">data/processed/nisa_high_dividend.csv</a> <span class="text-slate-500">- NISA高配当7銘柄比較CSV</span></li>
-            <li><a class="text-emerald-400 hover:underline" href="./data/processed/nisa_watch.json" target="_blank">data/processed/nisa_watch.json</a> <span class="text-slate-500">- NISA高配当詳細JSON</span></li>
-            <li><a class="text-emerald-400 hover:underline" href="./data/processed/sector_overview_3y.csv" target="_blank">data/processed/sector_overview_3y.csv</a> <span class="text-slate-500">- 直近3年セクター成績</span></li>
-            <li><a class="text-emerald-400 hover:underline" href="./data/processed/sector_overview_5y.csv" target="_blank">data/processed/sector_overview_5y.csv</a> <span class="text-slate-500">- 直近5年セクター成績</span></li>
-            <li><a class="text-emerald-400 hover:underline" href="./data/processed/sector_overview.csv" target="_blank">data/processed/sector_overview.csv</a> <span class="text-slate-500">- 全期間セクター成績</span></li>
-            <li><a class="text-emerald-400 hover:underline" href="./data/processed/monthly_anomalies.csv" target="_blank">data/processed/monthly_anomalies.csv</a> <span class="text-slate-500">- 204組の月次統計・FDR値</span></li>
-            <li><a class="text-emerald-400 hover:underline" href="./data/processed/strategy_backtests.csv" target="_blank">data/processed/strategy_backtests.csv</a> <span class="text-slate-500">- 戦略別成績一覧</span></li>
-            <li><a class="text-emerald-400 hover:underline" href="./reports/report_clean.md" target="_blank">reports/report_clean.md</a> <span class="text-slate-500">- 確定Markdownレポート</span></li>
+            <li><a class="text-emerald-400 hover:underline" href="./data/processed/sector_overview_3y.csv" target="_blank">data/processed/sector_overview_3y.csv</a> <span class="text-slate-500">- 直近3年業種成績</span></li>
+            <li><a class="text-emerald-400 hover:underline" href="./data/processed/sector_overview_5y.csv" target="_blank">data/processed/sector_overview_5y.csv</a> <span class="text-slate-500">- 直近5年業種成績</span></li>
+            <li><a class="text-emerald-400 hover:underline" href="./data/processed/sector_overview.csv" target="_blank">data/processed/sector_overview.csv</a> <span class="text-slate-500">- 全期間業種成績</span></li>
+            <li><a class="text-emerald-400 hover:underline" href="./data/processed/monthly_anomalies.csv" target="_blank">data/processed/monthly_anomalies.csv</a> <span class="text-slate-500">- 204通りの月別統計データ</span></li>
+            <li><a class="text-emerald-400 hover:underline" href="./data/processed/strategy_backtests.csv" target="_blank">data/processed/strategy_backtests.csv</a> <span class="text-slate-500">- 自動売買ルール成績表</span></li>
+            <li><a class="text-emerald-400 hover:underline" href="./reports/report_clean.md" target="_blank">reports/report_clean.md</a> <span class="text-slate-500">- まとめレポート(Markdown)</span></li>
             <li><a class="text-emerald-400 hover:underline" href="./reports/jp_sector_qlib_report.html" target="_blank">reports/jp_sector_qlib_report.html</a> <span class="text-slate-500">- 静的グラフ完全HTML</span></li>
           </ul>
         </div>
         <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
-          <h3 class="text-base font-bold text-white">元データ &amp; Qlib 形式データ・自動更新</h3>
+          <h3 class="text-base font-bold text-white">元データ &amp; 自動更新の仕組み</h3>
           <div class="space-y-2.5 text-xs">
             <a id="repoRawLink" href="#" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-quantBg border border-quantBorder hover:border-blue-500/60 transition">
               <div>
-                <div class="font-semibold text-white">data/raw/ (全28銘柄 生データ)</div>
-                <div class="text-slate-400 mt-0.5">TOPIX-17・ベンチマーク・NISA高配当ETF・USD/JPY為替の未加工CSV</div>
+                <div class="font-semibold text-white">data/raw/ (全28銘柄の株価・為替生データ)</div>
+                <div class="text-slate-400 mt-0.5">Yahoo Finance から取得した未加工CSV（分割・配当情報含む）</div>
               </div>
               <span class="text-blue-400 font-mono">開く ↗</span>
             </a>
             <a id="repoQlibLink" href="#" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-quantBg border border-quantBorder hover:border-blue-500/60 transition">
               <div>
-                <div class="font-semibold text-white">data/processed/qlib_csv/ (全27本 Qlib互換CSV)</div>
-                <div class="text-slate-400 mt-0.5">分割バグ修復＆重複配当除去＆配当再投資トータルリターン済</div>
+                <div class="font-semibold text-white">data/processed/qlib_csv/ (クレンジング済CSV 27本)</div>
+                <div class="text-slate-400 mt-0.5">分割バグ修復＆重複配当除去＆配当再投資調整済み</div>
               </div>
               <span class="text-blue-400 font-mono">開く ↗</span>
             </a>
             <a id="repoWfLink" href="#" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-quantBg border border-quantBorder hover:border-emerald-500/60 transition">
               <div>
                 <div class="font-semibold text-emerald-300">.github/workflows/monthly_update.yml</div>
-                <div class="text-slate-400 mt-0.5">毎月1日 09:30 JST 自動上書き＆厳格JSON検証付きワークフロー</div>
+                <div class="text-slate-400 mt-0.5">毎月1日 09:30 自動取得・再計算・チェック・自動公開</div>
               </div>
               <span class="text-emerald-400 font-mono">確認 ↗</span>
             </a>
@@ -734,7 +773,7 @@
   </main>
 
   <footer class="border-t border-quantBorder mt-10 py-6 text-center text-xs text-slate-500">
-    JP Sector &amp; NISA Quant Lab — TOPIX-17 &amp; 高配当ETF 自動更新定量ラボ（過去データ検証であり将来の成果を保証しません）
+    日本株セクター＆NISA高配当 分析ラボ — 過去データに基づく検証結果であり、将来の運用成果を保証するものではありません。
   </footer>
 
   <script>
@@ -743,6 +782,15 @@
     document.getElementById("repoRawLink").href = REPO_BASE + "/tree/main/data/raw";
     document.getElementById("repoQlibLink").href = REPO_BASE + "/tree/main/data/processed/qlib_csv";
     document.getElementById("repoWfLink").href = REPO_BASE + "/blob/main/.github/workflows/monthly_update.yml";
+
+    // 用語ガイドドロワー開閉
+    const glossaryDrawer = document.getElementById("glossaryDrawer");
+    document.getElementById("glossaryToggleBtn").addEventListener("click", () => {
+      glossaryDrawer.classList.toggle("hidden");
+    });
+    document.getElementById("glossaryCloseBtn").addEventListener("click", () => {
+      glossaryDrawer.classList.add("hidden");
+    });
 
     Chart.defaults.color = '#94a3b8';
     Chart.defaults.borderColor = 'rgba(30, 41, 59, 0.75)';
@@ -770,6 +818,46 @@
     };
     const SECTOR_ORDER = Object.keys(SECTOR_META);
 
+    // 専門的な戦略名・特徴量名をわかりやすい日本語へ変換するマップ
+    const STRATEGY_LABEL_MAP = {
+      "Benchmark: TOPIX (1306)": "市場平均：TOPIX（そのまま保有）",
+      "Benchmark: 日経225 (1321)": "市場平均：日経225（そのまま保有）",
+      "17セクター均等(毎月リバランス)": "全17業種に均等分散（毎月調整）",
+      "モメンタム 1M Top3": "直近1ヶ月の好調3業種に乗る",
+      "モメンタム 3M Top3": "直近3ヶ月の好調3業種に乗る",
+      "モメンタム 6M Top3": "直近6ヶ月の好調3業種に乗る",
+      "クラシックモメンタム (12M-1M) Top3": "過去1年の好調3業種（直近月除く）",
+      "短期リバーサル (前月Worst3買い)": "前月いちばん下げた3業種を逆張り",
+      "低ボラティリティ (60日Vol下位3)": "値動きが最も安定な3業種を選ぶ",
+      "季節ローテーション(冬シクリカル/夏ディフェンシブ)": "季節入替（冬は景気敏感・夏は守り）"
+    };
+
+    const FEATURE_LABEL_MAP = {
+      "ma5_ratio": "直近5日の勢い",
+      "month_cos": "季節サイクル（冬・夏）",
+      "pos_52w": "過去1年の高値・安値位置",
+      "ma60_ratio": "直近3ヶ月の勢い",
+      "ma20_60_cross": "短期 vs 中期の勢い差",
+      "downside_vol_60d": "直近3ヶ月の下げやすさ",
+      "vol_ratio_20_60": "最近の値動き急変度",
+      "vol_60d": "直近3ヶ月の値動きの荒さ",
+      "month_sin": "季節サイクル（春・秋）",
+      "mom_12m_1m": "過去1年の上昇トレンド",
+      "mom_1m": "直近1ヶ月の騰落率",
+      "mom_3m": "直近3ヶ月の騰落率",
+      "mom_6m": "直近6ヶ月の騰落率",
+      "vol_20d": "直近1ヶ月の値動きの荒さ",
+      "rsi_14": "買われすぎ・売られすぎ指標"
+    };
+
+    function niceStrategy(name) {
+      return STRATEGY_LABEL_MAP[name] || name;
+    }
+
+    function niceFeature(code) {
+      return FEATURE_LABEL_MAP[code] || code;
+    }
+
     const PRESETS = {
       major: ['商社・卸売', '電機・精密', '情報通信・サービス', '銀行', 'TOPIX'],
       defensive: ['食品', '小売', '医薬品', '電力・ガス', 'TOPIX'],
@@ -781,8 +869,8 @@
     let DATA = null;
     const charts = {};
     let currentTab = 'summary';
-    let currentWindow = 'all';   // 'all' | '5y' | '3y'
-    let currentNisaWin = '5y';   // '5y' | '3y'
+    let currentWindow = 'all';
+    let currentNisaWin = '5y';
     let currentMonthlyMode = 'single';
     let selectedSectors = new Set(PRESETS.major);
     let currentHmMode = 'abs';
@@ -851,7 +939,6 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Global Window Switcher (All / 5Y / 3Y)
     document.querySelectorAll('.win-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.win-btn').forEach(b => b.classList.remove('active'));
@@ -863,7 +950,6 @@
       });
     });
 
-    // NISA 5Y / 3Y switcher
     document.querySelectorAll('.nisa-win-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nisa-win-btn').forEach(b => b.classList.remove('active'));
@@ -884,60 +970,60 @@
       const winLabel = w.label || '全期間';
       const winRange = `${w.start || m.start} 〜 ${w.end || m.end}`;
 
-      document.getElementById('hdrPeriodText').textContent = `表示中: ${winLabel} (${winRange}) ・ 分割バグ修復済 ・ 配当再投資トータルリターン`;
+      document.getElementById('hdrPeriodText').textContent = `表示中: ${winLabel} (${winRange}) ・ 配当再投資込みのトータル成績`;
       document.getElementById('hdrUpdatedBadge').textContent = `更新: ${m.updated_at}`;
       document.getElementById('activeWinBadge').textContent = winLabel;
       document.getElementById('activeWinRange').textContent = `(${winRange})`;
       document.getElementById('monthlyWinTag').textContent = winLabel;
       document.getElementById('calWinTag').textContent = winLabel;
       document.getElementById('rrWinTag').textContent = winLabel;
-      document.getElementById('overviewPeriodSub').textContent = `期間: ${winRange} ・ 配当再投資トータルリターン`;
+      document.getElementById('overviewPeriodSub').textContent = `期間: ${winRange} ・ 配当再投資込みのトータル成績`;
       document.getElementById('fdrZeroText').textContent = `${w.fdr_sig_count ?? m.fdr_sig_count}件`;
 
-      const topix = w.overview.find(x => x.ticker === '1306');
       const div50 = w.overview.find(x => x.ticker === '1489');
       const sectorsOnly = w.overview.filter(x => x.category !== 'ベンチマーク').sort((a, b) => b.Sharpe - a.Sharpe);
       const topSec = sectorsOnly[0];
 
       if (topSec) {
-        document.getElementById('kpiTopSecVal').innerHTML = `${topSec['CAGR(%)'].toFixed(2)}% <span class="text-sm font-medium text-slate-300">/ SR ${topSec.Sharpe.toFixed(2)}</span>`;
-        document.getElementById('kpiTopSecSub').textContent = `${topSec.name} (${topSec.ticker}) — ${winLabel}首位`;
+        document.getElementById('kpiTopSecVal').innerHTML = `年率 +${topSec['CAGR(%)'].toFixed(1)}% <span class="text-sm font-medium text-slate-300">(効率 ${topSec.Sharpe.toFixed(2)})</span>`;
+        document.getElementById('kpiTopSecSub').textContent = `${topSec.name} (${topSec.ticker}) — ${winLabel}1位`;
       }
       if (div50) {
-        document.getElementById('kpiTopSecRef').textContent = `参考: 日経高配当50 (1489) ${div50['CAGR(%)'].toFixed(2)}% / SR ${div50.Sharpe.toFixed(2)}`;
+        document.getElementById('kpiTopSecRef').textContent = `参考: 日経高配当50 (1489) 年率 +${div50['CAGR(%)'].toFixed(1)}%`;
       }
 
       const simTop = w.sell_in_may[0];
       const simSecond = w.sell_in_may[1];
       if (simTop) {
         document.getElementById('kpiSimVal').innerHTML = `+${simTop['diff_w_minus_s(%)'].toFixed(2)}%<span class="text-sm font-medium text-slate-300">/月</span>`;
-        document.getElementById('kpiSimSub').textContent = `${simTop.sector} (p=${simTop.p_val.toFixed(3)})${simSecond ? ` / ${simSecond.sector} +${simSecond['diff_w_minus_s(%)'].toFixed(2)}%` : ''}`;
+        document.getElementById('kpiSimSub').textContent = `${simTop.sector}${simSecond ? ` / 次点: ${simSecond.sector} +${simSecond['diff_w_minus_s(%)'].toFixed(2)}%` : ''}`;
       }
 
       if (DATA.nisa_watch && DATA.nisa_watch.items.length) {
         const nisaSorted = [...DATA.nisa_watch.items].sort((a, b) => (b.cagr_5y || 0) - (a.cagr_5y || 0));
         const nt = nisaSorted[0];
         const schd = DATA.nisa_watch.items.find(x => x.id === 'schd_jpy');
-        document.getElementById('kpiNisaTopVal').innerHTML = `${nt.cagr_5y.toFixed(2)}% <span class="text-sm font-medium text-slate-300">/ 利回り${nt.ttm_yield_pct}%</span>`;
-        document.getElementById('kpiNisaTopSub').textContent = `${nt.short_name} (5年SR ${nt.sharpe_5y} / MDD ${nt.mdd_5y}%)`;
+        document.getElementById('kpiNisaTopVal').innerHTML = `年率 +${nt.cagr_5y.toFixed(1)}% <span class="text-sm font-medium text-slate-300">/ 利回り${nt.ttm_yield_pct}%</span>`;
+        document.getElementById('kpiNisaTopSub').textContent = `${nt.short_name}（最大下落 ${nt.mdd_5y}%）`;
         if (schd) {
-          document.getElementById('kpiNisaTopRef').textContent = `米国SCHD(円): 5年 ${schd.cagr_5y}% / 利回り ${schd.ttm_yield_pct}%`;
+          document.getElementById('kpiNisaTopRef').textContent = `米国SCHD(円): 年率 +${schd.cagr_5y}% / 利回り ${schd.ttm_yield_pct}%`;
         }
       }
 
       const lowVol = DATA.backtests.find(x => x.Strategy.includes('低ボラ'));
       if (lowVol) {
-        document.getElementById('kpiLowVolVal').innerHTML = `SR ${lowVol.Sharpe.toFixed(2)} <span class="text-sm font-medium text-slate-300">/ ${lowVol['MaxDD(%)'].toFixed(1)}%</span>`;
+        document.getElementById('kpiLowVolVal').innerHTML = `効率 ${lowVol.Sharpe.toFixed(2)} <span class="text-sm font-medium text-slate-300">(下落 ${lowVol['MaxDD(%)'].toFixed(1)}%)</span>`;
       }
-      document.getElementById('kpiLgbmVal').textContent = `Qlib LightGBM OOS Rank IC: ${DATA.lgbm.RankIC_mean >= 0 ? '+' : ''}${DATA.lgbm.RankIC_mean.toFixed(4)}`;
+      const icVal = DATA.lgbm.RankIC_mean;
+      const icLabel = Math.abs(icVal) < 0.02 ? 'ほぼランダム水準' : (icVal >= 0.05 ? '有効水準' : 'やや弱め');
+      document.getElementById('kpiLgbmVal').textContent = `AI翌月予測の当たりやすさ: ${icVal >= 0 ? '+' : ''}${icVal.toFixed(3)}（${icLabel}）`;
 
-      // Update robust section heading by window
       if (currentWindow === 'all') {
-        document.getElementById('robustSectionTitle').textContent = '過学習フィルタ通過：前半(〜2016)＆後半(2017〜) 再現性注目ペア';
-        document.getElementById('robustSectionDesc').textContent = '全期間を2分割しても符号が一致し単体 p < 0.05 を満たしたペア。';
+        document.getElementById('robustSectionTitle').textContent = '過去の時期を分けても崩れにくかった注目ペア';
+        document.getElementById('robustSectionDesc').textContent = '全期間を前半(〜2016)と後半(2017〜)に分けても、両方同じ方向に動いた月×業種です。';
       } else {
-        document.getElementById('robustSectionTitle').textContent = `${winLabel} 高勝率（66%以上）月×セクター パターン`;
-        document.getElementById('robustSectionDesc').textContent = `${winLabel}の相場レジームで勝率が高く平均リターンが際立った月×セクター（※サンプル数3〜5年のため参考傾向）。`;
+        document.getElementById('robustSectionTitle').textContent = `${winLabel}で勝率が高かった月×業種（参考傾向）`;
+        document.getElementById('robustSectionDesc').textContent = `${winLabel}で勝率66%以上だった組み合わせです（年数が短いため参考目安）。`;
       }
 
       renderHeatmap();
@@ -955,7 +1041,7 @@
       topixBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition ${
         topixActive ? 'bg-slate-800 border-white/70 text-white font-bold' : 'bg-quantBg border-quantBorder text-slate-500 hover:text-slate-300'
       }`;
-      topixBtn.innerHTML = `<span class="w-3 h-0.5 bg-white border-t border-dashed border-white"></span>TOPIX (1306)`;
+      topixBtn.innerHTML = `<span class="w-3 h-0.5 bg-white border-t border-dashed border-white"></span>市場平均 TOPIX`;
       topixBtn.onclick = () => {
         if (selectedSectors.has('TOPIX')) selectedSectors.delete('TOPIX');
         else selectedSectors.add('TOPIX');
@@ -1000,7 +1086,7 @@
         if (currentMonthlyMode === 'cumulative') data = calcCumulative(topixArr);
         else if (currentMonthlyMode === 'excess') data = new Array(12).fill(0);
         datasets.push({
-          label: 'TOPIX (1306)',
+          label: '市場平均 TOPIX (1306)',
           data,
           borderColor: '#f8fafc',
           backgroundColor: '#f8fafc',
@@ -1056,7 +1142,7 @@
               callbacks: {
                 label: (ctx) => {
                   const val = ctx.parsed.y;
-                  if (currentMonthlyMode === 'cumulative') return `${ctx.dataset.label}: ${val.toFixed(2)}`;
+                  if (currentMonthlyMode === 'cumulative') return `${ctx.dataset.label}: ${val.toFixed(1)}万円`;
                   return `${ctx.dataset.label}: ${val >= 0 ? '+' : ''}${val.toFixed(2)}%`;
                 }
               }
@@ -1071,7 +1157,7 @@
                 }
               },
               ticks: {
-                callback: (v) => currentMonthlyMode === 'cumulative' ? v : `${v > 0 ? '+' : ''}${v}%`
+                callback: (v) => currentMonthlyMode === 'cumulative' ? `${v}万円` : `${v > 0 ? '+' : ''}${v}%`
               }
             },
             x: { grid: { display: false } }
@@ -1082,9 +1168,9 @@
 
     function updateMonthlyLineChart() {
       const desc = document.getElementById('monthlyChartDesc');
-      if (currentMonthlyMode === 'single') desc.textContent = '各月の平均リターン (%) をセクター別に比較。白い太破線はベンチマーク TOPIX (1306)。';
-      else if (currentMonthlyMode === 'cumulative') desc.textContent = '12月前=100 起点で1月〜12月の平均リターンを複利積算。季節トレンドの強弱が一目瞭然。';
-      else desc.textContent = '各月の対TOPIX超過リターン (%)。0%基準線より上ならTOPIXをアウトパフォーム。';
+      if (currentMonthlyMode === 'single') desc.textContent = '各月の平均リターン (%) を業種ごとに比較。白い太破線が日本株全体の平均 (TOPIX) です。';
+      else if (currentMonthlyMode === 'cumulative') desc.textContent = '年始に100万円を投資したとして、1月〜12月の平均騰落率を積み上げた場合の年末までの動きです。';
+      else desc.textContent = '日本株全体の平均 (TOPIX) と比べて何%勝ったか・負けたか。0%より上なら市場平均より強い月です。';
 
       if (!charts.monthlyLine) return;
       charts.monthlyLine.data.datasets = buildMonthlyDatasets();
@@ -1130,7 +1216,7 @@
       const isExcess = currentHmMode === 'excess';
       const maxAbs = isExcess ? 2.5 : (currentWindow === 'all' ? 3.5 : 5.0);
       const srcMap = getSectorMap(isExcess ? w.monthly_excess_matrix : w.monthly_matrix);
-      let html = `<thead><tr><th class="text-left py-2 px-2 text-slate-400 font-semibold min-w-[130px]">セクター</th>`;
+      let html = `<thead><tr><th class="text-left py-2 px-2 text-slate-400 font-semibold min-w-[130px]">業種</th>`;
       MONTHS.forEach(m => { html += `<th class="py-2 px-1 text-center text-slate-400 font-semibold">${m}</th>`; });
       html += `</tr></thead><tbody>`;
 
@@ -1211,8 +1297,8 @@
                 afterBody: (items) => {
                   const row = sim[items[0].dataIndex];
                   return [
-                    `冬−夏 差: ${row['diff_w_minus_s(%)'] >= 0 ? '+' : ''}${row['diff_w_minus_s(%)'].toFixed(2)}% (p=${row.p_val.toFixed(4)})`,
-                    `冬Sharpe: ${row.winter_sharpe.toFixed(2)} / 夏Sharpe: ${row.summer_sharpe.toFixed(2)}`
+                    `冬−夏の差: ${row['diff_w_minus_s(%)'] >= 0 ? '+' : ''}${row['diff_w_minus_s(%)'].toFixed(2)}%/月`,
+                    `効率スコア: 冬 ${row.winter_sharpe.toFixed(2)} / 夏 ${row.summer_sharpe.toFixed(2)}`
                   ];
                 }
               }
@@ -1236,8 +1322,8 @@
         data: {
           labels: dow.map(d => d.day),
           datasets: [{
-            label: 'TOPIX 日次平均 (bps)',
-            data: dow.map(d => d.mean_bps),
+            label: 'TOPIX 1日平均 (%)',
+            data: dow.map(d => Number((d.mean_bps / 100).toFixed(3))),
             backgroundColor: dow.map(d => d.p_val < 0.05 ? '#10b981' : 'rgba(59, 130, 246, 0.65)'),
             borderRadius: 6
           }]
@@ -1251,13 +1337,14 @@
               callbacks: {
                 label: (ctx) => {
                   const row = dow[ctx.dataIndex];
-                  return `${row.mean_bps >= 0 ? '+' : ''}${row.mean_bps.toFixed(2)} bps (勝率 ${row['win_rate(%)']}%, p=${row.p_val.toFixed(3)})`;
+                  const pct = row.mean_bps / 100;
+                  return `${pct >= 0 ? '+' : ''}${pct.toFixed(3)}% / 日（勝率 ${row['win_rate(%)']}%）`;
                 }
               }
             }
           },
           scales: {
-            y: { ticks: { callback: v => `${v >= 0 ? '+' : ''}${v} bps` } },
+            y: { ticks: { callback: v => `${v >= 0 ? '+' : ''}${v}%` } },
             x: { grid: { display: false } }
           }
         }
@@ -1279,13 +1366,18 @@
 
       const tomTargets = ['TOPIX', '運輸・物流', '電力・ガス'];
       const tomPick = tomTargets.map(name => w.turn_of_month.find(x => x.sector === name)).filter(Boolean);
-      document.getElementById('tomCardsGrid').innerHTML = tomPick.map(t => `
-        <div class="p-2.5 rounded-lg bg-quantBg border border-quantBorder">
-          <div class="text-slate-400">${t.sector} (p=${t.p_val.toFixed(3)})</div>
-          <div class="num font-bold ${t.Diff_bps >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${t.Diff_bps >= 0 ? '+' : ''}${t.Diff_bps.toFixed(2)} bps</div>
-          <div class="text-[11px] text-slate-500 num">TOM ${t.TOM_daily_bps.toFixed(2)} vs 他 ${t.Other_daily_bps.toFixed(2)}</div>
-        </div>
-      `).join('');
+      document.getElementById('tomCardsGrid').innerHTML = tomPick.map(t => {
+        const diffPct = t.Diff_bps / 100;
+        const tomPct = t.TOM_daily_bps / 100;
+        const othPct = t.Other_daily_bps / 100;
+        return `
+          <div class="p-2.5 rounded-lg bg-quantBg border border-quantBorder">
+            <div class="text-slate-300 font-medium">${t.sector}</div>
+            <div class="num font-bold ${diffPct >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-0.5">${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(3)}% / 日</div>
+            <div class="text-[11px] text-slate-500 num">月末月初 ${tomPct >= 0 ? '+' : ''}${tomPct.toFixed(3)}% vs 他 ${othPct >= 0 ? '+' : ''}${othPct.toFixed(3)}%</div>
+          </div>
+        `;
+      }).join('');
     }
 
     function initPeriodCompChart() {
@@ -1302,9 +1394,9 @@
         data: {
           labels: names,
           datasets: [
-            { label: '直近3年 CAGR (%)', data: names.map(n => map3y[n]), backgroundColor: '#10b981', borderRadius: 3 },
-            { label: '直近5年 CAGR (%)', data: names.map(n => map5y[n]), backgroundColor: '#3b82f6', borderRadius: 3 },
-            { label: '全期間 CAGR (%)', data: names.map(n => mapAll[n]), backgroundColor: '#64748b', borderRadius: 3 }
+            { label: '直近3年 年率リターン (%)', data: names.map(n => map3y[n]), backgroundColor: '#10b981', borderRadius: 3 },
+            { label: '直近5年 年率リターン (%)', data: names.map(n => map5y[n]), backgroundColor: '#3b82f6', borderRadius: 3 },
+            { label: '全期間 年率リターン (%)', data: names.map(n => mapAll[n]), backgroundColor: '#64748b', borderRadius: 3 }
           ]
         },
         options: {
@@ -1328,22 +1420,28 @@
         'ディフェンシブ': '#ec4899', '内需・グロース': '#f59e0b', '金融': '#a855f7',
         '内需・金利/建設': '#84cc16', '内需・物流': '#94a3b8'
       };
+      const catNice = {
+        'ベンチマーク': '市場平均・高配当指数',
+        'ディフェンシブ': '守りの業種（生活必需）',
+        '内需・グロース': '内需・成長',
+      };
       const grouped = {};
       w.overview.forEach(d => {
-        if (!grouped[d.category]) grouped[d.category] = [];
-        grouped[d.category].push({ x: d['Vol(%)'], y: d['CAGR(%)'], meta: d });
+        const label = catNice[d.category] || d.category;
+        if (!grouped[label]) grouped[label] = { color: catColors[d.category] || '#60a5fa', isBench: d.category === 'ベンチマーク', pts: [] };
+        grouped[label].pts.push({ x: d['Vol(%)'], y: d['CAGR(%)'], meta: d });
       });
 
       charts.scatter = new Chart(ctx, {
         type: 'scatter',
         data: {
-          datasets: Object.keys(grouped).map(cat => ({
-            label: cat,
-            data: grouped[cat],
-            backgroundColor: catColors[cat] || '#60a5fa',
+          datasets: Object.entries(grouped).map(([label, g]) => ({
+            label,
+            data: g.pts,
+            backgroundColor: g.color,
             borderColor: '#090d16',
             borderWidth: 1.5,
-            pointRadius: cat === 'ベンチマーク' ? 8 : 7,
+            pointRadius: g.isBench ? 8 : 7,
             pointHoverRadius: 10
           }))
         },
@@ -1356,14 +1454,14 @@
               callbacks: {
                 label: (ctx) => {
                   const m = ctx.raw.meta;
-                  return `${m.name} (${m.ticker}) | CAGR: ${m['CAGR(%)']}% / Vol: ${m['Vol(%)']}% / Sharpe: ${m.Sharpe} / MaxDD: ${m['MaxDD(%)']}%`;
+                  return `${m.name} (${m.ticker}) | 年率: ${m['CAGR(%)']}% / 値動きの荒さ: ${m['Vol(%)']}% / 効率: ${m.Sharpe} / 最大下落: ${m['MaxDD(%)']}%`;
                 }
               }
             }
           },
           scales: {
-            x: { title: { display: true, text: '年率ボラティリティ (%) — 低いほど安定', color: '#94a3b8' }, ticks: { callback: v => `${v}%` } },
-            y: { title: { display: true, text: '年率リターン CAGR (%)', color: '#94a3b8' }, ticks: { callback: v => `${v}%` } }
+            x: { title: { display: true, text: '値動きの荒さ (%) — 左に行くほど安定', color: '#94a3b8' }, ticks: { callback: v => `${v}%` } },
+            y: { title: { display: true, text: '年率リターン (%) — 上に行くほど増えた', color: '#94a3b8' }, ticks: { callback: v => `${v}%` } }
           }
         }
       });
@@ -1375,13 +1473,14 @@
         const diff = (a[currentSort.key] ?? -999) - (b[currentSort.key] ?? -999);
         return currentSort.asc ? diff : -diff;
       });
+      const catLabel = (c) => c === 'ディフェンシブ' ? '守り' : (c === 'ベンチマーク' ? '指数' : c);
       document.getElementById('overviewTableBody').innerHTML = sorted.map(r => {
         const isBench = r.category === 'ベンチマーク';
         return `
           <tr class="hover:bg-quantCardHover/70 ${isBench ? 'bg-slate-800/35' : ''}">
             <td class="py-2.5 px-2 num text-slate-400">${r.ticker}</td>
             <td class="py-2.5 px-2 font-medium text-white whitespace-nowrap">${r.name}</td>
-            <td class="py-2.5 px-2 text-slate-400 whitespace-nowrap">${r.category}</td>
+            <td class="py-2.5 px-2 text-slate-400 whitespace-nowrap">${catLabel(r.category)}</td>
             <td class="py-2.5 px-2 text-right num font-semibold ${r['CAGR(%)'] >= 15 ? 'text-emerald-400' : 'text-slate-200'}">${r['CAGR(%)'].toFixed(2)}%</td>
             <td class="py-2.5 px-2 text-right num text-slate-300">${r['Vol(%)'].toFixed(2)}%</td>
             <td class="py-2.5 px-2 text-right num font-bold ${r.Sharpe >= 1.0 ? 'text-emerald-400' : r.Sharpe < 0.4 ? 'text-rose-400' : 'text-slate-200'}">${r.Sharpe.toFixed(2)}</td>
@@ -1408,12 +1507,12 @@
       if (charts.strategyCum) charts.strategyCum.destroy();
       const s = DATA.equity_curves.series;
       const spec = [
-        { key: '季節ローテーション(冬シクリカル/夏ディフェンシブ)', label: '季節ローテーション', color: '#10b981', w: 2.5, dash: [] },
-        { key: 'Benchmark: TOPIX (1306)', label: 'TOPIX (1306)', color: '#f8fafc', w: 2.5, dash: [6, 4] },
-        { key: '低ボラティリティ (60日Vol下位3)', label: '低ボラティリティ(60日Vol下位3)', color: '#3b82f6', w: 2.3, dash: [] },
-        { key: '17セクター均等(毎月リバランス)', label: '17セクター均等', color: '#94a3b8', w: 1.8, dash: [] },
-        { key: 'モメンタム 3M Top3', label: 'モメンタム 3M Top3', color: '#f59e0b', w: 1.8, dash: [] },
-        { key: 'モメンタム 1M Top3', label: 'モメンタム 1M Top3', color: '#f43f5e', w: 1.8, dash: [] }
+        { key: '季節ローテーション(冬シクリカル/夏ディフェンシブ)', label: '季節入替（冬は景気敏感・夏は守り）', color: '#10b981', w: 2.5, dash: [] },
+        { key: 'Benchmark: TOPIX (1306)', label: '市場平均 TOPIX（そのまま保有）', color: '#f8fafc', w: 2.5, dash: [6, 4] },
+        { key: '低ボラティリティ (60日Vol下位3)', label: '値動きが安定した3業種を選ぶ', color: '#3b82f6', w: 2.3, dash: [] },
+        { key: '17セクター均等(毎月リバランス)', label: '全17業種に均等分散', color: '#94a3b8', w: 1.8, dash: [] },
+        { key: 'モメンタム 3M Top3', label: '直近3ヶ月の好調3業種に乗る', color: '#f59e0b', w: 1.8, dash: [] },
+        { key: 'モメンタム 1M Top3', label: '直近1ヶ月の好調3業種に乗る', color: '#f43f5e', w: 1.8, dash: [] }
       ];
       charts.strategyCum = new Chart(ctx, {
         type: 'line',
@@ -1425,8 +1524,14 @@
         },
         options: {
           responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } } },
-          scales: { y: { type: strategyLogScale ? 'logarithmic' : 'linear' }, x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } } }
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}万円` } }
+          },
+          scales: {
+            y: { type: strategyLogScale ? 'logarithmic' : 'linear', ticks: { callback: v => `${v}万円` } },
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } }
+          }
         }
       });
     }
@@ -1451,7 +1556,7 @@
         const isBench = r.Strategy.startsWith('Benchmark');
         return `
           <tr class="hover:bg-quantCardHover/60 ${isBench ? 'bg-slate-800/35' : ''}">
-            <td class="py-2 pr-2 font-medium text-white whitespace-nowrap">${r.Strategy}</td>
+            <td class="py-2 pr-2 font-medium text-white whitespace-nowrap">${niceStrategy(r.Strategy)}</td>
             <td class="py-2 px-2 text-right num font-semibold text-slate-200">${r['CAGR(%)'].toFixed(2)}%</td>
             <td class="py-2 px-2 text-right num ${r['Excess_CAGR(%)'] >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r['Excess_CAGR(%)'] >= 0 ? '+' : ''}${r['Excess_CAGR(%)'].toFixed(2)}%</td>
             <td class="py-2 px-2 text-right num text-slate-300">${r['Vol(%)'].toFixed(2)}%</td>
@@ -1465,29 +1570,30 @@
       }).join('');
 
       const lg = DATA.lgbm;
-      document.getElementById('lgbmMetricsSub').textContent = `OOS期間: ${lg.oos_start} 〜 ${lg.oos_end} | 平均IC: ${lg.IC_mean >= 0 ? '+' : ''}${lg.IC_mean} (ICIR ${lg.ICIR}) / Rank IC: ${lg.RankIC_mean >= 0 ? '+' : ''}${lg.RankIC_mean}`;
-      document.getElementById('lgbmMonthsBadge').textContent = `${lg.n_months}ヶ月 完全OOS`;
+      const icNote = Math.abs(lg.RankIC_mean) < 0.02 ? 'ほぼランダム水準（実用には材料不足）' : '予測力あり';
+      document.getElementById('lgbmMetricsSub').textContent = `検証期間: ${lg.oos_start} 〜 ${lg.oos_end} ｜ 予測の当たりやすさ(順位相関): ${lg.RankIC_mean >= 0 ? '+' : ''}${lg.RankIC_mean} → ${icNote}`;
+      document.getElementById('lgbmMonthsBadge').textContent = `${lg.n_months}ヶ月 本番検証`;
 
       const t3 = lg.LGBM_Top3_Net, b3 = lg.LGBM_Bottom3_Gross, tp = lg.TOPIX_SamePeriod;
       document.getElementById('lgbmCardsGrid').innerHTML = `
         <div class="p-3 rounded-lg bg-quantBg border border-quantBorder">
-          <div class="text-slate-400">LightGBM Top3 (コスト控除)</div>
-          <div class="num font-bold text-emerald-400 text-sm mt-0.5">CAGR ${t3['CAGR(%)']}% / SR ${t3.Sharpe}</div>
-          <div class="text-[11px] text-slate-500 num">Vol ${t3['Vol(%)']}% / MaxDD ${t3['MaxDD(%)']}%</div>
+          <div class="text-slate-400">AI予想の上位3業種（コスト差引後）</div>
+          <div class="num font-bold text-emerald-400 text-sm mt-0.5">年率 ${t3['CAGR(%)']}% / 効率 ${t3.Sharpe}</div>
+          <div class="text-[11px] text-slate-500 num">荒さ ${t3['Vol(%)']}% / 最大下落 ${t3['MaxDD(%)']}%</div>
         </div>
         <div class="p-3 rounded-lg bg-quantBg border border-quantBorder">
-          <div class="text-slate-400">Benchmark: TOPIX</div>
-          <div class="num font-bold text-white text-sm mt-0.5">CAGR ${tp['CAGR(%)']}% / SR ${tp.Sharpe}</div>
-          <div class="text-[11px] text-slate-500 num">Vol ${tp['Vol(%)']}% / MaxDD ${tp['MaxDD(%)']}%</div>
+          <div class="text-slate-400">市場平均 TOPIX（同じ期間）</div>
+          <div class="num font-bold text-white text-sm mt-0.5">年率 ${tp['CAGR(%)']}% / 効率 ${tp.Sharpe}</div>
+          <div class="text-[11px] text-slate-500 num">荒さ ${tp['Vol(%)']}% / 最大下落 ${tp['MaxDD(%)']}%</div>
         </div>
         <div class="p-3 rounded-lg bg-quantBg border border-quantBorder">
-          <div class="text-slate-400">LightGBM Bottom3 (参考グロス)</div>
-          <div class="num font-bold text-rose-400 text-sm mt-0.5">CAGR ${b3['CAGR(%)']}% / SR ${b3.Sharpe}</div>
-          <div class="text-[11px] text-slate-500 num">Vol ${b3['Vol(%)']}% / MaxDD ${b3['MaxDD(%)']}%</div>
+          <div class="text-slate-400">AI予想の下位3業種（参考・手数料前）</div>
+          <div class="num font-bold text-rose-400 text-sm mt-0.5">年率 ${b3['CAGR(%)']}% / 効率 ${b3.Sharpe}</div>
+          <div class="text-[11px] text-slate-500 num">荒さ ${b3['Vol(%)']}% / 最大下落 ${b3['MaxDD(%)']}%</div>
         </div>
       `;
 
-      document.getElementById('lgbmSigDateSub').textContent = `予測基準日: ${lg.Latest_Date}（翌月 対TOPIX超過リターン予測・※Rank ICが低いため参考指標）`;
+      document.getElementById('lgbmSigDateSub').textContent = `基準日: ${lg.Latest_Date}（翌月に市場平均より何%強そうかのAI予測値・※当たりやすさが低いため参考程度）`;
       document.getElementById('lgbmSignalsGrid').innerHTML = (lg.Latest_Signals || []).map(s => {
         const v = s.pred_excess_pct;
         const c = v > 0.3 ? 'border-emerald-500/40 text-emerald-400' : (v < -0.2 ? 'border-rose-500/40 text-rose-400' : 'border-quantBorder text-slate-300');
@@ -1504,15 +1610,21 @@
         data: {
           labels: lq.dates,
           datasets: [
-            { label: 'LightGBM Top3 (コスト控除)', data: lq.series['LightGBM Top3 (コスト控除後)'], borderColor: '#10b981', borderWidth: 2.5, pointRadius: 1.5, tension: 0.2 },
-            { label: 'TOPIX (同期間)', data: lq.series['TOPIX (1306)'], borderColor: '#f8fafc', borderWidth: 2.5, borderDash: [6, 4], pointRadius: 1.5, tension: 0.2 },
-            { label: 'LightGBM Bottom3 (参考グロス)', data: lq.series['LightGBM Bottom3 (参考/グロス)'], borderColor: '#f43f5e', borderWidth: 2, pointRadius: 1, tension: 0.2 }
+            { label: 'AI予想の上位3業種（コスト差引後）', data: lq.series['LightGBM Top3 (コスト控除後)'], borderColor: '#10b981', borderWidth: 2.5, pointRadius: 1.5, tension: 0.2 },
+            { label: '市場平均 TOPIX（同じ期間）', data: lq.series['TOPIX (1306)'], borderColor: '#f8fafc', borderWidth: 2.5, borderDash: [6, 4], pointRadius: 1.5, tension: 0.2 },
+            { label: 'AI予想の下位3業種（参考）', data: lq.series['LightGBM Bottom3 (参考/グロス)'], borderColor: '#f43f5e', borderWidth: 2, pointRadius: 1, tension: 0.2 }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } } },
-          scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } }
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}万円` } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } },
+            y: { ticks: { callback: v => `${v}万円` } }
+          }
         }
       });
     }
@@ -1524,12 +1636,26 @@
       charts.featureImp = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: entries.map(e => e[0]),
-          datasets: [{ label: 'Mean Gain', data: entries.map(e => e[1]), backgroundColor: entries.map((_, i) => i < 2 ? '#f59e0b' : 'rgba(59, 130, 246, 0.75)'), borderRadius: 4 }]
+          labels: entries.map(e => niceFeature(e[0])),
+          datasets: [{ label: 'AIの重視度', data: entries.map(e => e[1]), backgroundColor: entries.map((_, i) => i < 2 ? '#f59e0b' : 'rgba(59, 130, 246, 0.75)'), borderRadius: 4 }]
         },
         options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-          scales: { x: { grid: { color: 'rgba(30, 41, 59, 0.7)' } }, y: { grid: { display: false }, ticks: { font: { family: '"JetBrains Mono", monospace', size: 11 } } } }
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const rawKey = entries[items[0].dataIndex][0];
+                  return `${niceFeature(rawKey)} (${rawKey})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(30, 41, 59, 0.7)' }, title: { display: true, text: '重視度スコア', color: '#94a3b8' } },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
         }
       });
     }
@@ -1540,10 +1666,10 @@
     function renderNisaStaticViews() {
       const nw = DATA.nisa_watch;
       if (!nw) return;
-      document.getElementById('nisaFxBadge').textContent = `USD/JPY: ${nw.fx.latest_usdjpy}円 (3年 ${nw.fx.usdjpy_3y_chg_pct >= 0 ? '+' : ''}${nw.fx.usdjpy_3y_chg_pct}% / 5年 +${nw.fx.usdjpy_5y_chg_pct}%)`;
+      document.getElementById('nisaFxBadge').textContent = `ドル円: ${nw.fx.latest_usdjpy}円 (3年 ${nw.fx.usdjpy_3y_chg_pct >= 0 ? '+' : ''}${nw.fx.usdjpy_3y_chg_pct}% / 5年 +${nw.fx.usdjpy_5y_chg_pct}%)`;
 
       document.getElementById('nisaTableBody').innerHTML = nw.items.map(it => {
-        const usdNote = it.usd_cagr_3y !== null ? `<div class="text-[10px] text-slate-500 num">(USD ${it.usd_cagr_3y}%)</div>` : '';
+        const usdNote = it.usd_cagr_3y !== null ? `<div class="text-[10px] text-slate-500 num">(ドル建 ${it.usd_cagr_3y}%)</div>` : '';
         const divTxt = it.div_cagr_3y_pct !== null
           ? `<span class="${it.div_cagr_3y_pct >= 0 ? 'text-emerald-400' : 'text-amber-300'}">${it.div_cagr_3y_pct >= 0 ? '+' : ''}${it.div_cagr_3y_pct.toFixed(1)}%</span>`
           : `<span class="text-slate-500">—</span>`;
@@ -1604,7 +1730,7 @@
       };
 
       list.forEach(item => { html += renderRow(item.name, item); });
-      html += renderRow('TOPIX (1306 比較)', topixM, true);
+      html += renderRow('市場平均 TOPIX (比較)', topixM, true);
       html += `</tbody>`;
       table.innerHTML = html;
     }
@@ -1627,7 +1753,7 @@
       }));
       if (eq.series.topix) {
         datasets.push({
-          label: 'TOPIX (1306)',
+          label: '市場平均 TOPIX',
           data: eq.series.topix,
           borderColor: '#f8fafc',
           borderDash: [6, 4],
@@ -1641,10 +1767,13 @@
         data: { labels: eq.dates, datasets },
         options: {
           responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } } },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}万円` } }
+          },
           scales: {
             x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } },
-            y: { ticks: { callback: v => v } }
+            y: { ticks: { callback: v => `${v}万円` } }
           }
         }
       });
@@ -1683,14 +1812,14 @@
                   const c = is3y ? m.cagr_3y : m.cagr_5y;
                   const sr = is3y ? m.sharpe_3y : m.sharpe_5y;
                   const mdd = is3y ? m.mdd_3y : m.mdd_5y;
-                  return `${m.short_name} | 利回り: ${m.ttm_yield_pct}% | ${is3y ? '3年' : '5年'}CAGR: ${c}% | SR: ${sr} | MaxDD: ${mdd}%`;
+                  return `${m.short_name} | 利回り: ${m.ttm_yield_pct}% | ${is3y ? '3年' : '5年'}年率: ${c}% | 効率: ${sr} | 最大下落: ${mdd}%`;
                 }
               }
             }
           },
           scales: {
-            x: { title: { display: true, text: '直近12ヶ月 分配利回り (TTM %)', color: '#94a3b8' }, ticks: { callback: v => `${v}%` } },
-            y: { title: { display: true, text: `${is3y ? '直近3年' : '直近5年'} 円建て年率CAGR (%)`, color: '#94a3b8' }, ticks: { callback: v => `${v}%` } }
+            x: { title: { display: true, text: '直近1年の分配利回り (%)', color: '#94a3b8' }, ticks: { callback: v => `${v}%` } },
+            y: { title: { display: true, text: `${is3y ? '直近3年' : '直近5年'} 円建て年率リターン (%)`, color: '#94a3b8' }, ticks: { callback: v => `${v}%` } }
           }
         }
       });
