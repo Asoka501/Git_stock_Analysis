@@ -423,7 +423,7 @@ def analyze_monthly_anomalies(close_df: pd.DataFrame, split_year: int = 2016):
         for m in range(1, 13):
             rm = s[s.index.month == m]
             exm = ex[ex.index.month == m]
-            if len(rm) < 2:
+            if len(rm) < 1:
                 continue
             t_stat, p_val = stats.ttest_1samp(rm, 0.0) if len(rm) >= 2 else (0.0, 1.0)
             ex_t, ex_p = stats.ttest_1samp(exm, 0.0) if len(exm) >= 2 else (0.0, 1.0)
@@ -566,10 +566,10 @@ def analyze_calendar_anomalies(close_df: pd.DataFrame):
 def build_window_bundle(close_df: pd.DataFrame, key: str, label: str, years: int | None):
     end_dt = close_df.index.max()
     if years is not None:
-        # Include 1 extra month so pct_change() covers exact N years
+        # Include 1 extra month so pct_change() covers exact N years (12 months for 1y)
         start_cut = end_dt - pd.DateOffset(years=years, months=1)
         sub_df = close_df[close_df.index >= start_cut].copy()
-        split_year = int((end_dt - pd.DateOffset(years=years // 2)).year)
+        split_year = int((end_dt - pd.DateOffset(years=max(1, years // 2))).year)
     else:
         sub_df = close_df.copy()
         split_year = 2016
@@ -577,6 +577,9 @@ def build_window_bundle(close_df: pd.DataFrame, key: str, label: str, years: int
     ov_df = analyze_sector_overview(sub_df)
     anom_df, pivot_ret, pivot_ex, topix_monthly = analyze_monthly_anomalies(sub_df, split_year=split_year)
     sim_df, tom_df, dow_df, mar_sep_df = analyze_calendar_anomalies(sub_df)
+
+    pivot_ret = pivot_ret.reindex(columns=range(1, 13))
+    pivot_ex = pivot_ex.reindex(columns=range(1, 13))
 
     if years is None:
         robust_pos = anom_df[
@@ -588,6 +591,11 @@ def build_window_bundle(close_df: pd.DataFrame, key: str, label: str, years: int
         robust_ex_neg = anom_df[
             (anom_df["ex_consistent_sign"]) & (anom_df["ex_first_pct"] < -0.3) & (anom_df["ex_second_pct"] < -0.3) & (anom_df["ex_p_val"] < 0.05)
         ].sort_values("excess_pct", ascending=True)
+    elif years == 1:
+        # 1-year window: show strongest / weakest actual months in the past 12 months
+        robust_pos = anom_df[anom_df["mean_ret_pct"] > 3.0].sort_values("mean_ret_pct", ascending=False)
+        robust_ex_pos = anom_df[anom_df["excess_pct"] > 2.0].sort_values("excess_pct", ascending=False)
+        robust_ex_neg = anom_df[anom_df["excess_pct"] < -2.0].sort_values("excess_pct", ascending=True)
     else:
         # For 5y/3y, sample count per month is 3-5, so highlight highest win-rate & return pairs
         robust_pos = anom_df[
@@ -612,11 +620,11 @@ def build_window_bundle(close_df: pd.DataFrame, key: str, label: str, years: int
         "total_pairs": int(len(anom_df)),
         "topix_monthly": topix_monthly,
         "monthly_matrix": [
-            {"sector": idx, **{str(m): float(pivot_ret.loc[idx, m]) for m in range(1, 13)}}
+            {"sector": idx, **{str(m): (float(pivot_ret.loc[idx, m]) if pd.notna(pivot_ret.loc[idx, m]) else 0.0) for m in range(1, 13)}}
             for idx in pivot_ret.index
         ],
         "monthly_excess_matrix": [
-            {"sector": idx, **{str(m): float(pivot_ex.loc[idx, m]) for m in range(1, 13)}}
+            {"sector": idx, **{str(m): (float(pivot_ex.loc[idx, m]) if pd.notna(pivot_ex.loc[idx, m]) else 0.0) for m in range(1, 13)}}
             for idx in pivot_ex.index
         ],
         "robust_pos": robust_pos[["sector", "month", "n_years", "mean_ret_pct", "win_rate_pct", "first_half_pct", "second_half_pct", "p_val"]].head(8).to_dict(orient="records"),
@@ -632,11 +640,12 @@ def build_window_bundle(close_df: pd.DataFrame, key: str, label: str, years: int
 
 
 def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame):
-    """NISA高配当ウォッチ7銘柄（＋TOPIX比較）の円建て3年/5年/全期間・分配利回り・増配推移・月別買い場を算出"""
+    """NISA高配当ウォッチ7銘柄（＋TOPIX比較）の円建て1年/3年/5年/全期間・分配利回り・増配推移・月別買い場を算出"""
     print("Step 6.5: Fetching & analyzing NISA High-Dividend Watchlist (JPY Total Return)...")
     fx_df = clean_etf_history("USDJPY=X", save_raw=True)
     fx_close = fx_df["close"].sort_index()
     latest_fx = round(float(fx_close.iloc[-1]), 2)
+    fx_1y_ago = float(fx_close[fx_close.index >= fx_close.index.max() - pd.DateOffset(years=1)].iloc[0])
     fx_3y_ago = float(fx_close[fx_close.index >= fx_close.index.max() - pd.DateOffset(years=3)].iloc[0])
     fx_5y_ago = float(fx_close[fx_close.index >= fx_close.index.max() - pd.DateOffset(years=5)].iloc[0])
 
@@ -660,7 +669,6 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
             nisa_tr_jpy[item["id"]] = df["close"]
             nisa_tr_usd[item["id"]] = None
 
-        # Also export Qlib-compatible CSV for non-benchmark NISA ETFs
         if t not in ohlcv_existing:
             qdf = df.reset_index().rename(columns={"Date": "date"})
             qdf["date"] = pd.to_datetime(qdf["date"]).dt.strftime("%Y-%m-%d")
@@ -669,7 +677,6 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
                 QLIB_CSV_DIR / f"NISA_{sym}.csv", index=False
             )
 
-    # Include TOPIX (1306.T) as reference benchmark
     topix_series = close_df_existing["1306.T"].dropna()
     end_dt = topix_series.index.max()
 
@@ -691,13 +698,16 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
     eq_map = {"topix": topix_series, **nisa_tr_jpy}
     equity_5y = build_equity(eq_map, 5)
     equity_3y = build_equity(eq_map, 3)
+    equity_1y = build_equity(eq_map, 1)
 
     rows = []
     monthly_5y_list = []
     monthly_3y_list = []
+    monthly_1y_list = []
     topix_m_ret = topix_series.resample("ME").last().pct_change().dropna()
     topix_m_5y = topix_m_ret[topix_m_ret.index >= end_dt - pd.DateOffset(years=5)]
     topix_m_3y = topix_m_ret[topix_m_ret.index >= end_dt - pd.DateOffset(years=3)]
+    topix_m_1y = topix_m_ret[topix_m_ret.index >= end_dt - pd.DateOffset(years=1)]
 
     for item in NISA_WATCHLIST:
         t = item["ticker"]
@@ -709,19 +719,22 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
 
         m_5y = m_jpy[m_jpy.index >= end_dt - pd.DateOffset(years=5)]
         m_3y = m_jpy[m_jpy.index >= end_dt - pd.DateOffset(years=3)]
+        m_1y = m_jpy[m_jpy.index >= end_dt - pd.DateOffset(years=1)]
 
         met_all = calc_perf_metrics(m_jpy, 12)
         met_5y = calc_perf_metrics(m_5y, 12)
         met_3y = calc_perf_metrics(m_3y, 12)
+        met_1y = calc_perf_metrics(m_1y, 12)
 
+        usd_cagr_1y = None
         usd_cagr_3y = None
         usd_cagr_5y = None
         if nisa_tr_usd[item["id"]] is not None:
             m_usd = nisa_tr_usd[item["id"]].resample("ME").last().pct_change().dropna()
             usd_cagr_5y = calc_perf_metrics(m_usd[m_usd.index >= end_dt - pd.DateOffset(years=5)], 12).get("CAGR(%)")
             usd_cagr_3y = calc_perf_metrics(m_usd[m_usd.index >= end_dt - pd.DateOffset(years=3)], 12).get("CAGR(%)")
+            usd_cagr_1y = calc_perf_metrics(m_usd[m_usd.index >= end_dt - pd.DateOffset(years=1)], 12).get("CAGR(%)")
 
-        # TTM Dividend Yield & TTM 3-year Dividend CAGR (immune to partial calendar year)
         last_price = float(df["price_split"].iloc[-1])
         last_dt = df.index.max()
         ttm_div = float(df.loc[df.index > last_dt - pd.Timedelta(days=365), "div_split"].sum())
@@ -734,23 +747,23 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
         div_cagr_3y = None
         if ttm_div > 0 and ttm_3y_ago > 0:
             raw_cagr = ((ttm_div / ttm_3y_ago) ** (1 / 3) - 1) * 100
-            # Guard against extreme split-metadata outlier on older dividends (>50% or <-40%)
             if -40.0 <= raw_cagr <= 60.0:
                 div_cagr_3y = round(float(raw_cagr), 2)
 
         ann_div = df["div_split"].resample("YE").sum()
         ann_div_dict = {str(d.year): round(float(v), 2) for d, v in ann_div.items() if v > 0 and d.year >= 2020}
 
-        # Monthly buy-opportunity pattern (5y & 3y)
-        m_avg_5y = {str(m): round(float(m_5y[m_5y.index.month == m].mean() * 100), 2) for m in range(1, 13)}
-        m_avg_3y = {str(m): round(float(m_3y[m_3y.index.month == m].mean() * 100), 2) for m in range(1, 13)}
-        # Best dip months (lowest average return = potential buy/dip months) & strongest months
+        m_avg_5y = {str(m): round(float(m_5y[m_5y.index.month == m].mean() * 100), 2) if len(m_5y[m_5y.index.month == m]) else 0.0 for m in range(1, 13)}
+        m_avg_3y = {str(m): round(float(m_3y[m_3y.index.month == m].mean() * 100), 2) if len(m_3y[m_3y.index.month == m]) else 0.0 for m in range(1, 13)}
+        m_avg_1y = {str(m): round(float(m_1y[m_1y.index.month == m].mean() * 100), 2) if len(m_1y[m_1y.index.month == m]) else 0.0 for m in range(1, 13)}
+
         sorted_m5 = sorted(m_avg_5y.items(), key=lambda kv: kv[1])
         dip_months = [int(kv[0]) for kv in sorted_m5[:2]]
         strong_months = [int(kv[0]) for kv in sorted_m5[-2:]][::-1]
 
         monthly_5y_list.append({"id": item["id"], "name": item["short_name"], "color": item["color"], **m_avg_5y})
         monthly_3y_list.append({"id": item["id"], "name": item["short_name"], "color": item["color"], **m_avg_3y})
+        monthly_1y_list.append({"id": item["id"], "name": item["short_name"], "color": item["color"], **m_avg_1y})
 
         rows.append({
             **item,
@@ -760,6 +773,11 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
             "ttm_yield_pct": ttm_yield,
             "div_cagr_3y_pct": div_cagr_3y,
             "annual_divs": ann_div_dict,
+            "cagr_1y": met_1y.get("CAGR(%)"),
+            "vol_1y": met_1y.get("Vol(%)"),
+            "sharpe_1y": met_1y.get("Sharpe"),
+            "mdd_1y": met_1y.get("MaxDD(%)"),
+            "win_1y": met_1y.get("WinRate(%)"),
             "cagr_3y": met_3y.get("CAGR(%)"),
             "vol_3y": met_3y.get("Vol(%)"),
             "sharpe_3y": met_3y.get("Sharpe"),
@@ -773,19 +791,20 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
             "cagr_all": met_all.get("CAGR(%)"),
             "sharpe_all": met_all.get("Sharpe"),
             "mdd_all": met_all.get("MaxDD(%)"),
+            "usd_cagr_1y": usd_cagr_1y,
             "usd_cagr_3y": usd_cagr_3y,
             "usd_cagr_5y": usd_cagr_5y,
             "dip_months_5y": dip_months,
             "strong_months_5y": strong_months,
         })
 
-    # Save flat CSV summary
     flat_cols = [
         "ticker", "short_name", "market", "fee_fund", "fee_etf", "payout_months", "rakuten_ok",
         "ttm_yield_pct", "div_cagr_3y_pct",
+        "cagr_1y", "sharpe_1y", "mdd_1y",
         "cagr_3y", "vol_3y", "sharpe_3y", "mdd_3y",
         "cagr_5y", "vol_5y", "sharpe_5y", "mdd_5y",
-        "usd_cagr_3y", "usd_cagr_5y",
+        "usd_cagr_1y", "usd_cagr_3y", "usd_cagr_5y",
     ]
     nisa_df = pd.DataFrame(rows)
     nisa_df[flat_cols].to_csv(PROC_DIR / "nisa_high_dividend.csv", index=False, encoding="utf-8-sig")
@@ -793,22 +812,27 @@ def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame
     nisa_bundle = {
         "fx": {
             "latest_usdjpy": latest_fx,
+            "usdjpy_1y_chg_pct": round((latest_fx / fx_1y_ago - 1) * 100, 1),
             "usdjpy_3y_chg_pct": round((latest_fx / fx_3y_ago - 1) * 100, 1),
             "usdjpy_5y_chg_pct": round((latest_fx / fx_5y_ago - 1) * 100, 1),
         },
         "topix_ref": {
+            "1y": calc_perf_metrics(topix_m_1y, 12),
             "3y": calc_perf_metrics(topix_m_3y, 12),
             "5y": calc_perf_metrics(topix_m_5y, 12),
-            "monthly_5y": {str(m): round(float(topix_m_5y[topix_m_5y.index.month == m].mean() * 100), 2) for m in range(1, 13)},
-            "monthly_3y": {str(m): round(float(topix_m_3y[topix_m_3y.index.month == m].mean() * 100), 2) for m in range(1, 13)},
+            "monthly_5y": {str(m): round(float(topix_m_5y[topix_m_5y.index.month == m].mean() * 100), 2) if len(topix_m_5y[topix_m_5y.index.month == m]) else 0.0 for m in range(1, 13)},
+            "monthly_3y": {str(m): round(float(topix_m_3y[topix_m_3y.index.month == m].mean() * 100), 2) if len(topix_m_3y[topix_m_3y.index.month == m]) else 0.0 for m in range(1, 13)},
+            "monthly_1y": {str(m): round(float(topix_m_1y[topix_m_1y.index.month == m].mean() * 100), 2) if len(topix_m_1y[topix_m_1y.index.month == m]) else 0.0 for m in range(1, 13)},
         },
         "items": rows,
         "equity_5y": equity_5y,
         "equity_3y": equity_3y,
+        "equity_1y": equity_1y,
         "monthly_5y": monthly_5y_list,
         "monthly_3y": monthly_3y_list,
+        "monthly_1y": monthly_1y_list,
     }
-    return nisa_bundle, nisa_df
+    return nisa_bundle, nisa_df, nisa_tr_jpy
 
 
 def run_rule_backtests(close_df: pd.DataFrame):
@@ -1050,13 +1074,356 @@ def run_qlib_style_lgbm(ohlcv: dict, close_df: pd.DataFrame):
         "LGBM_Bottom3_Gross": calc_perf_metrics(s_bot3, 12),
         "TOPIX_SamePeriod": calc_perf_metrics(s_bench, 12),
         "Top10_Features": imp_mean.head(10).round(2).to_dict(),
-        "Latest_Date": sig_date,
+        "Latest_Date": str(close_df.index.max().date()),
         "Latest_Signals": latest_signals.to_dict(orient="records"),
     }
     return summary, pred_df, imp_mean, oos_eq
 
 
-def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle):
+def run_future_forecast(close_df: pd.DataFrame, nisa_tr_jpy: dict, n_sims: int = 5000):
+    """過去15〜18年の蓄積データから、季節ブートストラップ × 5,000回モンテカルロで半年後・1年後をシミュレーション"""
+    print("Step 6.7: Running 6M/12M probabilistic future forecast (Seasonal Bootstrap Monte Carlo)...")
+    rng = np.random.default_rng(42)
+
+    targets = [
+        ("1306.T", "市場平均 TOPIX (1306)", "指数", "#f8fafc", close_df["1306.T"]),
+        ("1321.T", "日経平均 225 (1321)", "指数", "#60a5fa", close_df["1321.T"]),
+        ("1489.T", "日経高配当50 (1489)", "高配当", "#10b981", close_df["1489.T"]),
+    ]
+    if "schd_jpy" in nisa_tr_jpy:
+        targets.append(("SCHD_JPY", "米国高配当 SCHD (円換算)", "高配当", "#3b82f6", nisa_tr_jpy["schd_jpy"]))
+    if "1343.T" in close_df.columns:
+        targets.append(("1343.T", "東証REIT指数 (1343)", "指数", "#a78bfa", close_df["1343.T"]))
+    for t, sec_name in SECTORS.items():
+        if t in close_df.columns:
+            targets.append((t, f"{sec_name} ({t.split('.')[0]})", SECTOR_CATEGORIES.get(t, "業種"), "#34d399", close_df[t]))
+
+    end_dt = close_df.index.max()
+    # Future 12 monthly labels starting next month
+    base_ym = pd.Timestamp(year=end_dt.year, month=end_dt.month, day=1)
+    future_months_ts = [base_ym + pd.DateOffset(months=k) for k in range(1, 13)]
+    future_dates = [ts.strftime("%Y-%m") for ts in future_months_ts]
+    future_month_nums = [ts.month for ts in future_months_ts]
+
+    series_map = {}
+    summary_rows = []
+
+    for key, label, cat, color, raw_s in targets:
+        s = raw_s.dropna()
+        m_price = s.resample("ME").last().dropna()
+        m_ret = m_price.pct_change().dropna()
+        if len(m_ret) < 36:
+            continue
+
+        # Historical last 12 months normalized so current (latest point) = 100.0
+        hist_tail = m_price.tail(13)
+        hist_dates = [d.strftime("%Y-%m") for d in hist_tail.index]
+        cur_val = float(hist_tail.iloc[-1])
+        hist_vals = [round(float(v / cur_val * 100.0), 1) for v in hist_tail.values]
+
+        # Shrinkage drift: blend long-term monthly mean (75%) + recent 5y monthly mean (25%)
+        # Cap excessive recent drift to avoid unrealistic straight-line extrapolation
+        ret_5y = m_ret.tail(60)
+        lt_mean = float(m_ret.mean())
+        r5_mean = float(ret_5y.mean())
+        drift_adj = float(np.clip((r5_mean - lt_mean) * 0.25, -0.006, 0.006))
+
+        # Group historical returns by calendar month
+        by_month = {}
+        all_arr = m_ret.values
+        for m in range(1, 13):
+            arr = m_ret[m_ret.index.month == m].values
+            by_month[m] = arr if len(arr) >= 5 else all_arr
+
+        # Run 5,000 seasonal bootstrap paths (12 steps)
+        paths = np.ones((n_sims, 13), dtype=float) * 100.0
+        seasonal_line = [100.0]
+        for step, m_num in enumerate(future_month_nums, start=1):
+            pool = by_month[m_num]
+            sampled = rng.choice(pool, size=n_sims, replace=True) + drift_adj
+            sampled = np.clip(sampled, -0.35, 0.35)
+            paths[:, step] = paths[:, step - 1] * (1.0 + sampled)
+            seasonal_line.append(round(seasonal_line[-1] * (1.0 + float(np.mean(pool)) + drift_adj), 1))
+
+        # Percentiles at each step (step 1..12)
+        p10 = [round(float(v), 1) for v in np.percentile(paths[:, 1:], 10, axis=0)]
+        p25 = [round(float(v), 1) for v in np.percentile(paths[:, 1:], 25, axis=0)]
+        p50 = [round(float(v), 1) for v in np.percentile(paths[:, 1:], 50, axis=0)]
+        p75 = [round(float(v), 1) for v in np.percentile(paths[:, 1:], 75, axis=0)]
+        p90 = [round(float(v), 1) for v in np.percentile(paths[:, 1:], 90, axis=0)]
+
+        prob_up_6m = round(float((paths[:, 6] > 100.0).mean() * 100.0), 1)
+        prob_up_12m = round(float((paths[:, 12] > 100.0).mean() * 100.0), 1)
+        med_6m_pct = round(p50[5] - 100.0, 1)
+        med_12m_pct = round(p50[11] - 100.0, 1)
+
+        series_map[key] = {
+            "key": key,
+            "label": label,
+            "category": cat,
+            "color": color,
+            "n_months_history": int(len(m_ret)),
+            "hist_dates": hist_dates,
+            "hist_vals": hist_vals,
+            "future_dates": future_dates,
+            "p10": p10,
+            "p25": p25,
+            "p50": p50,
+            "p75": p75,
+            "p90": p90,
+            "seasonal_avg": seasonal_line[1:],
+            "summary_6m": {
+                "date": future_dates[5],
+                "p10": p10[5], "p25": p25[5], "p50": p50[5], "p75": p75[5], "p90": p90[5],
+                "med_ret_pct": med_6m_pct, "prob_up_pct": prob_up_6m,
+            },
+            "summary_12m": {
+                "date": future_dates[11],
+                "p10": p10[11], "p25": p25[11], "p50": p50[11], "p75": p75[11], "p90": p90[11],
+                "med_ret_pct": med_12m_pct, "prob_up_pct": prob_up_12m,
+            },
+        }
+        summary_rows.append({
+            "key": key,
+            "label": label,
+            "category": cat,
+            "n_years": round(len(m_ret) / 12.0, 1),
+            "m6_med_pct": med_6m_pct,
+            "m6_p25_pct": round(p25[5] - 100.0, 1),
+            "m6_p75_pct": round(p75[5] - 100.0, 1),
+            "m6_prob_up": prob_up_6m,
+            "m12_med_pct": med_12m_pct,
+            "m12_p25_pct": round(p25[11] - 100.0, 1),
+            "m12_p75_pct": round(p75[11] - 100.0, 1),
+            "m12_p10_pct": round(p10[11] - 100.0, 1),
+            "m12_p90_pct": round(p90[11] - 100.0, 1),
+            "m12_prob_up": prob_up_12m,
+        })
+
+    summary_df = pd.DataFrame(summary_rows).sort_values("m12_med_pct", ascending=False)
+    summary_df.to_csv(PROC_DIR / "forecast_summary.csv", index=False, encoding="utf-8-sig")
+
+    return {
+        "as_of": str(end_dt.date()),
+        "n_sims": n_sims,
+        "method": "過去15〜18年の同月リターン分布＋直近5年トレンド縮小ブレンド（5,000回モンテカルロ）",
+        "future_dates": future_dates,
+        "default_key": "1306.T",
+        "ranking": summary_df.to_dict(orient="records"),
+        "series": series_map,
+    }, summary_df
+
+
+ZODIAC_INFO = [
+    {"idx": 0,  "kanji": "子", "yomi": "ね",     "proverb": "子繁栄（繁栄の年）",     "stance": "強気", "years_hint": "2008, 2020"},
+    {"idx": 1,  "kanji": "丑", "yomi": "うし",   "proverb": "丑つまずき（調整注意）", "stance": "弱気", "years_hint": "2009, 2021"},
+    {"idx": 2,  "kanji": "寅", "yomi": "とら",   "proverb": "寅千里を走る（急騰/波乱）","stance": "中立", "years_hint": "2010, 2022"},
+    {"idx": 3,  "kanji": "卯", "yomi": "う",     "proverb": "卯跳ねる（上昇しやすい）","stance": "強気", "years_hint": "2011, 2023"},
+    {"idx": 4,  "kanji": "辰", "yomi": "たつ",   "proverb": "辰巳天井（高値をつけやすい）","stance": "強気", "years_hint": "2012, 2024"},
+    {"idx": 5,  "kanji": "巳", "yomi": "み",     "proverb": "辰巳天井（高値圏）",     "stance": "強気", "years_hint": "2013, 2025"},
+    {"idx": 6,  "kanji": "午", "yomi": "うま",   "proverb": "午尻下がり（後半失速に注意）","stance": "弱気", "years_hint": "2014, 2026"},
+    {"idx": 7,  "kanji": "未", "yomi": "ひつじ", "proverb": "未辛抱（辛抱・横ばいの年）","stance": "弱気", "years_hint": "2015, 2027"},
+    {"idx": 8,  "kanji": "申", "yomi": "さる",   "proverb": "申酉騒ぐ（値動き大）",   "stance": "中立", "years_hint": "2016, 2028"},
+    {"idx": 9,  "kanji": "酉", "yomi": "とり",   "proverb": "申酉騒ぐ（活発な相場）", "stance": "中立", "years_hint": "2017, 2029"},
+    {"idx": 10, "kanji": "戌", "yomi": "いぬ",   "proverb": "戌笑い（上昇して笑顔）", "stance": "強気", "years_hint": "2018, 2030"},
+    {"idx": 11, "kanji": "亥", "yomi": "い",     "proverb": "亥固まる（地盤固め）",   "stance": "強気", "years_hint": "2019, 2031"},
+]
+
+
+def year_to_zodiac_idx(year: int) -> int:
+    # 2020 is 子 (0), 2026 is 午 (6), 2027 is 未 (7)
+    return (year - 2020) % 12
+
+
+def analyze_zodiac_cycle(close_df: pd.DataFrame):
+    """日経平均 62年超（1965〜2026・干支5周超）＋TOPIX-17業種による干支（十二支）12年サイクル分析＆シミュレーション"""
+    print("Step 6.8: Fetching Nikkei 225 long history (1965-) & running 12-year Zodiac cycle analysis...")
+    t_n225 = yf.Ticker("^N225")
+    raw_n225 = t_n225.history(period="max", auto_adjust=False)
+    if raw_n225.index.tz is not None:
+        raw_n225.index = raw_n225.index.tz_localize(None)
+    raw_n225 = raw_n225[~raw_n225.index.duplicated(keep="last")].sort_index()
+    raw_out = raw_n225.reset_index().rename(columns={"Date": "date"})
+    raw_out["date"] = pd.to_datetime(raw_out["date"]).dt.strftime("%Y-%m-%d")
+    raw_out.to_csv(RAW_DIR / "RAW_N225_LONG.csv", index=False)
+
+    n225_close = raw_n225["Close"].dropna()
+    # Annual return per calendar year (using first trading day close for 1965, prior year-end close thereafter)
+    y_last = n225_close.resample("YE").last()
+    y_ret_map = {}
+    years_all = sorted(n225_close.index.year.unique())
+    prev_end = None
+    for yr in years_all:
+        sub = n225_close[n225_close.index.year == yr]
+        if len(sub) < 10:
+            continue
+        start_px = prev_end if prev_end is not None else float(sub.iloc[0])
+        end_px = float(sub.iloc[-1])
+        y_ret_map[int(yr)] = (end_px / start_px) - 1.0
+        prev_end = end_px
+
+    cur_year = int(n225_close.index.max().year)
+    next_year = cur_year + 1
+    cur_z_idx = year_to_zodiac_idx(cur_year)
+    next_z_idx = year_to_zodiac_idx(next_year)
+
+    # 12 Zodiac stats over 62 years
+    z_rows = []
+    for z in ZODIAC_INFO:
+        idx = z["idx"]
+        yrs = [yr for yr in sorted(y_ret_map.keys()) if year_to_zodiac_idx(yr) == idx]
+        rets = [y_ret_map[yr] * 100.0 for yr in yrs]
+        mean_r = round(float(np.mean(rets)), 2) if rets else 0.0
+        med_r = round(float(np.median(rets)), 2) if rets else 0.0
+        win_r = round(float(np.mean([r > 0 for r in rets]) * 100.0), 1) if rets else 0.0
+        best_i = int(np.argmax(rets)) if rets else 0
+        worst_i = int(np.argmin(rets)) if rets else 0
+        # Check proverb consistency
+        if z["stance"] == "強気":
+            match_txt = "格言どおり強め" if mean_r >= 8.0 else ("やや控えめ" if mean_r >= 0 else "格言と逆")
+        elif z["stance"] == "弱気":
+            match_txt = "格言どおり弱め" if mean_r <= 5.0 else "実は強かった"
+        else:
+            match_txt = "波乱・メリハリ" if (max(rets) - min(rets)) >= 40 else "平均的"
+
+        z_rows.append({
+            **z,
+            "is_current": idx == cur_z_idx,
+            "is_next": idx == next_z_idx,
+            "n_years": len(yrs),
+            "years_list": yrs,
+            "mean_ret_pct": mean_r,
+            "median_ret_pct": med_r,
+            "win_rate_pct": win_r,
+            "best_year": f"{yrs[best_i]}年 ({rets[best_i]:+.1f}%)" if yrs else "-",
+            "worst_year": f"{yrs[worst_i]}年 ({rets[worst_i]:+.1f}%)" if yrs else "-",
+            "proverb_verdict": match_txt,
+        })
+
+    z_df = pd.DataFrame(z_rows)
+    z_df.to_csv(PROC_DIR / "zodiac_summary.csv", index=False, encoding="utf-8-sig")
+
+    # 62-year Zodiac Cycle Simulation (1965 -> 2026, 100万円 start)
+    sim_years = sorted(y_ret_map.keys())
+    weak_z = {1, 6, 7}       # 丑(つまずき)・午(尻下がり)・未(辛抱)
+    strong_z = {0, 3, 4, 5, 10, 11}  # 子・卯・辰・巳・戌・亥
+    # Top 6 historically strongest zodiacs (excluding proverb bias, purely historical)
+    # Use fixed proverb rules (no lookahead!) so simulation is honest
+    curves = {
+        "buy_hold": [100.0],
+        "avoid_weak3": [100.0],
+        "half_uma_hitsuji": [100.0],
+        "strong6_only": [100.0],
+    }
+    strat_rets = {k: [] for k in curves.keys()}
+
+    for yr in sim_years:
+        r = y_ret_map[yr]
+        zi = year_to_zodiac_idx(yr)
+        r_bh = r
+        r_av = 0.0 if zi in weak_z else r
+        r_half = 0.5 * r if zi in {6, 7} else r
+        r_st = r if zi in strong_z else 0.0
+        for k, rv in [("buy_hold", r_bh), ("avoid_weak3", r_av), ("half_uma_hitsuji", r_half), ("strong6_only", r_st)]:
+            strat_rets[k].append(rv)
+            curves[k].append(round(curves[k][-1] * (1.0 + rv), 1))
+
+    sim_labels = {
+        "buy_hold": "日経平均ずっと保有（全干支）",
+        "avoid_weak3": "弱気3干支(丑・午・未)だけ現金退避",
+        "half_uma_hitsuji": "午年・未年だけ投資を半分に縮小",
+        "strong6_only": "強気6干支(子卯辰巳戌亥)だけ投資",
+    }
+    sim_metrics = []
+    for k, name in sim_labels.items():
+        s_yr = pd.Series(strat_rets[k], index=sim_years)
+        m = calc_perf_metrics(s_yr, periods_per_year=1)
+        sim_metrics.append({
+            "key": k,
+            "name": name,
+            "final_man": curves[k][-1],
+            "cagr_pct": m.get("CAGR(%)"),
+            "vol_pct": m.get("Vol(%)"),
+            "sharpe": m.get("Sharpe"),
+            "mdd_pct": m.get("MaxDD(%)"),
+            "win_rate_pct": m.get("WinRate(%)"),
+        })
+
+    # Next year's zodiac (2027 = 未年) intra-year monthly trajectory across all past 未 years
+    next_z_years = [yr for yr in sim_years if year_to_zodiac_idx(yr) == next_z_idx]
+    m_n225 = n225_close.resample("ME").last()
+    next_z_paths = {}
+    avg_accum = {m: [] for m in range(1, 13)}
+    for yr in next_z_years:
+        # Start from previous Dec close
+        prev_dec = m_n225[m_n225.index.year == yr - 1]
+        cur_ms = m_n225[m_n225.index.year == yr]
+        if cur_ms.empty:
+            continue
+        base_px = float(prev_dec.iloc[-1]) if not prev_dec.empty else float(n225_close[n225_close.index.year == yr].iloc[0])
+        pts = []
+        for m in range(1, 13):
+            sub_m = cur_ms[cur_ms.index.month == m]
+            if not sub_m.empty:
+                val = round(float(sub_m.iloc[-1] / base_px * 100.0), 1)
+                pts.append(val)
+                avg_accum[m].append(val)
+            else:
+                pts.append(None)
+        next_z_paths[str(yr)] = pts
+    next_z_avg_path = [round(float(np.mean(avg_accum[m])), 1) if avg_accum[m] else 100.0 for m in range(1, 13)]
+
+    # TOPIX-17 Sector performance during the last Next-Zodiac year (2015 未年) and Current-Zodiac years (2014 & 2026 午年)
+    sec_yr_last = close_df.resample("YE").last()
+    sec_yr_ret = sec_yr_last.pct_change()
+    last_next_z_yr = next_z_years[-1] if next_z_years else 2015
+    prev_cur_z_yrs = [yr for yr in sec_yr_ret.index.year if year_to_zodiac_idx(int(yr)) == cur_z_idx]
+
+    sector_next_z_rank = []
+    for t, sec_name in [("1306.T", "市場平均 TOPIX")] + list(SECTORS.items()):
+        if t not in sec_yr_ret.columns:
+            continue
+        s = sec_yr_ret[t]
+        r_last_next = s[s.index.year == last_next_z_yr]
+        r_cur_vals = s[s.index.year.isin(prev_cur_z_yrs)].dropna()
+        sector_next_z_rank.append({
+            "ticker": t.split(".")[0],
+            "sector": sec_name,
+            "last_next_z_year": int(last_next_z_yr),
+            "last_next_z_ret_pct": round(float(r_last_next.iloc[0] * 100.0), 1) if len(r_last_next) and pd.notna(r_last_next.iloc[0]) else None,
+            "cur_z_avg_pct": round(float(r_cur_vals.mean() * 100.0), 1) if len(r_cur_vals) else None,
+        })
+    sector_next_z_rank = sorted(
+        [x for x in sector_next_z_rank if x["last_next_z_ret_pct"] is not None],
+        key=lambda x: x["last_next_z_ret_pct"],
+        reverse=True,
+    )
+
+    return {
+        "n225_start": str(n225_close.index.min().date()),
+        "n225_end": str(n225_close.index.max().date()),
+        "n_years_total": len(sim_years),
+        "current_year": cur_year,
+        "current_zodiac": ZODIAC_INFO[cur_z_idx],
+        "next_year": next_year,
+        "next_zodiac": ZODIAC_INFO[next_z_idx],
+        "zodiac_stats": z_rows,
+        "simulation": {
+            "years": [sim_years[0] - 1] + sim_years,
+            "curves": curves,
+            "metrics": sim_metrics,
+        },
+        "next_zodiac_intrayear": {
+            "zodiac": ZODIAC_INFO[next_z_idx]["kanji"],
+            "years": next_z_years,
+            "paths": next_z_paths,
+            "avg_path": next_z_avg_path,
+        },
+        "sector_last_next_zodiac": sector_next_z_rank,
+    }, z_df
+
+
+def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle, forecast_bundle, zodiac_bundle):
     # Chart 1: Monthly Return Heatmap
     fig, ax = plt.subplots(figsize=(13, 8), dpi=180)
     order = pivot_ret.mean(axis=1).sort_values(ascending=False).index
@@ -1221,31 +1588,104 @@ def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq
     plt.savefig(CHART_DIR / "07_nisa_high_dividend.png")
     plt.close()
 
-    # Chart 8: 3-Window Sector CAGR Comparison (All vs 5y vs 3y)
+    # Chart 8: 4-Window Sector CAGR Comparison (All vs 5y vs 3y vs 1y)
     ov_all = pd.DataFrame(windows_map["all"]["overview"]).set_index("name")
     ov_5y = pd.DataFrame(windows_map["5y"]["overview"]).set_index("name")
     ov_3y = pd.DataFrame(windows_map["3y"]["overview"]).set_index("name")
-    sec_names = [n for n in SECTORS.values() if n in ov_3y.index and n in ov_5y.index and n in ov_all.index]
+    ov_1y = pd.DataFrame(windows_map["1y"]["overview"]).set_index("name")
+    sec_names = [n for n in SECTORS.values() if n in ov_1y.index and n in ov_3y.index and n in ov_5y.index and n in ov_all.index]
     comp = pd.DataFrame({
         "全期間": ov_all.loc[sec_names, "CAGR(%)"],
         "直近5年": ov_5y.loc[sec_names, "CAGR(%)"],
         "直近3年": ov_3y.loc[sec_names, "CAGR(%)"],
-    }).sort_values("直近3年", ascending=True)
+        "直近1年": ov_1y.loc[sec_names, "CAGR(%)"],
+    }).sort_values("直近1年", ascending=True)
 
-    fig, ax = plt.subplots(figsize=(12, 8), dpi=180)
+    fig, ax = plt.subplots(figsize=(12, 9), dpi=180)
     y = np.arange(len(comp))
-    h = 0.26
-    ax.barh(y + h, comp["直近3年"], height=h, label="直近3年 CAGR (%)", color="#10b981")
-    ax.barh(y, comp["直近5年"], height=h, label="直近5年 CAGR (%)", color="#3b82f6")
-    ax.barh(y - h, comp["全期間"], height=h, label="全期間 CAGR (%)", color="#64748b")
+    h = 0.20
+    ax.barh(y + 1.5 * h, comp["直近1年"], height=h, label="直近1年 リターン (%)", color="#f59e0b")
+    ax.barh(y + 0.5 * h, comp["直近3年"], height=h, label="直近3年 年率 (%)", color="#10b981")
+    ax.barh(y - 0.5 * h, comp["直近5年"], height=h, label="直近5年 年率 (%)", color="#3b82f6")
+    ax.barh(y - 1.5 * h, comp["全期間"], height=h, label="全期間 年率 (%)", color="#64748b")
     ax.set_yticks(y)
     ax.set_yticklabels(comp.index, fontsize=9.5)
-    ax.set_xlabel("年率リターン CAGR (%)")
-    ax.set_title("TOPIX-17 セクター別 期間別パフォーマンス比較（全期間 vs 直近5年 vs 直近3年）", fontsize=13, fontweight="bold", pad=12)
+    ax.set_xlabel("年率リターン (%)")
+    ax.set_title("業種別 期間シフト比較（全期間 vs 直近5年 vs 直近3年 vs 直近1年）", fontsize=13, fontweight="bold", pad=12)
     ax.grid(axis="x", linestyle="--", alpha=0.35)
     ax.legend(loc="lower right", frameon=True)
     plt.tight_layout()
     plt.savefig(CHART_DIR / "08_period_comparison_3y_5y.png")
+    plt.close()
+
+    # Chart 9: 6M / 12M Future Forecast Fan Chart (TOPIX & Nikkei High Dividend 50)
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.5), dpi=180)
+    for ax, fkey in zip(axes, ["1306.T", "1489.T"]):
+        fs = forecast_bundle["series"].get(fkey)
+        if not fs:
+            continue
+        all_labels = fs["hist_dates"] + fs["future_dates"]
+        nh = len(fs["hist_dates"])
+        x_hist = np.arange(nh)
+        x_fut = np.arange(nh - 1, nh + len(fs["future_dates"]))
+        ax.plot(x_hist, fs["hist_vals"], color="#111827", linewidth=2.2, label="直近1年の実績")
+        ax.fill_between(x_fut, [100.0] + fs["p10"], [100.0] + fs["p90"], color="#3b82f6", alpha=0.14, label="90%予想レンジ (10〜90%)")
+        ax.fill_between(x_fut, [100.0] + fs["p25"], [100.0] + fs["p75"], color="#10b981", alpha=0.28, label="標準レンジ (25〜75%)")
+        ax.plot(x_fut, [100.0] + fs["p50"], color="#059669", linewidth=2.4, linestyle="--", label="中央値予想 (標準)")
+        ax.axvline(nh - 1, color="#64748b", linestyle=":", linewidth=1.2)
+        ax.axvline(nh - 1 + 6, color="#f59e0b", linestyle=":", linewidth=1.1, alpha=0.8)
+        step = max(1, len(all_labels) // 8)
+        ax.set_xticks(np.arange(len(all_labels))[::step])
+        ax.set_xticklabels(all_labels[::step], rotation=30, fontsize=8)
+        ax.set_ylabel("現在=100万円とした推移イメージ")
+        ax.set_title(
+            f"{fs['label']}\n半年後予想: {fs['summary_6m']['med_ret_pct']:+.1f}% (上昇確率{fs['summary_6m']['prob_up_pct']}%) / "
+            f"1年後: {fs['summary_12m']['med_ret_pct']:+.1f}% (確率{fs['summary_12m']['prob_up_pct']}%)",
+            fontsize=10.5, fontweight="bold"
+        )
+        ax.grid(True, linestyle="--", alpha=0.35)
+        ax.legend(loc="upper left", fontsize=8)
+    plt.tight_layout()
+    plt.savefig(CHART_DIR / "09_future_forecast.png")
+    plt.close()
+
+    # Chart 10: 12-Year Zodiac Cycle Analysis (62 years Nikkei 225) & Simulation
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.8), dpi=180, gridspec_kw={"width_ratios": [1.15, 1]})
+    zs = zodiac_bundle["zodiac_stats"]
+    z_labels = [f"{z['kanji']}\n({z['yomi']})" for z in zs]
+    z_vals = [z["mean_ret_pct"] for z in zs]
+    z_colors = [
+        "#f59e0b" if z["is_current"] else ("#ec4899" if z["is_next"] else ("#10b981" if z["mean_ret_pct"] >= 0 else "#ef4444"))
+        for z in zs
+    ]
+    bars = ax1.bar(np.arange(12), z_vals, color=z_colors, alpha=0.88)
+    ax1.axhline(0, color="#111827", linewidth=0.9)
+    for b, z in zip(bars, zs):
+        h_val = b.get_height()
+        ax1.text(b.get_x() + b.get_width() / 2, h_val + (0.7 if h_val >= 0 else -1.8), f"{h_val:+.1f}%\n({z['win_rate_pct']:.0f}%)", ha="center", va="bottom" if h_val >= 0 else "top", fontsize=7.5)
+    ax1.set_xticks(np.arange(12))
+    ax1.set_xticklabels(z_labels, fontsize=9)
+    ax1.set_ylabel("年平均リターン (%) / 括弧内は勝率")
+    ax1.set_title(
+        f"干支（十二支）別 日経平均の年平均リターン ({zodiac_bundle['n_years_total']}年間・5周超)\n"
+        f"橙={zodiac_bundle['current_year']}年({zodiac_bundle['current_zodiac']['kanji']}) / 桃={zodiac_bundle['next_year']}年({zodiac_bundle['next_zodiac']['kanji']})",
+        fontsize=10.5, fontweight="bold"
+    )
+    ax1.grid(axis="y", linestyle="--", alpha=0.35)
+
+    sim_yrs = zodiac_bundle["simulation"]["years"]
+    sim_c = zodiac_bundle["simulation"]["curves"]
+    ax2.plot(sim_yrs, sim_c["buy_hold"], label="日経平均ずっと保有", color="#111827", linewidth=2.2)
+    ax2.plot(sim_yrs, sim_c["avoid_weak3"], label="弱気3干支(丑午未)退避", color="#10b981", linewidth=2.2)
+    ax2.plot(sim_yrs, sim_c["half_uma_hitsuji"], label="午・未年だけ半分縮小", color="#3b82f6", linewidth=2.0)
+    ax2.plot(sim_yrs, sim_c["strong6_only"], label="強気6干支だけ投資", color="#f59e0b", linewidth=1.8, linestyle="--")
+    ax2.set_yscale("log")
+    ax2.set_ylabel("資産推移 (1964年末=100万円・対数)")
+    ax2.set_title("干支12年サイクル連動シミュレーション (1965〜2026年)", fontsize=10.5, fontweight="bold")
+    ax2.grid(True, linestyle="--", alpha=0.35)
+    ax2.legend(loc="upper left", fontsize=8)
+    plt.tight_layout()
+    plt.savefig(CHART_DIR / "10_zodiac_12y_cycle.png")
     plt.close()
 
 
@@ -1262,6 +1702,8 @@ def build_static_html_report(data: dict):
         (6, "06_monthly_sector_lines.png"),
         (7, "07_nisa_high_dividend.png"),
         (8, "08_period_comparison_3y_5y.png"),
+        (9, "09_future_forecast.png"),
+        (10, "10_zodiac_12y_cycle.png"),
     ]}
 
     html = f"""<!DOCTYPE html>
@@ -1269,26 +1711,28 @@ def build_static_html_report(data: dict):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日本株 TOPIX-17 & NISA高配当 静的グラフ完全レポート</title>
+  <title>日本株セクター・未来予測・干支12年・NISA高配当 静的グラフ完全レポート</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased">
   <div class="max-w-6xl mx-auto px-4 py-8 space-y-8">
     <header class="border-b border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-white">日本株 TOPIX-17 &amp; NISA高配当 静的グラフ完全レポート</h1>
+        <h1 class="text-2xl font-bold text-white">日本株セクター・未来予測・干支12年・NISA高配当 静的レポート</h1>
         <p class="text-sm text-slate-400">データ期間: {data['meta']['start']} 〜 {data['meta']['end']} | 最終更新: {data['meta']['updated_at']}</p>
       </div>
       <a href="../index.html" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white">インタラクティブサイトへ戻る</a>
     </header>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図1. NISA高配当ウォッチ（直近5年 円建て推移 &amp; 利回り×3年CAGR）</h2><img src="data:image/png;base64,{imgs[7]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図2. セクター別 期間別パフォーマンス比較（全期間 vs 直近5年 vs 直近3年）</h2><img src="data:image/png;base64,{imgs[8]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図3. 月別セクターパフォーマンス折れ線グラフ</h2><img src="data:image/png;base64,{imgs[6]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図4. セクター × 月次平均リターン ヒートマップ</h2><img src="data:image/png;base64,{imgs[1]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図5. Sell in May 検証（冬11-4月 vs 夏5-10月）</h2><img src="data:image/png;base64,{imgs[2]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図6. リスク・リターン分布</h2><img src="data:image/png;base64,{imgs[3]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図7. セクター・ローテーション戦略バックテスト</h2><img src="data:image/png;base64,{imgs[4]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図8. Qlib流 Alpha158 × LightGBM OOS &amp; 特徴量重要度</h2><img src="data:image/png;base64,{imgs[5]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図1. 半年後・1年後の未来シミュレーション（確率バンド付き予測）</h2><img src="data:image/png;base64,{imgs[9]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図2. 干支（十二支）12年サイクル分析＆62年シミュレーション</h2><img src="data:image/png;base64,{imgs[10]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図3. NISA高配当ウォッチ（直近5年 円建て推移 &amp; 利回り×成長力）</h2><img src="data:image/png;base64,{imgs[7]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図4. 業種別 期間シフト比較（全期間 vs 直近5年 vs 直近3年 vs 直近1年）</h2><img src="data:image/png;base64,{imgs[8]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図5. 月ごとの業種別パフォーマンス折れ線</h2><img src="data:image/png;base64,{imgs[6]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図6. 業種 × 月別リターン早見表（ヒートマップ）</h2><img src="data:image/png;base64,{imgs[1]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図7. 冬相場(11-4月) vs 夏相場(5-10月) 比較</h2><img src="data:image/png;base64,{imgs[2]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図8. 増えやすさ × 値動きの荒さ分布</h2><img src="data:image/png;base64,{imgs[3]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図9. 自動売買ルール 資産推移シミュレーション</h2><img src="data:image/png;base64,{imgs[4]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図10. AI翌月予測テスト &amp; 判断材料ランキング</h2><img src="data:image/png;base64,{imgs[5]}" class="w-full rounded-lg"/></div>
   </div>
 </body>
 </html>"""
@@ -1297,21 +1741,23 @@ def build_static_html_report(data: dict):
 
 def main():
     updated_at = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M JST")
-    print(f"=== JP Stock Sector & NISA High-Dividend Quant Lab ({updated_at}) ===")
+    print(f"=== JP Stock Sector, Forecast, Zodiac & NISA Lab ({updated_at}) ===")
 
     print("Step 1: Fetching raw Yahoo Finance data & cleansing (Total Return)...")
     ohlcv, close_df, vol_df = fetch_and_clean_all()
 
-    print("Step 2-4: Building multi-window analysis (All / 5Y / 3Y)...")
+    print("Step 2-4: Building multi-window analysis (All / 5Y / 3Y / 1Y)...")
     win_all, overview_df, anom_df, pivot_ret, pivot_ex, topix_monthly, sim_df, tom_df, dow_df, mar_sep_df = build_window_bundle(close_df, "all", "全期間 (2008〜)", None)
     win_5y, ov_5y_df, _, _, _, _, _, _, _, _ = build_window_bundle(close_df, "5y", "直近5年", 5)
     win_3y, ov_3y_df, _, _, _, _, _, _, _, _ = build_window_bundle(close_df, "3y", "直近3年", 3)
+    win_1y, ov_1y_df, _, _, _, _, _, _, _, _ = build_window_bundle(close_df, "1y", "直近1年", 1)
 
-    windows_map = {"all": win_all, "5y": win_5y, "3y": win_3y}
+    windows_map = {"all": win_all, "5y": win_5y, "3y": win_3y, "1y": win_1y}
 
     overview_df.to_csv(PROC_DIR / "sector_overview.csv", index=False, encoding="utf-8-sig")
     ov_5y_df.to_csv(PROC_DIR / "sector_overview_5y.csv", index=False, encoding="utf-8-sig")
     ov_3y_df.to_csv(PROC_DIR / "sector_overview_3y.csv", index=False, encoding="utf-8-sig")
+    ov_1y_df.to_csv(PROC_DIR / "sector_overview_1y.csv", index=False, encoding="utf-8-sig")
     anom_df.to_csv(PROC_DIR / "monthly_anomalies.csv", index=False, encoding="utf-8-sig")
     pivot_ret.to_csv(PROC_DIR / "monthly_return_matrix.csv", encoding="utf-8-sig")
     pivot_ex.to_csv(PROC_DIR / "monthly_excess_matrix.csv", encoding="utf-8-sig")
@@ -1329,10 +1775,12 @@ def main():
     lgbm_summary, pred_df, imp_mean, oos_eq = run_qlib_style_lgbm(ohlcv, close_df)
     oos_eq.to_csv(PROC_DIR / "lgbm_oos_equity.csv", encoding="utf-8-sig")
 
-    nisa_bundle, nisa_df = analyze_nisa_watchlist(ohlcv, close_df)
+    nisa_bundle, nisa_df, nisa_tr_jpy = analyze_nisa_watchlist(ohlcv, close_df)
+    forecast_bundle, forecast_df = run_future_forecast(close_df, nisa_tr_jpy, n_sims=5000)
+    zodiac_bundle, zodiac_df = analyze_zodiac_cycle(close_df)
 
-    print("Step 7: Generating 8 high-DPI charts...")
-    generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle)
+    print("Step 7: Generating 10 high-DPI charts...")
+    generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle, forecast_bundle, zodiac_bundle)
 
     eq_dates = [str(d.date())[:7] for d in eq_df.index]
     eq_pick = [
@@ -1350,9 +1798,7 @@ def main():
             "fdr_sig_count": win_all["fdr_sig_count"],
             "total_month_sector_pairs": win_all["total_pairs"],
         },
-        # Multi-window bundles (all / 5y / 3y)
         "windows": windows_map,
-        # Top-level compatibility aliases (all period)
         "topix_monthly": win_all["topix_monthly"],
         "monthly_matrix": win_all["monthly_matrix"],
         "monthly_excess_matrix": win_all["monthly_excess_matrix"],
@@ -1364,7 +1810,6 @@ def main():
         "turn_of_month": win_all["turn_of_month"],
         "day_of_week": win_all["day_of_week"],
         "mar_sep_dividend": win_all["mar_sep_dividend"],
-        # Backtest & LGBM
         "backtests": bt_df.to_dict(orient="records"),
         "equity_curves": {
             "dates": eq_dates,
@@ -1375,8 +1820,9 @@ def main():
             "dates": [str(d.date())[:7] for d in oos_eq.index],
             "series": {k: [round(float(v), 1) for v in oos_eq[k].values] for k in oos_eq.columns},
         },
-        # NISA High-Dividend Watchlist
         "nisa_watch": nisa_bundle,
+        "forecast": forecast_bundle,
+        "zodiac": zodiac_bundle,
     }
 
     web_payload_clean = sanitize_json(web_payload)
@@ -1384,6 +1830,8 @@ def main():
     (PROC_DIR / "web_payload.json").write_text(payload_str, encoding="utf-8")
     (PROC_DIR / "web_payload.js").write_text(f"window.__QUANT_DATA__ = {payload_str};\n", encoding="utf-8")
     (PROC_DIR / "nisa_watch.json").write_text(json.dumps(sanitize_json(nisa_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+    (PROC_DIR / "forecast.json").write_text(json.dumps(sanitize_json(forecast_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+    (PROC_DIR / "zodiac.json").write_text(json.dumps(sanitize_json(zodiac_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     (PROC_DIR / "lgbm_summary.json").write_text(json.dumps(sanitize_json(lgbm_summary), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
     dashboard_data = sanitize_json({
@@ -1395,31 +1843,30 @@ def main():
     build_static_html_report(web_payload_clean)
 
     report_lines = [
-        "# 日本株 TOPIX-17 セクター別アノマリー & NISA高配当ウォッチ確定レポート",
+        "# 日本株セクター・未来予測・干支12年・NISA高配当 確定レポート",
         f"- データ期間: {close_df.index.min().date()} 〜 {close_df.index.max().date()}",
         f"- 最終更新: {updated_at}",
-        f"- 対象: TOPIX-17 業種別ETF (17銘柄) + ベンチマーク4銘柄 + NISA高配当ウォッチ7銘柄 (為替 USD/JPY={nisa_bundle['fx']['latest_usdjpy']})",
         "",
-        "## 1. NISA 高配当ウォッチ（円建てトータルリターン・直近3年/5年・分配利回り）",
-        nisa_df[["ticker", "short_name", "market", "fee_fund", "ttm_yield_pct", "div_cagr_3y_pct", "cagr_3y", "sharpe_3y", "mdd_3y", "cagr_5y", "sharpe_5y", "mdd_5y"]].to_markdown(index=False),
+        "## 1. 半年後・1年後の未来シミュレーション予想ランキング（5,000回モンテカルロ）",
+        forecast_df[["label", "m6_med_pct", "m6_prob_up", "m12_med_pct", "m12_p25_pct", "m12_p75_pct", "m12_prob_up"]].to_markdown(index=False),
         "",
-        "## 2. 期間別セクター概況：直近3年（シャープレシオ順）",
+        f"## 2. 干支（十二支）12年サイクル分析（日経平均 {zodiac_bundle['n225_start']} 〜 {zodiac_bundle['n225_end']}・{zodiac_bundle['n_years_total']}年間）",
+        zodiac_df[["kanji", "yomi", "proverb", "n_years", "mean_ret_pct", "median_ret_pct", "win_rate_pct", "proverb_verdict"]].to_markdown(index=False),
+        "",
+        "## 3. NISA 高配当ウォッチ（円建て 1年/3年/5年・分配利回り）",
+        nisa_df[["ticker", "short_name", "fee_fund", "ttm_yield_pct", "cagr_1y", "cagr_3y", "cagr_5y", "mdd_5y"]].to_markdown(index=False),
+        "",
+        "## 4. 期間別セクター概況：直近1年",
+        ov_1y_df.sort_values("CAGR(%)", ascending=False).to_markdown(index=False),
+        "",
+        "## 5. 期間別セクター概況：直近3年",
         ov_3y_df.sort_values("Sharpe", ascending=False).to_markdown(index=False),
         "",
-        "## 3. 期間別セクター概況：直近5年（シャープレシオ順）",
-        ov_5y_df.sort_values("Sharpe", ascending=False).to_markdown(index=False),
-        "",
-        "## 4. 全期間セクター別パフォーマンス概況（シャープレシオ順）",
+        "## 6. 全期間セクター別パフォーマンス概況",
         overview_df.sort_values("Sharpe", ascending=False).to_markdown(index=False),
-        "",
-        "## 5. Sell in May（冬11〜4月 vs 夏5〜10月・全期間）",
-        sim_df.to_markdown(index=False),
-        "",
-        "## 6. セクター・ローテーション戦略バックテスト（片道コスト0.1%控除）",
-        bt_df.to_markdown(index=False),
     ]
     (REPORT_DIR / "report_clean.md").write_text("\n".join(report_lines), encoding="utf-8")
-    print("ALL DONE! Multi-window (all/5y/3y), NISA high-dividend watch, 8 charts, reports & strict JSON updated.")
+    print("ALL DONE! 4-window (all/5y/3y/1y), 6M/12M forecast, 12Y zodiac cycle, NISA watch & 10 charts updated.")
 
 
 if __name__ == "__main__":
