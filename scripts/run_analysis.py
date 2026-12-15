@@ -415,8 +415,8 @@ def run_rule_backtests(close_df: pd.DataFrame):
     sector_cols = [c for c in SECTORS.keys() if c in close_df.columns]
     m_price = close_df.resample("ME").last()
     m_ret = m_price.pct_change()
-    d_ret = close_df.pct_change()
-    vol_60d = d_ret[sector_cols].rolling(60).std().resample("ME").last()
+    d_ret = close_df.ffill().pct_change()
+    vol_60d = d_ret[sector_cols].rolling(60, min_periods=40).std().resample("ME").last().ffill()
 
     common_dates = m_ret.dropna(subset=sector_cols + ["1306.T", "1321.T"]).index[13:]
     equity_curves = {}
@@ -497,7 +497,7 @@ def run_rule_backtests(close_df: pd.DataFrame):
         results.append(m)
 
     cols = ["Strategy", "CAGR(%)", "Excess_CAGR(%)", "Vol(%)", "Sharpe", "Sortino", "MaxDD(%)", "WinRate(%)", "Avg_Turnover(%)"]
-    eq_df = pd.DataFrame(equity_curves)
+    eq_df = pd.DataFrame(equity_curves).ffill().bfill()
     return pd.DataFrame(results)[cols], eq_df
 
 
@@ -925,7 +925,34 @@ def main():
             "series": {k: [round(float(v), 1) for v in oos_eq[k].values] for k in oos_eq.columns},
         },
     }
-    (PROC_DIR / "web_payload.json").write_text(json.dumps(web_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    def sanitize_json(obj):
+        if isinstance(obj, dict):
+            return {k: sanitize_json(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [sanitize_json(v) for v in obj]
+        if isinstance(obj, (float, np.floating)):
+            val = float(obj)
+            return None if (math.isnan(val) or math.isinf(val)) else val
+        if isinstance(obj, (np.integer,)):
+            return int(obj)
+        if isinstance(obj, (np.bool_,)):
+            return bool(obj)
+        return obj
+
+    web_payload_clean = sanitize_json(web_payload)
+    payload_str = json.dumps(web_payload_clean, ensure_ascii=False, indent=2, allow_nan=False)
+    (PROC_DIR / "web_payload.json").write_text(payload_str, encoding="utf-8")
+    (PROC_DIR / "web_payload.js").write_text(f"window.__QUANT_DATA__ = {payload_str};\n", encoding="utf-8")
+
+    lgbm_clean = sanitize_json(lgbm_summary)
+    (PROC_DIR / "lgbm_summary.json").write_text(json.dumps(lgbm_clean, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+
+    # Full dashboard_data.json matching qlib_jp_lab structure
+    dashboard_data = sanitize_json({
+        **web_payload_clean,
+        "monthly_anomalies": anom_df.to_dict(orient="records"),
+    })
+    (PROC_DIR / "dashboard_data.json").write_text(json.dumps(dashboard_data, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
     # Also build static HTML report & Markdown report
     build_static_html_report(web_payload)
