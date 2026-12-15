@@ -1,0 +1,71 @@
+name: Monthly JP Stock Sector Update
+
+on:
+  schedule:
+    # 毎月1日 00:30 UTC (09:30 JST) に前月末確定データで自動更新
+    - cron: "30 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Japanese fonts for matplotlib
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-ipafont-gothic
+          fc-cache -fv
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run quant analysis & regenerate data, charts, and reports
+        run: |
+          python scripts/run_analysis.py
+
+      - name: Validate data integrity before commit
+        run: |
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+
+          raw_files = list(Path("data/raw").glob("RAW_*.csv"))
+          qlib_files = list(Path("data/processed/qlib_csv").glob("JP*.csv"))
+          charts = list(Path("charts").glob("*.png"))
+          payload = json.loads(Path("data/processed/web_payload.json").read_text(encoding="utf-8"))
+
+          assert len(raw_files) >= 20, f"Too few raw CSVs: {len(raw_files)}"
+          assert len(qlib_files) >= 20, f"Too few Qlib CSVs: {len(qlib_files)}"
+          assert len(charts) >= 6, f"Too few charts: {len(charts)}"
+          assert len(payload.get("overview", [])) >= 20, "Overview incomplete"
+          assert len(payload.get("monthly_matrix", [])) == 17, "Monthly matrix must have 17 sectors"
+          print(f"Validation PASSED: raw={len(raw_files)}, qlib={len(qlib_files)}, charts={len(charts)}, end={payload['meta']['end']}")
+          EOF
+
+      - name: Commit and push updated analysis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ charts/ reports/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          YM=$(TZ='Asia/Tokyo' date +'%Y-%m')
+          git commit -m "chore(data): monthly quant analysis auto-update (${YM})"
+          git push

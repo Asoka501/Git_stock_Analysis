@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本株 TOPIX-17 セクター別アノマリー &amp; Qlib クオンツ分析ラボ | Git_stock_Analysis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #020617;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    }
+    .tab-btn { transition: all 0.18s ease; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .chip-btn { transition: all 0.14s ease; }
+    .chip-btn.selected {
+      background-color: rgba(30, 58, 138, 0.72);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    .mode-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+    .preset-btn.active {
+      background-color: #0f766e;
+      color: #ffffff;
+      border-color: #14b8a6;
+    }
+    .heatmap-cell { transition: transform 0.12s ease; }
+    .heatmap-cell:hover { transform: scale(1.06); z-index: 10; position: relative; box-shadow: 0 0 0 1px #fff; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: #60a5fa; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-500/30">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800/90 pb-5 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-[11px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-blue-950/90 text-blue-300 border border-blue-800/80">
+              Microsoft Qlib / Quant Lab
+            </span>
+            <span id="meta-period" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-900 text-slate-300 border border-slate-700">
+              Loading...
+            </span>
+            <span id="meta-updated" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800/70">
+              月次自動更新対応
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            日本株 TOPIX-17 セクター別アノマリー &amp; ファクター検証ラボ
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            対象: TOPIX-17業種別ETF (17銘柄) + ベンチマーク4銘柄 (1306 / 1321 / 1343 / 1489) ・分割バグ自動修復済・配当再投資トータルリターン
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="./reports/jp_sector_qlib_report.html" class="text-xs px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+            📄 静的グラフ完全レポート
+          </a>
+          <a id="repo-top-link" href="#" target="_blank" rel="noopener" class="text-xs px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+            GitHub Repository ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4" id="kpi-strip">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3">
+          <div class="text-[11px] text-slate-400">TOPIX 年率CAGR</div>
+          <div id="kpi-topix" class="text-xl font-bold font-mono text-emerald-400">--%</div>
+          <div id="kpi-topix-sub" class="text-[10px] text-slate-500 font-mono">Sharpe --</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3">
+          <div class="text-[11px] text-slate-400">首位セクター(商社)</div>
+          <div id="kpi-topsec" class="text-xl font-bold font-mono text-amber-300">--%</div>
+          <div id="kpi-topsec-sub" class="text-[10px] text-slate-500 font-mono">Sharpe --</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3">
+          <div class="text-[11px] text-slate-400">FDR有意単月(204組)</div>
+          <div id="kpi-fdr" class="text-xl font-bold font-mono text-rose-400">0 / 204</div>
+          <div class="text-[10px] text-slate-500">単月過学習を棄却</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3">
+          <div class="text-[11px] text-slate-400">低ボラ戦略 MaxDD</div>
+          <div id="kpi-lowvol" class="text-xl font-bold font-mono text-cyan-300">--%</div>
+          <div id="kpi-lowvol-sub" class="text-[10px] text-slate-500 font-mono">Sharpe --</div>
+        </div>
+      </div>
+
+      <!-- Tab Nav -->
+      <nav class="flex flex-wrap gap-2 mt-5" role="tablist">
+        <button class="tab-btn active text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800" data-tab="monthly">
+          📈 月別セクター推移・折れ線
+        </button>
+        <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800" data-tab="summary">
+          📌 結論サマリー
+        </button>
+        <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800" data-tab="seasonal">
+          🗓️ Sell in May &amp; 需給
+        </button>
+        <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800" data-tab="riskreturn">
+          🎯 リスク・リターン一覧
+        </button>
+        <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800" data-tab="backtest">
+          🤖 バックテスト &amp; Qlib LightGBM
+        </button>
+        <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800" data-tab="assets">
+          🗂️ 作成画像 &amp; データ一覧
+        </button>
+      </nav>
+    </header>
+
+    <div id="loading-banner" class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center text-slate-400 text-sm mb-6">
+      最新データ (<code>data/processed/web_payload.json</code>) を読み込み中...
+    </div>
+
+    <!-- TAB: Monthly Sector Line Chart & Heatmap -->
+    <section id="tab-monthly" class="tab-panel space-y-6 hidden">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              月別セクターパフォーマンス推移（インタラクティブ折れ線グラフ）
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              1月〜12月の平均推移をセクター別に重ね合わせ比較。夏相場（5〜10月）の背景帯とTOPIX基準線（白破線）付き。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button class="mode-btn active text-xs px-3 py-1.5 rounded-lg border border-transparent text-slate-300" data-mode="monthly">単月平均 (%)</button>
+            <button class="mode-btn text-xs px-3 py-1.5 rounded-lg border border-transparent text-slate-300" data-mode="cumulative">年間累積 (1月=100)</button>
+            <button class="mode-btn text-xs px-3 py-1.5 rounded-lg border border-transparent text-slate-300" data-mode="excess">対TOPIX超過 (%)</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="text-xs text-slate-400 mr-1">プリセット:</span>
+          <button class="preset-btn active text-xs px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800 text-slate-200" data-preset="major">主要6セクター比較</button>
+          <button class="preset-btn text-xs px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800 text-slate-200" data-preset="defensive">ディフェンシブ群</button>
+          <button class="preset-btn text-xs px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800 text-slate-200" data-preset="cyclical">シクリカル・景気敏感</button>
+          <button class="preset-btn text-xs px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800 text-slate-200" data-preset="robust">再現性Top4</button>
+          <button class="preset-btn text-xs px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800 text-slate-200" data-preset="all">全17セクター</button>
+          <button class="preset-btn text-xs px-2.5 py-1 rounded-md border border-slate-700 bg-slate-950 text-slate-400" data-preset="clear">全解除</button>
+        </div>
+
+        <div id="sector-chips" class="flex flex-wrap gap-1.5 mb-4"></div>
+
+        <div class="relative h-[430px] w-full bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+          <canvas id="monthlyLineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-bold text-white">全17セクター × 12ヶ月 ヒートマップ (%)</h3>
+            <div class="flex gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+              <button id="hm-abs" class="text-xs px-2.5 py-1 rounded bg-blue-600 text-white">絶対リターン</button>
+              <button id="hm-ex" class="text-xs px-2.5 py-1 rounded text-slate-400 hover:text-white">対TOPIX超過</button>
+            </div>
+          </div>
+          <div id="heatmap-container"></div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-bold text-white">前半(〜2016)＆後半(2017〜) 再現ペア</h3>
+          <p class="text-xs text-slate-400">204通り全体でFDR補正すると単月有意は0件ですが、時代を2分割しても符号一致＆単体 p&lt;0.05 を通過した注目ペア：</p>
+          <div>
+            <div class="text-xs font-semibold text-emerald-400 mb-1.5">絶対リターン 再現トップ</div>
+            <div id="robust-pos-list" class="space-y-1.5 text-xs"></div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-cyan-400 mb-1.5">対TOPIX超過 再現トップ</div>
+            <div id="robust-ex-pos-list" class="space-y-1.5 text-xs"></div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-rose-400 mb-1.5">対TOPIX 明確な回避対象</div>
+            <div id="robust-ex-neg-list" class="space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Summary -->
+    <section id="tab-summary" class="tab-panel space-y-6 hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-slate-900/90 border border-emerald-900/60 rounded-2xl p-5">
+          <h2 class="text-base font-bold text-emerald-400 mb-3">1. 生き残った本物の構造的エッジ</h2>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc list-inside">
+            <li><strong class="text-white">半期季節性（Sell in May）</strong>：鉄鋼（冬+1.77% vs 夏-0.56%, p=0.034）・機械（冬+1.93% vs 夏-0.11%, p=0.025）・素材化学（p=0.042）は冬相場（11〜4月）にリターンが集中。</li>
+            <li><strong class="text-white">夏場の避難先</strong>：5〜10月でもプラスのSharpeを維持できたのは情報通信（SR 0.51）・食品（SR 0.37）・小売（SR 0.35）・商社（SR 0.38）。</li>
+            <li><strong class="text-white">低ボラティリティの防衛力</strong>：60日Vol下位3セクター保有はSharpe <span class="font-mono text-amber-300 font-bold">0.78</span>・MaxDD <span class="font-mono text-cyan-300 font-bold">-23.94%</span> でTOPIX（SR 0.73 / MaxDD -27.16%）を上回る資本効率。</li>
+            <li><strong class="text-white">配当再投資の複利効果</strong>：日経高配当50（1489）は2017年以降でSharpe 1.09、商社・卸売（1629）は全期間CAGR 14.73%でセクター首位。</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900/90 border border-rose-900/60 rounded-2xl p-5">
+          <h2 class="text-base font-bold text-rose-400 mb-3">2. Qlib検証で棄却した「偽アノマリー・過学習」</h2>
+          <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc list-inside">
+            <li><strong class="text-white">単月アノマリーの大半はノイズ</strong>：17業種×12ヶ月＝204通りにFDR多重検定補正をかけると有意残存は <span class="font-mono text-rose-300 font-bold">0件</span>。</li>
+            <li><strong class="text-white">月初・月末効果（TOM）の棄却</strong>：米国株と異なり、日本株ETFでは月末2日〜月初3日の日次リターンがその他営業日に劣後（TOPIX -6.97bps/日）。</li>
+            <li><strong class="text-white">短期モメンタム追随のコスト負け</strong>：1M Top3戦略は月回転率81.9%で取引コストに削られCAGR 6.58%（対TOPIX -5.14%）。</li>
+            <li><strong class="text-white">少数ETF×価格テクニカルMLの限界</strong>：17銘柄の価格因子だけではLightGBMのOOS Rank ICは <span class="font-mono text-slate-200">+0.0083</span>。個別株数千銘柄×TDnet優待・決算因子との接続が本命。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+        <h3 class="text-base font-bold text-white mb-2">データ品質に関する実測メモ（前処理の重要性）</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Yahoo Finance の日本株ETFデータには、分割・逆分割の境界（例：1306の10分割、1629の500分割、1321の100分割、1489の30分割）で2営業日だけ価格が1/Nに落ち込むスパイクや、過去の <code class="text-amber-300">Adj Close</code> がマイナス値に崩壊するバグが混入します。本リポジトリの <code class="text-cyan-300">scripts/run_analysis.py</code> は生データを <code class="text-slate-200">data/raw/</code> に保全したうえで、連続分割補正＋配当再投資トータルリターン指数を自動再構築しています。
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB: Seasonal & Supply/Demand -->
+    <section id="tab-seasonal" class="tab-panel space-y-6 hidden">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+        <h2 class="text-lg font-bold text-white mb-1">Sell in May 検証：冬相場（11〜4月）vs 夏相場（5〜10月）</h2>
+        <p class="text-xs text-slate-400 mb-4">冬−夏リターン差が大きい順。景気敏感・資源・金融セクターほど季節格差が拡大。</p>
+        <div class="relative h-[470px] w-full">
+          <canvas id="sellInMayChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white mb-2">3月・9月 決算月の需給（権利取り vs 月末3営業日）</h3>
+          <div id="mar-sep-table" class="overflow-x-auto text-xs"></div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white mb-2">曜日効果（TOPIX 1306 日次平均 bps）</h3>
+          <p class="text-xs text-slate-400 mb-3">水曜日が統計的に最も強い（+8.15 bps/日, p=0.0428）。</p>
+          <div class="relative h-[240px]">
+            <canvas id="dowChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white mb-2">月初・月末効果（TOM）の検証結果</h3>
+          <p class="text-xs text-slate-400 mb-3">月末2営業日〜月初3営業日 vs その他営業日の差（bps/日）。ほぼ全セクターでマイナス。</p>
+          <div class="relative h-[240px]">
+            <canvas id="tomChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Risk-Return -->
+    <section id="tab-riskreturn" class="tab-panel space-y-6 hidden">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+        <h2 class="text-lg font-bold text-white mb-1">全21銘柄 リスク・リターン分布（バブルサイズ＝Sharpe）</h2>
+        <p class="text-xs text-slate-400 mb-4">左上に位置するほど「低リスク・高リターン（高効率）」。</p>
+        <div class="relative h-[430px] w-full">
+          <canvas id="scatterChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-white">全21銘柄 パフォーマンス詳細（列ヘッダクリックで並び替え）</h3>
+          <span class="text-xs text-slate-400">配当再投資トータルリターン</span>
+        </div>
+        <table class="w-full text-xs sm:text-sm text-left" id="overview-table">
+          <thead class="text-xs uppercase bg-slate-800/80 text-slate-300">
+            <tr>
+              <th class="py-2.5 px-3 sortable" data-key="ticker">Code</th>
+              <th class="py-2.5 px-3 sortable" data-key="name">銘柄・セクター</th>
+              <th class="py-2.5 px-3 sortable" data-key="category">分類</th>
+              <th class="py-2.5 px-3 text-right sortable" data-key="CAGR(%)">CAGR ↕</th>
+              <th class="py-2.5 px-3 text-right sortable" data-key="Vol(%)">年率Vol ↕</th>
+              <th class="py-2.5 px-3 text-right sortable" data-key="Sharpe">Sharpe ↕</th>
+              <th class="py-2.5 px-3 text-right sortable" data-key="Sortino">Sortino ↕</th>
+              <th class="py-2.5 px-3 text-right sortable" data-key="MaxDD(%)">MaxDD ↕</th>
+              <th class="py-2.5 px-3 text-right sortable" data-key="WinRate(%)">勝率 ↕</th>
+              <th class="py-2.5 px-3 text-right sortable" data-key="Beta_TOPIX">Beta ↕</th>
+            </tr>
+          </thead>
+          <tbody id="overview-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: Backtest & Qlib LightGBM -->
+    <section id="tab-backtest" class="tab-panel space-y-6 hidden">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-white">セクター・ローテーション戦略バックテスト累積推移</h2>
+            <p class="text-xs text-slate-400">片道コスト 0.1% 控除済・開始=100。低ボラ戦略は最大ドローダウン最小、季節ローテはSortino最高。</p>
+          </div>
+          <div class="flex gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+            <button id="scale-linear" class="text-xs px-2.5 py-1 rounded bg-blue-600 text-white">線形スケール</button>
+            <button id="scale-log" class="text-xs px-2.5 py-1 rounded text-slate-400 hover:text-white">対数スケール</button>
+          </div>
+        </div>
+        <div class="relative h-[390px] w-full">
+          <canvas id="equityChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+        <h3 class="text-base font-bold text-white mb-3">戦略別バックテスト比較表</h3>
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="text-xs uppercase bg-slate-800/80 text-slate-300">
+            <tr>
+              <th class="py-2.5 px-3">戦略</th>
+              <th class="py-2.5 px-3 text-right">CAGR</th>
+              <th class="py-2.5 px-3 text-right">対TOPIX</th>
+              <th class="py-2.5 px-3 text-right">Vol</th>
+              <th class="py-2.5 px-3 text-right">Sharpe</th>
+              <th class="py-2.5 px-3 text-right">Sortino</th>
+              <th class="py-2.5 px-3 text-right">MaxDD</th>
+              <th class="py-2.5 px-3 text-right">勝率</th>
+              <th class="py-2.5 px-3 text-right">月回転率</th>
+            </tr>
+          </thead>
+          <tbody id="backtest-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-bold text-white">Qlib流 Alpha158 × LightGBM 完全OOS推移</h3>
+              <p id="lgbm-meta" class="text-xs text-slate-400 font-mono"></p>
+            </div>
+          </div>
+          <div class="relative h-[300px] w-full">
+            <canvas id="lgbmEqChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white mb-2">LightGBM 特徴量重要度 Top10</h3>
+          <div class="relative h-[300px] w-full">
+            <canvas id="lgbmFeatChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+        <h3 class="text-base font-bold text-white mb-1">LightGBM 最新クロスセクショナル予測（参考値）</h3>
+        <p id="lgbm-sig-date" class="text-xs text-slate-400 mb-3"></p>
+        <div id="lgbm-signals-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB: Assets -->
+    <section id="tab-assets" class="tab-panel space-y-6 hidden">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+        <h2 class="text-lg font-bold text-white mb-2">作成画像ギャラリー（高解像度 180dpi PNG）</h2>
+        <p class="text-xs text-slate-400 mb-4">Python (<code>scripts/run_analysis.py</code>) が毎回自動再生成する静的グラフ6種です。クリックで原寸表示できます。</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="./charts/06_monthly_sector_lines.png" target="_blank" class="block bg-slate-950 border border-slate-800 rounded-xl p-3 hover:border-blue-500 transition">
+            <div class="text-xs font-semibold text-slate-200 mb-2">06. 月別セクターパフォーマンス折れ線グラフ</div>
+            <img src="./charts/06_monthly_sector_lines.png" alt="Monthly Sector Lines" class="w-full rounded-lg" loading="lazy" />
+          </a>
+          <a href="./charts/01_monthly_heatmap.png" target="_blank" class="block bg-slate-950 border border-slate-800 rounded-xl p-3 hover:border-blue-500 transition">
+            <div class="text-xs font-semibold text-slate-200 mb-2">01. 月次平均リターン ヒートマップ</div>
+            <img src="./charts/01_monthly_heatmap.png" alt="Monthly Heatmap" class="w-full rounded-lg" loading="lazy" />
+          </a>
+          <a href="./charts/02_sell_in_may.png" target="_blank" class="block bg-slate-950 border border-slate-800 rounded-xl p-3 hover:border-blue-500 transition">
+            <div class="text-xs font-semibold text-slate-200 mb-2">02. Sell in May（冬相場 vs 夏相場）</div>
+            <img src="./charts/02_sell_in_may.png" alt="Sell in May" class="w-full rounded-lg" loading="lazy" />
+          </a>
+          <a href="./charts/03_risk_return_scatter.png" target="_blank" class="block bg-slate-950 border border-slate-800 rounded-xl p-3 hover:border-blue-500 transition">
+            <div class="text-xs font-semibold text-slate-200 mb-2">03. TOPIX-17 リスク・リターン分布</div>
+            <img src="./charts/03_risk_return_scatter.png" alt="Risk Return Scatter" class="w-full rounded-lg" loading="lazy" />
+          </a>
+          <a href="./charts/04_strategy_backtest.png" target="_blank" class="block bg-slate-950 border border-slate-800 rounded-xl p-3 hover:border-blue-500 transition">
+            <div class="text-xs font-semibold text-slate-200 mb-2">04. セクター・ローテーション戦略バックテスト</div>
+            <img src="./charts/04_strategy_backtest.png" alt="Strategy Backtest" class="w-full rounded-lg" loading="lazy" />
+          </a>
+          <a href="./charts/05_qlib_lgbm_oos.png" target="_blank" class="block bg-slate-950 border border-slate-800 rounded-xl p-3 hover:border-blue-500 transition">
+            <div class="text-xs font-semibold text-slate-200 mb-2">05. Qlib Alpha158 × LightGBM OOS &amp; 特徴量重要度</div>
+            <img src="./charts/05_qlib_lgbm_oos.png" alt="Qlib LightGBM" class="w-full rounded-lg" loading="lazy" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white mb-2">成形済み分析データ（<code>data/processed/</code>）</h3>
+          <p class="text-xs text-slate-400 mb-3">クレンジング済みの集計CSV・JSONおよびMarkdownレポートに直接アクセスできます。</p>
+          <ul class="space-y-2 text-xs font-mono">
+            <li><a class="text-blue-400 hover:underline" href="./data/processed/web_payload.json" target="_blank">data/processed/web_payload.json</a> <span class="text-slate-500">- サイト描画用統合JSON</span></li>
+            <li><a class="text-blue-400 hover:underline" href="./data/processed/sector_overview.csv" target="_blank">data/processed/sector_overview.csv</a> <span class="text-slate-500">- 全21銘柄リスク・リターン</span></li>
+            <li><a class="text-blue-400 hover:underline" href="./data/processed/monthly_anomalies.csv" target="_blank">data/processed/monthly_anomalies.csv</a> <span class="text-slate-500">- 204組の月次統計・FDR値</span></li>
+            <li><a class="text-blue-400 hover:underline" href="./data/processed/monthly_return_matrix.csv" target="_blank">data/processed/monthly_return_matrix.csv</a> <span class="text-slate-500">- 17×12 月次平均マトリクス</span></li>
+            <li><a class="text-blue-400 hover:underline" href="./data/processed/sell_in_may.csv" target="_blank">data/processed/sell_in_may.csv</a> <span class="text-slate-500">- 冬相場 vs 夏相場検定</span></li>
+            <li><a class="text-blue-400 hover:underline" href="./data/processed/strategy_backtests.csv" target="_blank">data/processed/strategy_backtests.csv</a> <span class="text-slate-500">- 戦略別成績一覧</span></li>
+            <li><a class="text-blue-400 hover:underline" href="./data/processed/lgbm_summary.json" target="_blank">data/processed/lgbm_summary.json</a> <span class="text-slate-500">- LightGBM OOSサマリー</span></li>
+            <li><a class="text-blue-400 hover:underline" href="./reports/report_clean.md" target="_blank">reports/report_clean.md</a> <span class="text-slate-500">- 確定Markdownレポート</span></li>
+          </ul>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white mb-2">元データ &amp; Qlib形式データ</h3>
+          <p class="text-xs text-slate-400 mb-3">Yahoo Finance取得の生OHLCV・配当・分割履歴（21銘柄）と、Qlib <code>dump_bin.py</code> 投入用CSV（21銘柄）を全件格納しています。</p>
+          <div class="space-y-2.5 text-xs">
+            <a id="repo-raw-link" href="#" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500 transition">
+              <div>
+                <div class="font-semibold text-white">data/raw/ (RAW_1306.csv 〜 RAW_1633.csv)</div>
+                <div class="text-slate-400 mt-0.5">Yahoo Finance 取得時の未加工OHLCV・配当・分割データ（21銘柄）</div>
+              </div>
+              <span class="text-blue-400 font-mono">開く ↗</span>
+            </a>
+            <a id="repo-qlib-link" href="#" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500 transition">
+              <div>
+                <div class="font-semibold text-white">data/processed/qlib_csv/ (JP1306.csv 〜 JP1633.csv)</div>
+                <div class="text-slate-400 mt-0.5">分割バグ修復＆配当再投資トータルリターン済 Qlib互換CSV（21銘柄）</div>
+              </div>
+              <span class="text-blue-400 font-mono">開く ↗</span>
+            </a>
+            <a id="repo-wf-link" href="#" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 transition">
+              <div>
+                <div class="font-semibold text-emerald-300">.github/workflows/monthly_update.yml</div>
+                <div class="text-slate-400 mt-0.5">GitHub Actions 月次自動上書き＆GitHub Pages再公開ワークフロー</div>
+              </div>
+              <span class="text-emerald-400 font-mono">確認 ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-10 pt-4 border-t border-slate-800/80 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+      <span>Git_stock_Analysis — TOPIX-17 Quant Lab (Microsoft Qlib Style)</span>
+      <span>※ 本データは過去データ検証であり将来の運用成果を保証しません。</span>
+    </footer>
+  </div>
+
+  <script>
+    const REPO_BASE = ["https://github.com", "Asoka501", "Git_stock_Analysis"].join("/");
+    document.getElementById("repo-top-link").href = REPO_BASE;
+    document.getElementById("repo-raw-link").href = REPO_BASE + "/tree/main/data/raw";
+    document.getElementById("repo-qlib-link").href = REPO_BASE + "/tree/main/data/processed/qlib_csv";
+    document.getElementById("repo-wf-link").href = REPO_BASE + "/blob/main/.github/workflows/monthly_update.yml";
+
+    const SECTOR_COLORS = {
+      "商社・卸売": "#f59e0b",
+      "電機・精密": "#ef4444",
+      "機械": "#f97316",
+      "銀行": "#8b5cf6",
+      "金融(除く銀行)": "#a855f7",
+      "情報通信・サービス": "#06b6d4",
+      "食品": "#10b981",
+      "小売": "#ec4899",
+      "医薬品": "#22c55e",
+      "建設・資材": "#3b82f6",
+      "素材・化学": "#14b8a6",
+      "自動車・輸送機": "#eab308",
+      "不動産": "#6366f1",
+      "エネルギー資源": "#fb7185",
+      "鉄鋼・非鉄": "#ea580c",
+      "運輸・物流": "#38bdf8",
+      "電力・ガス": "#94a3b8"
+    };
+
+    const PRESETS = {
+      major: ["商社・卸売", "電機・精密", "銀行", "情報通信・サービス", "食品", "小売"],
+      defensive: ["食品", "小売", "医薬品", "電力・ガス", "情報通信・サービス"],
+      cyclical: ["鉄鋼・非鉄", "機械", "エネルギー資源", "銀行", "自動車・輸送機", "商社・卸売"],
+      robust: ["小売", "食品", "鉄鋼・非鉄", "商社・卸売"],
+      all: Object.keys(SECTOR_COLORS),
+      clear: []
+    };
+
+    const SUMMER_BAND_PLUGIN = {
+      id: "summerBand",
+      beforeDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        const xStart = scales.x.getPixelForValue(4);
+        const xEnd = scales.x.getPixelForValue(9);
+        ctx.save();
+        ctx.fillStyle = "rgba(249, 115, 22, 0.08)";
+        ctx.fillRect(xStart, chartArea.top, xEnd - xStart, chartArea.bottom - chartArea.top);
+        ctx.fillStyle = "rgba(251, 146, 60, 0.72)";
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("夏相場 / Sell in May (5〜10月)", (xStart + xEnd) / 2, chartArea.top + 14);
+        ctx.restore();
+      }
+    };
+
+    let DATA = null;
+    let currentMode = "monthly";
+    let selectedSectors = new Set(PRESETS.major);
+    let heatmapMode = "abs";
+    let sortKey = "Sharpe";
+    let sortAsc = false;
+    let equityLogScale = false;
+    const charts = {};
+
+    function initTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+          document.getElementById(`tab-${tab}`).classList.remove("hidden");
+        });
+      });
+    }
+
+    function renderKPIs() {
+      const m = DATA.meta;
+      document.getElementById("meta-period").textContent = `${m.start} 〜 ${m.end}`;
+      document.getElementById("meta-updated").textContent = `最終更新: ${m.updated_at}`;
+
+      const topix = DATA.overview.find(x => x.ticker === "1306");
+      const shosha = DATA.overview.find(x => x.ticker === "1629");
+      const lowVol = DATA.backtests.find(x => x.Strategy.includes("低ボラ"));
+
+      if (topix) {
+        document.getElementById("kpi-topix").textContent = `${topix["CAGR(%)"].toFixed(2)}%`;
+        document.getElementById("kpi-topix-sub").textContent = `Sharpe ${topix.Sharpe.toFixed(2)} / MaxDD ${topix["MaxDD(%)"].toFixed(1)}%`;
+      }
+      if (shosha) {
+        document.getElementById("kpi-topsec").textContent = `${shosha["CAGR(%)"].toFixed(2)}%`;
+        document.getElementById("kpi-topsec-sub").textContent = `Sharpe ${shosha.Sharpe.toFixed(2)} / 1629`;
+      }
+      document.getElementById("kpi-fdr").textContent = `${m.fdr_sig_count} / ${m.total_month_sector_pairs}`;
+      if (lowVol) {
+        document.getElementById("kpi-lowvol").textContent = `${lowVol["MaxDD(%)"].toFixed(2)}%`;
+        document.getElementById("kpi-lowvol-sub").textContent = `Sharpe ${lowVol.Sharpe.toFixed(2)} / Vol ${lowVol["Vol(%)"].toFixed(1)}%`;
+      }
+    }
+
+    function buildSectorChips() {
+      const wrap = document.getElementById("sector-chips");
+      wrap.innerHTML = "";
+      DATA.monthly_matrix.forEach(row => {
+        const sec = row.sector;
+        const btn = document.createElement("button");
+        btn.className = `chip-btn text-xs px-2.5 py-1 rounded-full border border-slate-700 bg-slate-900 text-slate-300 flex items-center gap-1.5 ${selectedSectors.has(sec) ? "selected" : ""}`;
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full inline-block" style="background:${SECTOR_COLORS[sec] || '#94a3b8'}"></span>${sec}`;
+        btn.addEventListener("click", () => {
+          if (selectedSectors.has(sec)) selectedSectors.delete(sec);
+          else selectedSectors.add(sec);
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          buildSectorChips();
+          renderMonthlyLineChart();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderMonthlyLineChart() {
+      const labels = Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
+      const src = currentMode === "excess" ? DATA.monthly_excess_matrix : DATA.monthly_matrix;
+      const datasets = [];
+
+      src.forEach(row => {
+        if (!selectedSectors.has(row.sector)) return;
+        const vals = [];
+        let cum = 100;
+        for (let m = 1; m <= 12; m++) {
+          const r = row[String(m)];
+          if (currentMode === "cumulative") {
+            cum = cum * (1 + r / 100);
+            vals.push(Number(cum.toFixed(2)));
+          } else {
+            vals.push(r);
+          }
+        }
+        datasets.push({
+          label: row.sector,
+          data: vals,
+          borderColor: SECTOR_COLORS[row.sector] || "#60a5fa",
+          backgroundColor: SECTOR_COLORS[row.sector] || "#60a5fa",
+          borderWidth: selectedSectors.size > 8 ? 1.6 : 2.4,
+          pointRadius: selectedSectors.size > 8 ? 2 : 3.5,
+          pointHoverRadius: 6,
+          tension: 0.25,
+          fill: false
+        });
+      });
+
+      if (currentMode !== "excess") {
+        const tVals = [];
+        let tCum = 100;
+        for (let m = 1; m <= 12; m++) {
+          const r = DATA.topix_monthly[String(m)];
+          if (currentMode === "cumulative") {
+            tCum = tCum * (1 + r / 100);
+            tVals.push(Number(tCum.toFixed(2)));
+          } else {
+            tVals.push(r);
+          }
+        }
+        datasets.push({
+          label: "TOPIX (1306 基準)",
+          data: tVals,
+          borderColor: "#ffffff",
+          backgroundColor: "#ffffff",
+          borderWidth: 3,
+          borderDash: [6, 4],
+          pointRadius: 3.5,
+          tension: 0.2,
+          fill: false
+        });
+      }
+
+      const yTitle = currentMode === "cumulative" ? "年間累積指数 (1月起点=100)" : (currentMode === "excess" ? "対TOPIX 超過リターン (%)" : "月次平均リターン (%)");
+      if (charts.monthlyLine) charts.monthlyLine.destroy();
+      charts.monthlyLine = new Chart(document.getElementById("monthlyLineChart"), {
+        type: "line",
+        data: { labels, datasets },
+        plugins: [SUMMER_BAND_PLUGIN],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              backgroundColor: "rgba(15, 23, 42, 0.96)",
+              borderColor: "#334155",
+              borderWidth: 1,
+              callbacks: {
+                label: (ctx) => {
+                  const v = ctx.parsed.y;
+                  return currentMode === "cumulative" ? ` ${ctx.dataset.label}: ${v.toFixed(2)}` : ` ${ctx.dataset.label}: ${v >= 0 ? "+" : ""}${v.toFixed(2)}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.12)" } },
+            y: {
+              title: { display: true, text: yTitle, color: "#94a3b8" },
+              ticks: {
+                color: "#cbd5e1",
+                callback: v => currentMode === "cumulative" ? v : `${v > 0 ? "+" : ""}${v}%`
+              },
+              grid: {
+                color: ctx => ((currentMode === "cumulative" && ctx.tick.value === 100) || (currentMode !== "cumulative" && ctx.tick.value === 0)) ? "rgba(255,255,255,0.4)" : "rgba(148,163,184,0.12)"
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderHeatmap() {
+      const src = heatmapMode === "abs" ? DATA.monthly_matrix : DATA.monthly_excess_matrix;
+      const sorted = [...src].sort((a, b) => {
+        const avgA = Array.from({ length: 12 }, (_, i) => a[String(i + 1)]).reduce((s, v) => s + v, 0);
+        const avgB = Array.from({ length: 12 }, (_, i) => b[String(i + 1)]).reduce((s, v) => s + v, 0);
+        return avgB - avgA;
+      });
+
+      let html = `<table class="w-full text-[11px] font-mono border-collapse"><thead><tr><th class="text-left py-1.5 px-2 text-slate-300 font-sans">セクター</th>`;
+      for (let m = 1; m <= 12; m++) html += `<th class="py-1.5 px-1 text-center text-slate-300">${m}月</th>`;
+      html += `</tr></thead><tbody>`;
+
+      sorted.forEach(row => {
+        html += `<tr class="border-t border-slate-800/70"><td class="py-1.5 px-2 font-sans text-slate-200 whitespace-nowrap">${row.sector}</td>`;
+        for (let m = 1; m <= 12; m++) {
+          const v = row[String(m)];
+          const maxAbs = heatmapMode === "abs" ? 3.5 : 2.2;
+          const intensity = Math.min(Math.abs(v) / maxAbs, 1);
+          const bg = v >= 0
+            ? `rgba(16, 185, 129, ${(0.08 + intensity * 0.62).toFixed(2)})`
+            : `rgba(244, 63, 94, ${(0.08 + intensity * 0.62).toFixed(2)})`;
+          html += `<td class="heatmap-cell py-1.5 px-1 text-center text-white rounded-sm" style="background:${bg}">${v >= 0 ? "+" : ""}${v.toFixed(2)}</td>`;
+        }
+        html += `</tr>`;
+      });
+      html += `</tbody></table>`;
+      document.getElementById("heatmap-container").innerHTML = html;
+    }
+
+    function renderRobustPairs() {
+      const mkCard = (items, isEx, isNeg) => items.map(r => `
+        <div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-2">
+          <div>
+            <span class="font-semibold text-white">${r.sector} × ${r.month}月</span>
+            <div class="text-[11px] text-slate-400 font-mono">前半 ${isEx ? r.ex_first_pct : r.first_half_pct}% / 後半 ${isEx ? r.ex_second_pct : r.second_half_pct}% (p=${(isEx ? r.ex_p_val : r.p_val).toFixed(3)})</div>
+          </div>
+          <div class="font-mono font-bold ${isNeg ? 'text-rose-400' : 'text-emerald-400'}">
+            ${(isEx ? r.excess_pct : r.mean_ret_pct) >= 0 ? "+" : ""}${(isEx ? r.excess_pct : r.mean_ret_pct).toFixed(2)}%
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("robust-pos-list").innerHTML = mkCard(DATA.robust_pos.slice(0, 5), false, false);
+      document.getElementById("robust-ex-pos-list").innerHTML = mkCard(DATA.robust_ex_pos.slice(0, 4), true, false);
+      document.getElementById("robust-ex-neg-list").innerHTML = mkCard(DATA.robust_ex_neg.slice(0, 3), true, true);
+    }
+
+    function renderSeasonalCharts() {
+      const sim = [...DATA.sell_in_may];
+      charts.sim = new Chart(document.getElementById("sellInMayChart"), {
+        type: "bar",
+        data: {
+          labels: sim.map(x => x.sector),
+          datasets: [
+            { label: "冬相場 (11〜4月)", data: sim.map(x => x["winter_avg_m(%)"]), backgroundColor: "#3b82f6", borderRadius: 4 },
+            { label: "夏相場 (5〜10月 / Sell in May)", data: sim.map(x => x["summer_avg_m(%)"]), backgroundColor: "#f97316", borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1" } } },
+          scales: {
+            x: { ticks: { color: "#cbd5e1", callback: v => `${v}%` }, grid: { color: "rgba(148,163,184,0.14)" } },
+            y: { ticks: { color: "#e2e8f0", font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      let msHtml = `<table class="w-full text-left border-collapse"><thead class="text-[11px] bg-slate-800 text-slate-300"><tr><th class="p-2">月</th><th class="p-2">セクター</th><th class="p-2 text-right">前半</th><th class="p-2 text-right">月末3日</th></tr></thead><tbody>`;
+      DATA.mar_sep_dividend.forEach(r => {
+        msHtml += `<tr class="border-t border-slate-800"><td class="p-2 text-slate-400">${r.period.replace("決算月","")}</td><td class="p-2 text-white font-medium">${r.sector}</td><td class="p-2 text-right font-mono ${r['前半〜権利付(平均%)']>=0?'text-emerald-400':'text-rose-400'}">${r['前半〜権利付(平均%)']>=0?'+':''}${r['前半〜権利付(平均%)'].toFixed(2)}%</td><td class="p-2 text-right font-mono ${r['月末3営業日(平均%)']>=0?'text-emerald-400':'text-rose-400'}">${r['月末3営業日(平均%)']>=0?'+':''}${r['月末3営業日(平均%)'].toFixed(2)}%</td></tr>`;
+      });
+      msHtml += `</tbody></table>`;
+      document.getElementById("mar-sep-table").innerHTML = msHtml;
+
+      charts.dow = new Chart(document.getElementById("dowChart"), {
+        type: "bar",
+        data: {
+          labels: DATA.day_of_week.map(x => x.day),
+          datasets: [{
+            label: "日次平均 (bps)",
+            data: DATA.day_of_week.map(x => x.mean_bps),
+            backgroundColor: DATA.day_of_week.map(x => x.p_val < 0.05 ? "#10b981" : "#3b82f6"),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#cbd5e1" }, grid: { display: false } },
+            y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.14)" } }
+          }
+        }
+      });
+
+      const tomPick = DATA.turn_of_month.filter(x => ["TOPIX", "日経225", "鉄鋼・非鉄", "商社・卸売", "銀行", "食品", "電力・ガス", "運輸・物流"].includes(x.sector));
+      charts.tom = new Chart(document.getElementById("tomChart"), {
+        type: "bar",
+        data: {
+          labels: tomPick.map(x => x.sector),
+          datasets: [{
+            label: "TOM − その他 (bps/日)",
+            data: tomPick.map(x => x.Diff_bps),
+            backgroundColor: tomPick.map(x => x.Diff_bps >= 0 ? "#10b981" : "#f43f5e"),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.14)" } },
+            y: { ticks: { color: "#cbd5e1", font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderRiskReturn() {
+      const catColor = {
+        "ベンチマーク": "#ffffff",
+        "ディフェンシブ": "#10b981",
+        "内需・グロース": "#06b6d4",
+        "内需・金利/建設": "#3b82f6",
+        "内需・物流": "#38bdf8",
+        "金融": "#a855f7",
+        "資源・素材": "#f59e0b",
+        "外需・製造": "#ef4444"
+      };
+      const grouped = {};
+      DATA.overview.forEach(r => {
+        if (!grouped[r.category]) grouped[r.category] = [];
+        grouped[r.category].push({
+          x: r["Vol(%)"],
+          y: r["CAGR(%)"],
+          r: Math.max(5, Math.min(18, r.Sharpe * 14)),
+          meta: r
+        });
+      });
+
+      charts.scatter = new Chart(document.getElementById("scatterChart"), {
+        type: "bubble",
+        data: {
+          datasets: Object.entries(grouped).map(([cat, pts]) => ({
+            label: cat,
+            data: pts,
+            backgroundColor: (catColor[cat] || "#94a3b8") + "bb",
+            borderColor: catColor[cat] || "#ffffff",
+            borderWidth: 1.5
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: "#cbd5e1" } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const m = ctx.raw.meta;
+                  return ` ${m.name} (${m.ticker}) | CAGR: ${m['CAGR(%)']}% | Vol: ${m['Vol(%)']}% | Sharpe: ${m.Sharpe} | MaxDD: ${m['MaxDD(%)']}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: "年率ボラティリティ (%)", color: "#94a3b8" }, ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.14)" } },
+            y: { title: { display: true, text: "年率リターン CAGR (%)", color: "#94a3b8" }, ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.14)" } }
+          }
+        }
+      });
+
+      renderOverviewTable();
+    }
+
+    function renderOverviewTable() {
+      const rows = [...DATA.overview].sort((a, b) => {
+        const va = a[sortKey], vb = b[sortKey];
+        if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+      document.getElementById("overview-tbody").innerHTML = rows.map(r => `
+        <tr class="border-t border-slate-800 hover:bg-slate-800/50">
+          <td class="py-2.5 px-3 font-mono text-slate-400">${r.ticker}</td>
+          <td class="py-2.5 px-3 font-semibold text-white">${r.name}</td>
+          <td class="py-2.5 px-3"><span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${r.category}</span></td>
+          <td class="py-2.5 px-3 text-right font-mono font-semibold text-emerald-400">${r["CAGR(%)"].toFixed(2)}%</td>
+          <td class="py-2.5 px-3 text-right font-mono text-slate-300">${r["Vol(%)"].toFixed(2)}%</td>
+          <td class="py-2.5 px-3 text-right font-mono font-bold text-amber-300">${r.Sharpe.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-right font-mono text-slate-300">${r.Sortino.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-right font-mono text-rose-400">${r["MaxDD(%)"].toFixed(2)}%</td>
+          <td class="py-2.5 px-3 text-right font-mono text-slate-300">${r["WinRate(%)"].toFixed(1)}%</td>
+          <td class="py-2.5 px-3 text-right font-mono text-slate-400">${r.Beta_TOPIX.toFixed(2)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderEquityChart() {
+      const palette = {
+        "Benchmark: TOPIX (1306)": { color: "#ffffff", dash: [6, 4], w: 2.8 },
+        "Benchmark: 日経225 (1321)": { color: "#94a3b8", dash: [4, 4], w: 1.8 },
+        "季節ローテーション(冬シクリカル/夏ディフェンシブ)": { color: "#10b981", dash: [], w: 2.8 },
+        "低ボラティリティ (60日Vol下位3)": { color: "#f59e0b", dash: [], w: 2.6 },
+        "17セクター均等(毎月リバランス)": { color: "#06b6d4", dash: [], w: 1.8 },
+        "モメンタム 3M Top3": { color: "#a855f7", dash: [], w: 1.6 },
+        "モメンタム 1M Top3": { color: "#ef4444", dash: [], w: 1.5 }
+      };
+
+      const datasets = Object.entries(DATA.equity_curves.series)
+        .filter(([k]) => palette[k])
+        .map(([k, vals]) => ({
+          label: k,
+          data: vals,
+          borderColor: palette[k].color,
+          borderDash: palette[k].dash,
+          borderWidth: palette[k].w,
+          pointRadius: 0,
+          tension: 0.15
+        }));
+
+      if (charts.equity) charts.equity.destroy();
+      charts.equity = new Chart(document.getElementById("equityChart"), {
+        type: "line",
+        data: { labels: DATA.equity_curves.dates, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8", maxTicksLimit: 12 }, grid: { color: "rgba(148,163,184,0.1)" } },
+            y: { type: equityLogScale ? "logarithmic" : "linear", ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.14)" } }
+          }
+        }
+      });
+    }
+
+    function renderBacktestAndLgbm() {
+      renderEquityChart();
+      document.getElementById("backtest-tbody").innerHTML = DATA.backtests.map(r => {
+        const exC = r["Excess_CAGR(%)"] > 0 ? "text-emerald-400" : (r["Excess_CAGR(%)"] < 0 ? "text-rose-400" : "text-slate-400");
+        return `
+          <tr class="border-t border-slate-800 hover:bg-slate-800/50">
+            <td class="py-2.5 px-3 font-semibold text-white">${r.Strategy}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-emerald-400 font-semibold">${r["CAGR(%)"].toFixed(2)}%</td>
+            <td class="py-2.5 px-3 text-right font-mono ${exC}">${r["Excess_CAGR(%)"] >= 0 ? "+" : ""}${r["Excess_CAGR(%)"].toFixed(2)}%</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-300">${r["Vol(%)"].toFixed(2)}%</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold text-amber-300">${r.Sharpe.toFixed(2)}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-300">${r.Sortino.toFixed(2)}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-rose-400">${r["MaxDD(%)"].toFixed(2)}%</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-300">${r["WinRate(%)"].toFixed(1)}%</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-400">${r["Avg_Turnover(%)"].toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join("");
+
+      const lg = DATA.lgbm;
+      document.getElementById("lgbm-meta").textContent = `OOS期間: ${lg.oos_start} 〜 ${lg.oos_end} (${lg.n_months}ヶ月) | IC: ${lg.IC_mean} | Rank IC: ${lg.RankIC_mean}`;
+      document.getElementById("lgbm-sig-date").textContent = `予測基準日: ${lg.Latest_Date}（翌月 対TOPIX超過リターン予測・※Rank ICが低いため参考指標）`;
+
+      const lq = DATA.lgbm_equity;
+      charts.lgbmEq = new Chart(document.getElementById("lgbmEqChart"), {
+        type: "line",
+        data: {
+          labels: lq.dates,
+          datasets: [
+            { label: "LightGBM Top3 (コスト控除)", data: lq.series["LightGBM Top3 (コスト控除後)"], borderColor: "#3b82f6", borderWidth: 2.5, pointRadius: 0 },
+            { label: "TOPIX (1306)", data: lq.series["TOPIX (1306)"], borderColor: "#ffffff", borderDash: [6, 4], borderWidth: 2.2, pointRadius: 0 },
+            { label: "LightGBM Bottom3 (参考)", data: lq.series["LightGBM Bottom3 (参考/グロス)"], borderColor: "#f43f5e", borderWidth: 1.8, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12 } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8", maxTicksLimit: 10 }, grid: { color: "rgba(148,163,184,0.1)" } },
+            y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.14)" } }
+          }
+        }
+      });
+
+      const feats = Object.entries(lg.Top10_Features).reverse();
+      charts.lgbmFeat = new Chart(document.getElementById("lgbmFeatChart"), {
+        type: "bar",
+        data: {
+          labels: feats.map(x => x[0]),
+          datasets: [{ label: "Mean Gain", data: feats.map(x => x[1]), backgroundColor: "#06b6d4", borderRadius: 4 }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(148,163,184,0.14)" } },
+            y: { ticks: { color: "#e2e8f0", font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      document.getElementById("lgbm-signals-grid").innerHTML = lg.Latest_Signals.map(s => {
+        const v = s.pred_excess_pct;
+        const c = v > 0.3 ? "border-emerald-800/80 text-emerald-400" : (v < -0.2 ? "border-rose-800/80 text-rose-400" : "border-slate-800 text-slate-300");
+        return `
+          <div class="bg-slate-950/70 border ${c} rounded-xl p-2.5">
+            <div class="text-[11px] font-mono text-slate-500">${s.ticker}</div>
+            <div class="text-xs font-semibold text-white truncate">${s.sector}</div>
+            <div class="text-sm font-mono font-bold mt-1">${v >= 0 ? "+" : ""}${v.toFixed(2)}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function wireControls() {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentMode = btn.dataset.mode;
+          renderMonthlyLineChart();
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSectors = new Set(PRESETS[btn.dataset.preset] || []);
+          buildSectorChips();
+          renderMonthlyLineChart();
+        });
+      });
+
+      document.getElementById("hm-abs").addEventListener("click", () => {
+        heatmapMode = "abs";
+        document.getElementById("hm-abs").className = "text-xs px-2.5 py-1 rounded bg-blue-600 text-white";
+        document.getElementById("hm-ex").className = "text-xs px-2.5 py-1 rounded text-slate-400 hover:text-white";
+        renderHeatmap();
+      });
+      document.getElementById("hm-ex").addEventListener("click", () => {
+        heatmapMode = "ex";
+        document.getElementById("hm-ex").className = "text-xs px-2.5 py-1 rounded bg-blue-600 text-white";
+        document.getElementById("hm-abs").className = "text-xs px-2.5 py-1 rounded text-slate-400 hover:text-white";
+        renderHeatmap();
+      });
+
+      document.querySelectorAll("#overview-table th.sortable").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.key;
+          if (sortKey === k) sortAsc = !sortAsc;
+          else { sortKey = k; sortAsc = false; }
+          renderOverviewTable();
+        });
+      });
+
+      document.getElementById("scale-linear").addEventListener("click", () => {
+        equityLogScale = false;
+        document.getElementById("scale-linear").className = "text-xs px-2.5 py-1 rounded bg-blue-600 text-white";
+        document.getElementById("scale-log").className = "text-xs px-2.5 py-1 rounded text-slate-400 hover:text-white";
+        renderEquityChart();
+      });
+      document.getElementById("scale-log").addEventListener("click", () => {
+        equityLogScale = true;
+        document.getElementById("scale-log").className = "text-xs px-2.5 py-1 rounded bg-blue-600 text-white";
+        document.getElementById("scale-linear").className = "text-xs px-2.5 py-1 rounded text-slate-400 hover:text-white";
+        renderEquityChart();
+      });
+    }
+
+    async function boot() {
+      initTabs();
+      wireControls();
+      try {
+        const res = await fetch("./data/processed/web_payload.json?t=" + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        DATA = await res.json();
+        document.getElementById("loading-banner").classList.add("hidden");
+        document.getElementById("tab-monthly").classList.remove("hidden");
+
+        renderKPIs();
+        buildSectorChips();
+        renderMonthlyLineChart();
+        renderHeatmap();
+        renderRobustPairs();
+        renderSeasonalCharts();
+        renderRiskReturn();
+        renderBacktestAndLgbm();
+      } catch (err) {
+        document.getElementById("loading-banner").innerHTML = `
+          <div class="text-rose-400 font-semibold">データの読み込みに失敗しました (${err.message})</div>
+          <div class="text-xs text-slate-400 mt-1">ローカルの <code>file://</code> で直接開くとCORS制限でJSONが読めない場合があります。GitHub Pages URL または <code>python -m http.server</code> 経由で開いてください。</div>
+        `;
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>
