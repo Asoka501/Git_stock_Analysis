@@ -1,4 +1,4 @@
-name: Monthly JP Stock Sector Update
+name: Monthly JP Stock Sector & NISA Watch Update
 
 on:
   schedule:
@@ -34,7 +34,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run quant analysis & regenerate data, charts, and reports
+      - name: Run quant analysis & regenerate multi-window, NISA watch, charts & reports
         run: |
           python scripts/run_analysis.py
 
@@ -48,21 +48,22 @@ jobs:
               raise ValueError(f"Invalid JSON constant detected: {x}")
 
           raw_files = list(Path("data/raw").glob("RAW_*.csv"))
-          qlib_files = list(Path("data/processed/qlib_csv").glob("JP*.csv"))
+          qlib_files = list(Path("data/processed/qlib_csv").glob("*.csv"))
           charts = list(Path("charts").glob("*.png"))
 
-          for name in ["web_payload.json", "dashboard_data.json", "lgbm_summary.json"]:
+          for name in ["web_payload.json", "nisa_watch.json", "dashboard_data.json", "lgbm_summary.json"]:
               txt = (Path("data/processed") / name).read_text(encoding="utf-8")
               json.loads(txt, parse_constant=reject_const)
 
           payload = json.loads(Path("data/processed/web_payload.json").read_text(encoding="utf-8"), parse_constant=reject_const)
           assert Path("data/processed/web_payload.js").exists(), "web_payload.js missing"
-          assert len(raw_files) >= 20, f"Too few raw CSVs: {len(raw_files)}"
-          assert len(qlib_files) >= 20, f"Too few Qlib CSVs: {len(qlib_files)}"
-          assert len(charts) >= 6, f"Too few charts: {len(charts)}"
-          assert len(payload.get("overview", [])) >= 20, "Overview incomplete"
+          assert len(raw_files) >= 26, f"Too few raw CSVs: {len(raw_files)}"
+          assert len(qlib_files) >= 24, f"Too few Qlib CSVs: {len(qlib_files)}"
+          assert len(charts) >= 8, f"Too few charts: {len(charts)}"
+          assert set(payload.get("windows", {}).keys()) == {"all", "5y", "3y"}, "Windows missing"
+          assert len(payload.get("nisa_watch", {}).get("items", [])) >= 7, "NISA watchlist incomplete"
           assert len(payload.get("monthly_matrix", [])) == 17, "Monthly matrix must have 17 sectors"
-          print(f"Validation PASSED: raw={len(raw_files)}, qlib={len(qlib_files)}, charts={len(charts)}, end={payload['meta']['end']}")
+          print(f"Validation PASSED: raw={len(raw_files)}, qlib={len(qlib_files)}, charts={len(charts)}, nisa={len(payload['nisa_watch']['items'])}, end={payload['meta']['end']}")
           EOF
 
       - name: Commit and push updated analysis
@@ -75,5 +76,5 @@ jobs:
             exit 0
           fi
           YM=$(TZ='Asia/Tokyo' date +'%Y-%m')
-          git commit -m "chore(data): monthly quant analysis auto-update (${YM})"
+          git commit -m "chore(data): monthly quant & NISA high-dividend auto-update (${YM})"
           git push

@@ -86,6 +86,115 @@ SECTOR_CATEGORIES = {
     "1625.T": "外需・製造",
 }
 
+# NISA High-Dividend Watchlist (with Japanese fund mapping & Rakuten NISA eligibility)
+NISA_WATCHLIST = [
+    {
+        "id": "1489_tracers",
+        "ticker": "1489.T",
+        "name": "日経高配当50 (Tracers/1489)",
+        "short_name": "日経高配当50",
+        "currency": "JPY",
+        "market": "日本株",
+        "fee_fund": "0.10725% (Tracers)",
+        "fee_etf": "0.308% (1489)",
+        "payout_months": "奇数月 (Tracers) / 1・4・7・10月 (1489)",
+        "nisa_slot": "成長投資枠のみ",
+        "rakuten_ok": "○ (投信・ETFとも可)",
+        "note": "Tracersは奇数月分配＆超低コスト。1489は同一指数の東証ETFで長期実測プロキシ。",
+        "color": "#10b981",
+    },
+    {
+        "id": "schd_jpy",
+        "ticker": "SCHD",
+        "name": "米国SCHD 円換算 (楽天/SBI-SCHD)",
+        "short_name": "米国SCHD(円)",
+        "currency": "USD",
+        "market": "米国株",
+        "fee_fund": "0.1238% (楽天SCHD)",
+        "fee_etf": "0.06% (本家SCHD)",
+        "payout_months": "2・5・8・11月 (楽天) / 3・6・9・12月 (SBI)",
+        "nisa_slot": "成長投資枠のみ",
+        "rakuten_ok": "○ (楽天SCHD)",
+        "note": "財務健全＋10年連続配当フィルタ。分配金に米国現地課税10%あり。",
+        "color": "#3b82f6",
+    },
+    {
+        "id": "vym_jpy",
+        "ticker": "VYM",
+        "name": "米国VYM 円換算 (楽天VYM連動)",
+        "short_name": "米国VYM(円)",
+        "currency": "USD",
+        "market": "米国株",
+        "fee_fund": "約0.172% (楽天VYM)",
+        "fee_etf": "0.04%〜0.06% (本家VYM)",
+        "payout_months": "1・4・7・10月 (楽天VYM)",
+        "nisa_slot": "成長投資枠のみ",
+        "rakuten_ok": "○ (楽天VYM)",
+        "note": "約500〜600銘柄の超分散高配当。大型バリュー中心で値動き安定。",
+        "color": "#06b6d4",
+    },
+    {
+        "id": "dgro_jpy",
+        "ticker": "DGRO",
+        "name": "米国連続増配 DGRO 円換算 (2014連動)",
+        "short_name": "米国DGRO(円)",
+        "currency": "USD",
+        "market": "米国株",
+        "fee_fund": "約0.209% (東証2014)",
+        "fee_etf": "0.08% (本家DGRO)",
+        "payout_months": "年4回 (2014 / DGRO)",
+        "nisa_slot": "成長投資枠のみ",
+        "rakuten_ok": "○ (東証2014 / 米国DGRO)",
+        "note": "5年以上連続増配＋配当性向75%未満。利回りより増配と株価成長重視。",
+        "color": "#a855f7",
+    },
+    {
+        "id": "1478_jpy",
+        "ticker": "1478.T",
+        "name": "iS MSCIジャパン高配当 (1478)",
+        "short_name": "MSCI日本高配当(1478)",
+        "currency": "JPY",
+        "market": "日本株",
+        "fee_fund": "—",
+        "fee_etf": "約0.209%",
+        "payout_months": "2・8月 (年2回)",
+        "nisa_slot": "成長投資枠のみ",
+        "rakuten_ok": "○ (東証ETF)",
+        "note": "ROE・財務健全性・配当持続性で厳選。減配リスクと暴落耐性を重視。",
+        "color": "#f59e0b",
+    },
+    {
+        "id": "1651_jpy",
+        "ticker": "1651.T",
+        "name": "iFreeETF TOPIX高配当40 (1651)",
+        "short_name": "TOPIX高配当40(1651)",
+        "currency": "JPY",
+        "market": "日本株",
+        "fee_fund": "—",
+        "fee_etf": "約0.209%",
+        "payout_months": "1・4・7・10月 (年4回)",
+        "nisa_slot": "成長投資枠のみ",
+        "rakuten_ok": "○ (東証ETF)",
+        "note": "TOPIX100（超大型株）から予想配当利回り上位40銘柄を厳選。",
+        "color": "#ec4899",
+    },
+    {
+        "id": "2564_jpy",
+        "ticker": "2564.T",
+        "name": "GX スーパーディビィデンド日本 (2564)",
+        "short_name": "GX超高配当日本(2564)",
+        "currency": "JPY",
+        "market": "日本株",
+        "fee_fund": "—",
+        "fee_etf": "約0.429%",
+        "payout_months": "1・4・7・10月 (年4回)",
+        "nisa_slot": "成長投資枠のみ",
+        "rakuten_ok": "○ (東証ETF)",
+        "note": "日本株＋J-REITから予想利回り上位25銘柄を均等組入。利回り重視型。",
+        "color": "#f97316",
+    },
+]
+
 DEFENSIVE_TICKERS = ["1617.T", "1621.T", "1627.T", "1630.T"]
 CYCLICAL_TICKERS = ["1618.T", "1620.T", "1622.T", "1623.T", "1624.T", "1625.T", "1629.T", "1631.T"]
 
@@ -93,11 +202,26 @@ START_DATE = "2008-01-01"
 ONE_WAY_COST = 0.001  # 片道0.1%
 
 
-def clean_etf_history(ticker: str) -> pd.DataFrame:
+def sanitize_json(obj):
+    if isinstance(obj, dict):
+        return {k: sanitize_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sanitize_json(v) for v in obj]
+    if isinstance(obj, (float, np.floating)):
+        val = float(obj)
+        return None if (math.isnan(val) or math.isinf(val)) else val
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (np.bool_,)):
+        return bool(obj)
+    return obj
+
+
+def clean_etf_history(ticker: str, save_raw: bool = True) -> pd.DataFrame:
     """
     Yahoo Financeの元データを data/raw/ にそのまま保存しつつ、
-    日本株ETF特有の分割・逆分割境界スパイクおよび負のAdj Closeバグを自動修復し、
-    配当込みトータルリターン基準のクリーンな日次OHLCVを構築する。
+    日本株/米国ETF特有の分割・逆分割境界スパイクおよび負のAdj Closeバグを自動修復し、
+    配当込みトータルリターン基準のクリーンな日次OHLCV（+ split調整済価格・配当）を構築する。
     """
     tk = yf.Ticker(ticker)
     df = tk.history(start=START_DATE, auto_adjust=False)
@@ -105,15 +229,18 @@ def clean_etf_history(ticker: str) -> pd.DataFrame:
         return pd.DataFrame()
 
     df = df.dropna(subset=["Close"]).copy()
+    df = df[df["Close"] > 0].copy()
     df.index = pd.to_datetime(df.index).tz_localize(None)
     df = df[~df.index.duplicated(keep="first")].sort_index()
+    if df.empty:
+        return pd.DataFrame()
 
-    # Save raw source CSV before cleansing
-    code = ticker.split(".")[0]
-    raw_out = df.reset_index().rename(columns={"Date": "date"})
-    raw_out["date"] = pd.to_datetime(raw_out["date"]).dt.strftime("%Y-%m-%d")
-    raw_cols = [c for c in ["date", "Open", "High", "Low", "Close", "Adj Close", "Volume", "Dividends", "Stock Splits"] if c in raw_out.columns]
-    raw_out[raw_cols].to_csv(RAW_DIR / f"RAW_{code}.csv", index=False)
+    if save_raw:
+        safe_code = ticker.replace(".T", "").replace("=", "_")
+        raw_out = df.reset_index().rename(columns={"Date": "date"})
+        raw_out["date"] = pd.to_datetime(raw_out["date"]).dt.strftime("%Y-%m-%d")
+        raw_cols = [c for c in ["date", "Open", "High", "Low", "Close", "Adj Close", "Volume", "Dividends", "Stock Splits"] if c in raw_out.columns]
+        raw_out[raw_cols].to_csv(RAW_DIR / f"RAW_{safe_code}.csv", index=False)
 
     close_raw = df["Close"].astype(float).values.copy()
     open_raw = df["Open"].astype(float).values.copy()
@@ -123,7 +250,6 @@ def clean_etf_history(ticker: str) -> pd.DataFrame:
     divs = df["Dividends"].fillna(0.0).astype(float).values if "Dividends" in df.columns else np.zeros(len(df))
     splits = df["Stock Splits"].fillna(0.0).astype(float).values if "Stock Splits" in df.columns else np.zeros(len(df))
 
-    # 1. Detect & fix split / unsplit glitches on unadjusted Close
     cum_split_mult = np.ones(len(df), dtype=float)
     for i in range(1, len(df)):
         prev_c = close_raw[i - 1]
@@ -157,10 +283,22 @@ def clean_etf_history(ticker: str) -> pd.DataFrame:
     l_split = np.where(low_raw > 0, low_raw * norm_factor, c_split)
     div_split = divs * norm_factor
 
-    # 2. Reinvest dividends to compute clean Total Return index (always > 0)
+    # Deduplicate Yahoo Finance adjacent-day duplicate dividend entries (within 10 days with similar amount)
+    div_clean = np.where(div_split < 0.15 * np.maximum(c_split, 1e-6), div_split, 0.0).copy()
+    last_div_date = None
+    last_div_val = 0.0
+    for i in range(len(df)):
+        if div_clean[i] > 0:
+            cur_dt = df.index[i]
+            if last_div_date is not None and (cur_dt - last_div_date).days <= 10 and abs(div_clean[i] - last_div_val) / max(last_div_val, 1e-9) < 0.15:
+                div_clean[i] = 0.0
+            else:
+                last_div_date = cur_dt
+                last_div_val = div_clean[i]
+
     tr_mult = np.ones(len(df), dtype=float)
     for i in range(1, len(df)):
-        d = div_split[i] if (0 < div_split[i] < 0.15 * c_split[i - 1]) else 0.0
+        d = div_clean[i] if (0 < div_clean[i] < 0.15 * c_split[i - 1]) else 0.0
         day_tr = (c_split[i] + d) / c_split[i - 1]
         if day_tr > 1.25 or day_tr < 0.75:
             day_tr = 1.0
@@ -175,6 +313,8 @@ def clean_etf_history(ticker: str) -> pd.DataFrame:
         "high": h_split * price_to_tr_ratio,
         "low": l_split * price_to_tr_ratio,
         "close": tr_close,
+        "price_split": c_split,
+        "div_split": div_clean,
         "volume": vol_raw,
         "factor": total_factor,
     }, index=df.index)
@@ -191,7 +331,7 @@ def fetch_and_clean_all():
     volumes = {}
 
     for t in all_tickers:
-        df = clean_etf_history(t)
+        df = clean_etf_history(t, save_raw=True)
         if df.empty:
             print(f"[WARN] Empty {t}")
             continue
@@ -229,8 +369,8 @@ def calc_perf_metrics(ret_series: pd.Series, periods_per_year: int = 12) -> dict
     return {
         "CAGR(%)": round(float(cagr * 100), 2),
         "Vol(%)": round(float(vol * 100), 2),
-        "Sharpe": round(float(sharpe), 2),
-        "Sortino": round(float(sortino), 2) if pd.notna(sortino) else np.nan,
+        "Sharpe": round(float(sharpe), 2) if pd.notna(sharpe) else 0.0,
+        "Sortino": round(float(sortino), 2) if pd.notna(sortino) else 0.0,
         "MaxDD(%)": round(float(mdd * 100), 2),
         "WinRate(%)": round(float(win_rate * 100), 1),
         "N": int(len(s)),
@@ -248,6 +388,8 @@ def analyze_sector_overview(close_df: pd.DataFrame) -> pd.DataFrame:
             continue
         s = m_ret[t].dropna()
         aligned = pd.concat([s, bench], axis=1, keys=["s", "b"]).dropna()
+        if len(aligned) < 3:
+            continue
         metrics = calc_perf_metrics(aligned["s"], 12)
         cov = np.cov(aligned["s"], aligned["b"])
         beta = cov[0, 1] / cov[1, 1] if cov[1, 1] > 0 else np.nan
@@ -256,16 +398,16 @@ def analyze_sector_overview(close_df: pd.DataFrame) -> pd.DataFrame:
             "ticker": t.split(".")[0],
             "name": name,
             "category": SECTOR_CATEGORIES.get(t, "ベンチマーク"),
-            "start": str(s.index.min().date()),
-            "end": str(s.index.max().date()),
+            "start": str(aligned.index.min().date()),
+            "end": str(aligned.index.max().date()),
             **metrics,
-            "Beta_TOPIX": round(float(beta), 2),
-            "Corr_TOPIX": round(float(corr), 2),
+            "Beta_TOPIX": round(float(beta), 2) if pd.notna(beta) else 0.0,
+            "Corr_TOPIX": round(float(corr), 2) if pd.notna(corr) else 0.0,
         })
     return pd.DataFrame(rows)
 
 
-def analyze_monthly_anomalies(close_df: pd.DataFrame):
+def analyze_monthly_anomalies(close_df: pd.DataFrame, split_year: int = 2016):
     m_price = close_df.resample("ME").last()
     m_ret = m_price.pct_change()
     bench = m_ret["1306.T"]
@@ -281,15 +423,19 @@ def analyze_monthly_anomalies(close_df: pd.DataFrame):
         for m in range(1, 13):
             rm = s[s.index.month == m]
             exm = ex[ex.index.month == m]
-            if len(rm) < 5:
+            if len(rm) < 2:
                 continue
-            t_stat, p_val = stats.ttest_1samp(rm, 0.0)
-            ex_t, ex_p = stats.ttest_1samp(exm, 0.0)
+            t_stat, p_val = stats.ttest_1samp(rm, 0.0) if len(rm) >= 2 else (0.0, 1.0)
+            ex_t, ex_p = stats.ttest_1samp(exm, 0.0) if len(exm) >= 2 else (0.0, 1.0)
+            if math.isnan(p_val):
+                t_stat, p_val = 0.0, 1.0
+            if math.isnan(ex_p):
+                ex_t, ex_p = 0.0, 1.0
 
-            rm_first = rm[rm.index.year <= 2016]
-            rm_second = rm[rm.index.year >= 2017]
-            ex_first = exm[exm.index.year <= 2016]
-            ex_second = exm[exm.index.year >= 2017]
+            rm_first = rm[rm.index.year <= split_year]
+            rm_second = rm[rm.index.year > split_year]
+            ex_first = exm[exm.index.year <= split_year]
+            ex_second = exm[exm.index.year > split_year]
 
             rows.append({
                 "ticker": t.split(".")[0],
@@ -306,17 +452,17 @@ def analyze_monthly_anomalies(close_df: pd.DataFrame):
                 "p_val": round(float(p_val), 4),
                 "ex_t_stat": round(float(ex_t), 2),
                 "ex_p_val": round(float(ex_p), 4),
-                "first_half_pct": round(float(rm_first.mean() * 100), 2),
-                "second_half_pct": round(float(rm_second.mean() * 100), 2),
-                "ex_first_pct": round(float(ex_first.mean() * 100), 2),
-                "ex_second_pct": round(float(ex_second.mean() * 100), 2),
+                "first_half_pct": round(float(rm_first.mean() * 100), 2) if len(rm_first) else None,
+                "second_half_pct": round(float(rm_second.mean() * 100), 2) if len(rm_second) else None,
+                "ex_first_pct": round(float(ex_first.mean() * 100), 2) if len(ex_first) else None,
+                "ex_second_pct": round(float(ex_second.mean() * 100), 2) if len(ex_second) else None,
             })
 
     df = pd.DataFrame(rows)
     df["p_fdr"] = multipletests(df["p_val"], method="fdr_bh")[1].round(4)
     df["ex_p_fdr"] = multipletests(df["ex_p_val"], method="fdr_bh")[1].round(4)
-    df["consistent_sign"] = (df["first_half_pct"] * df["second_half_pct"]) > 0
-    df["ex_consistent_sign"] = (df["ex_first_pct"] * df["ex_second_pct"]) > 0
+    df["consistent_sign"] = (df["first_half_pct"].fillna(0) * df["second_half_pct"].fillna(0)) > 0
+    df["ex_consistent_sign"] = (df["ex_first_pct"].fillna(0) * df["ex_second_pct"].fillna(0)) > 0
 
     pivot_ret = df.pivot(index="sector", columns="month", values="mean_ret_pct")
     pivot_ex = df.pivot(index="sector", columns="month", values="excess_pct")
@@ -334,7 +480,11 @@ def analyze_calendar_anomalies(close_df: pd.DataFrame):
         s = m_ret[t].dropna()
         winter = s[s.index.month.isin([11, 12, 1, 2, 3, 4])]
         summer = s[s.index.month.isin([5, 6, 7, 8, 9, 10])]
+        if len(winter) < 2 or len(summer) < 2:
+            continue
         t_stat, p_val = stats.ttest_ind(winter, summer, equal_var=False)
+        w_std = winter.std() * np.sqrt(12)
+        s_std = summer.std() * np.sqrt(12)
         sim_rows.append({
             "ticker": t.split(".")[0],
             "sector": name,
@@ -342,9 +492,9 @@ def analyze_calendar_anomalies(close_df: pd.DataFrame):
             "winter_avg_m(%)": round(float(winter.mean() * 100), 2),
             "summer_avg_m(%)": round(float(summer.mean() * 100), 2),
             "diff_w_minus_s(%)": round(float((winter.mean() - summer.mean()) * 100), 2),
-            "winter_sharpe": round(float((winter.mean() * 12) / (winter.std() * np.sqrt(12))), 2),
-            "summer_sharpe": round(float((summer.mean() * 12) / (summer.std() * np.sqrt(12))), 2),
-            "p_val": round(float(p_val), 4),
+            "winter_sharpe": round(float((winter.mean() * 12) / w_std), 2) if w_std > 0 else 0.0,
+            "summer_sharpe": round(float((summer.mean() * 12) / s_std), 2) if s_std > 0 else 0.0,
+            "p_val": round(float(p_val), 4) if not math.isnan(p_val) else 1.0,
         })
     sim_df = pd.DataFrame(sim_rows).sort_values("diff_w_minus_s(%)", ascending=False)
 
@@ -370,7 +520,7 @@ def analyze_calendar_anomalies(close_df: pd.DataFrame):
             "TOM_daily_bps": round(float(r_tom.mean() * 10000), 2),
             "Other_daily_bps": round(float(r_other.mean() * 10000), 2),
             "Diff_bps": round(float((r_tom.mean() - r_other.mean()) * 10000), 2),
-            "p_val": round(float(p_val), 4),
+            "p_val": round(float(p_val), 4) if not math.isnan(p_val) else 1.0,
         })
     tom_df = pd.DataFrame(tom_rows).sort_values("Diff_bps", ascending=False)
 
@@ -384,7 +534,7 @@ def analyze_calendar_anomalies(close_df: pd.DataFrame):
             "mean_bps": round(float(r.mean() * 10000), 2),
             "win_rate(%)": round(float((r > 0).mean() * 100), 1),
             "n_days": int(len(r)),
-            "p_val": round(float(p_val), 4),
+            "p_val": round(float(p_val), 4) if not math.isnan(p_val) else 1.0,
         })
     dow_df = pd.DataFrame(dow_rows)
 
@@ -399,6 +549,8 @@ def analyze_calendar_anomalies(close_df: pd.DataFrame):
                     continue
                 pre_rets.append((1 + grp.iloc[:-3]).prod() - 1)
                 post_rets.append((1 + grp.iloc[-3:]).prod() - 1)
+            if not pre_rets:
+                continue
             mar_sep_rows.append({
                 "period": label,
                 "sector": name,
@@ -409,6 +561,254 @@ def analyze_calendar_anomalies(close_df: pd.DataFrame):
             })
     mar_sep_df = pd.DataFrame(mar_sep_rows)
     return sim_df, tom_df, dow_df, mar_sep_df
+
+
+def build_window_bundle(close_df: pd.DataFrame, key: str, label: str, years: int | None):
+    end_dt = close_df.index.max()
+    if years is not None:
+        # Include 1 extra month so pct_change() covers exact N years
+        start_cut = end_dt - pd.DateOffset(years=years, months=1)
+        sub_df = close_df[close_df.index >= start_cut].copy()
+        split_year = int((end_dt - pd.DateOffset(years=years // 2)).year)
+    else:
+        sub_df = close_df.copy()
+        split_year = 2016
+
+    ov_df = analyze_sector_overview(sub_df)
+    anom_df, pivot_ret, pivot_ex, topix_monthly = analyze_monthly_anomalies(sub_df, split_year=split_year)
+    sim_df, tom_df, dow_df, mar_sep_df = analyze_calendar_anomalies(sub_df)
+
+    if years is None:
+        robust_pos = anom_df[
+            (anom_df["consistent_sign"]) & (anom_df["first_half_pct"] > 0.5) & (anom_df["second_half_pct"] > 0.5) & (anom_df["p_val"] < 0.05)
+        ].sort_values("mean_ret_pct", ascending=False)
+        robust_ex_pos = anom_df[
+            (anom_df["ex_consistent_sign"]) & (anom_df["ex_first_pct"] > 0.3) & (anom_df["ex_second_pct"] > 0.3) & (anom_df["ex_p_val"] < 0.05)
+        ].sort_values("excess_pct", ascending=False)
+        robust_ex_neg = anom_df[
+            (anom_df["ex_consistent_sign"]) & (anom_df["ex_first_pct"] < -0.3) & (anom_df["ex_second_pct"] < -0.3) & (anom_df["ex_p_val"] < 0.05)
+        ].sort_values("excess_pct", ascending=True)
+    else:
+        # For 5y/3y, sample count per month is 3-5, so highlight highest win-rate & return pairs
+        robust_pos = anom_df[
+            (anom_df["win_rate_pct"] >= 66.0) & (anom_df["mean_ret_pct"] > 1.5)
+        ].sort_values(["win_rate_pct", "mean_ret_pct"], ascending=[False, False])
+        robust_ex_pos = anom_df[
+            (anom_df["ex_win_rate_pct"] >= 66.0) & (anom_df["excess_pct"] > 1.0)
+        ].sort_values(["ex_win_rate_pct", "excess_pct"], ascending=[False, False])
+        robust_ex_neg = anom_df[
+            (anom_df["ex_win_rate_pct"] <= 34.0) & (anom_df["excess_pct"] < -1.0)
+        ].sort_values(["ex_win_rate_pct", "excess_pct"], ascending=[True, True])
+
+    actual_start = str(sub_df.resample("ME").last().pct_change().dropna(how="all").index.min().date())
+    actual_end = str(sub_df.index.max().date())
+
+    bundle = {
+        "key": key,
+        "label": label,
+        "start": actual_start,
+        "end": actual_end,
+        "fdr_sig_count": int((anom_df["p_fdr"] < 0.10).sum()),
+        "total_pairs": int(len(anom_df)),
+        "topix_monthly": topix_monthly,
+        "monthly_matrix": [
+            {"sector": idx, **{str(m): float(pivot_ret.loc[idx, m]) for m in range(1, 13)}}
+            for idx in pivot_ret.index
+        ],
+        "monthly_excess_matrix": [
+            {"sector": idx, **{str(m): float(pivot_ex.loc[idx, m]) for m in range(1, 13)}}
+            for idx in pivot_ex.index
+        ],
+        "robust_pos": robust_pos[["sector", "month", "n_years", "mean_ret_pct", "win_rate_pct", "first_half_pct", "second_half_pct", "p_val"]].head(8).to_dict(orient="records"),
+        "robust_ex_pos": robust_ex_pos[["sector", "month", "n_years", "excess_pct", "ex_win_rate_pct", "ex_first_pct", "ex_second_pct", "ex_p_val"]].head(8).to_dict(orient="records"),
+        "robust_ex_neg": robust_ex_neg[["sector", "month", "n_years", "excess_pct", "ex_win_rate_pct", "ex_first_pct", "ex_second_pct", "ex_p_val"]].head(8).to_dict(orient="records"),
+        "overview": ov_df.to_dict(orient="records"),
+        "sell_in_may": sim_df.to_dict(orient="records"),
+        "turn_of_month": tom_df.to_dict(orient="records"),
+        "day_of_week": dow_df.to_dict(orient="records"),
+        "mar_sep_dividend": mar_sep_df.to_dict(orient="records"),
+    }
+    return bundle, ov_df, anom_df, pivot_ret, pivot_ex, topix_monthly, sim_df, tom_df, dow_df, mar_sep_df
+
+
+def analyze_nisa_watchlist(ohlcv_existing: dict, close_df_existing: pd.DataFrame):
+    """NISA高配当ウォッチ7銘柄（＋TOPIX比較）の円建て3年/5年/全期間・分配利回り・増配推移・月別買い場を算出"""
+    print("Step 6.5: Fetching & analyzing NISA High-Dividend Watchlist (JPY Total Return)...")
+    fx_df = clean_etf_history("USDJPY=X", save_raw=True)
+    fx_close = fx_df["close"].sort_index()
+    latest_fx = round(float(fx_close.iloc[-1]), 2)
+    fx_3y_ago = float(fx_close[fx_close.index >= fx_close.index.max() - pd.DateOffset(years=3)].iloc[0])
+    fx_5y_ago = float(fx_close[fx_close.index >= fx_close.index.max() - pd.DateOffset(years=5)].iloc[0])
+
+    nisa_tr_jpy = {}
+    nisa_tr_usd = {}
+    nisa_dfs = {}
+
+    for item in NISA_WATCHLIST:
+        t = item["ticker"]
+        df = ohlcv_existing[t] if t in ohlcv_existing else clean_etf_history(t, save_raw=True)
+        if df.empty:
+            print(f"  [WARN] NISA ticker empty: {t}")
+            continue
+        nisa_dfs[t] = df
+        if item["currency"] == "USD":
+            fx_aligned = fx_close.reindex(df.index, method="ffill").bfill()
+            jpy_tr = df["close"] * fx_aligned
+            nisa_tr_jpy[item["id"]] = jpy_tr
+            nisa_tr_usd[item["id"]] = df["close"]
+        else:
+            nisa_tr_jpy[item["id"]] = df["close"]
+            nisa_tr_usd[item["id"]] = None
+
+        # Also export Qlib-compatible CSV for non-benchmark NISA ETFs
+        if t not in ohlcv_existing:
+            qdf = df.reset_index().rename(columns={"Date": "date"})
+            qdf["date"] = pd.to_datetime(qdf["date"]).dt.strftime("%Y-%m-%d")
+            sym = t.replace(".T", "")
+            qdf[["date", "open", "high", "low", "close", "volume", "factor"]].to_csv(
+                QLIB_CSV_DIR / f"NISA_{sym}.csv", index=False
+            )
+
+    # Include TOPIX (1306.T) as reference benchmark
+    topix_series = close_df_existing["1306.T"].dropna()
+    end_dt = topix_series.index.max()
+
+    def build_equity(series_map: dict, years: int):
+        cut = end_dt - pd.DateOffset(years=years)
+        panel = pd.DataFrame(series_map).resample("ME").last().ffill()
+        panel = panel[panel.index >= cut].dropna(how="all")
+        out = {}
+        for k in panel.columns:
+            s = panel[k].dropna()
+            if len(s) >= 2:
+                norm = (s / s.iloc[0]) * 100.0
+                out[k] = [round(float(v), 1) if pd.notna(v) else None for v in norm.reindex(panel.index)]
+        return {
+            "dates": [str(d.date())[:7] for d in panel.index],
+            "series": out,
+        }
+
+    eq_map = {"topix": topix_series, **nisa_tr_jpy}
+    equity_5y = build_equity(eq_map, 5)
+    equity_3y = build_equity(eq_map, 3)
+
+    rows = []
+    monthly_5y_list = []
+    monthly_3y_list = []
+    topix_m_ret = topix_series.resample("ME").last().pct_change().dropna()
+    topix_m_5y = topix_m_ret[topix_m_ret.index >= end_dt - pd.DateOffset(years=5)]
+    topix_m_3y = topix_m_ret[topix_m_ret.index >= end_dt - pd.DateOffset(years=3)]
+
+    for item in NISA_WATCHLIST:
+        t = item["ticker"]
+        if item["id"] not in nisa_tr_jpy:
+            continue
+        df = nisa_dfs[t]
+        jpy_s = nisa_tr_jpy[item["id"]].dropna()
+        m_jpy = jpy_s.resample("ME").last().pct_change().dropna()
+
+        m_5y = m_jpy[m_jpy.index >= end_dt - pd.DateOffset(years=5)]
+        m_3y = m_jpy[m_jpy.index >= end_dt - pd.DateOffset(years=3)]
+
+        met_all = calc_perf_metrics(m_jpy, 12)
+        met_5y = calc_perf_metrics(m_5y, 12)
+        met_3y = calc_perf_metrics(m_3y, 12)
+
+        usd_cagr_3y = None
+        usd_cagr_5y = None
+        if nisa_tr_usd[item["id"]] is not None:
+            m_usd = nisa_tr_usd[item["id"]].resample("ME").last().pct_change().dropna()
+            usd_cagr_5y = calc_perf_metrics(m_usd[m_usd.index >= end_dt - pd.DateOffset(years=5)], 12).get("CAGR(%)")
+            usd_cagr_3y = calc_perf_metrics(m_usd[m_usd.index >= end_dt - pd.DateOffset(years=3)], 12).get("CAGR(%)")
+
+        # TTM Dividend Yield & TTM 3-year Dividend CAGR (immune to partial calendar year)
+        last_price = float(df["price_split"].iloc[-1])
+        last_dt = df.index.max()
+        ttm_div = float(df.loc[df.index > last_dt - pd.Timedelta(days=365), "div_split"].sum())
+        ttm_yield = round((ttm_div / last_price) * 100.0, 2) if last_price > 0 else 0.0
+
+        ttm_3y_ago = float(df.loc[
+            (df.index > last_dt - pd.Timedelta(days=365 * 4)) & (df.index <= last_dt - pd.Timedelta(days=365 * 3)),
+            "div_split"
+        ].sum())
+        div_cagr_3y = None
+        if ttm_div > 0 and ttm_3y_ago > 0:
+            raw_cagr = ((ttm_div / ttm_3y_ago) ** (1 / 3) - 1) * 100
+            # Guard against extreme split-metadata outlier on older dividends (>50% or <-40%)
+            if -40.0 <= raw_cagr <= 60.0:
+                div_cagr_3y = round(float(raw_cagr), 2)
+
+        ann_div = df["div_split"].resample("YE").sum()
+        ann_div_dict = {str(d.year): round(float(v), 2) for d, v in ann_div.items() if v > 0 and d.year >= 2020}
+
+        # Monthly buy-opportunity pattern (5y & 3y)
+        m_avg_5y = {str(m): round(float(m_5y[m_5y.index.month == m].mean() * 100), 2) for m in range(1, 13)}
+        m_avg_3y = {str(m): round(float(m_3y[m_3y.index.month == m].mean() * 100), 2) for m in range(1, 13)}
+        # Best dip months (lowest average return = potential buy/dip months) & strongest months
+        sorted_m5 = sorted(m_avg_5y.items(), key=lambda kv: kv[1])
+        dip_months = [int(kv[0]) for kv in sorted_m5[:2]]
+        strong_months = [int(kv[0]) for kv in sorted_m5[-2:]][::-1]
+
+        monthly_5y_list.append({"id": item["id"], "name": item["short_name"], "color": item["color"], **m_avg_5y})
+        monthly_3y_list.append({"id": item["id"], "name": item["short_name"], "color": item["color"], **m_avg_3y})
+
+        rows.append({
+            **item,
+            "start": str(jpy_s.index.min().date()),
+            "end": str(jpy_s.index.max().date()),
+            "latest_price": round(last_price, 2),
+            "ttm_yield_pct": ttm_yield,
+            "div_cagr_3y_pct": div_cagr_3y,
+            "annual_divs": ann_div_dict,
+            "cagr_3y": met_3y.get("CAGR(%)"),
+            "vol_3y": met_3y.get("Vol(%)"),
+            "sharpe_3y": met_3y.get("Sharpe"),
+            "mdd_3y": met_3y.get("MaxDD(%)"),
+            "win_3y": met_3y.get("WinRate(%)"),
+            "cagr_5y": met_5y.get("CAGR(%)"),
+            "vol_5y": met_5y.get("Vol(%)"),
+            "sharpe_5y": met_5y.get("Sharpe"),
+            "mdd_5y": met_5y.get("MaxDD(%)"),
+            "win_5y": met_5y.get("WinRate(%)"),
+            "cagr_all": met_all.get("CAGR(%)"),
+            "sharpe_all": met_all.get("Sharpe"),
+            "mdd_all": met_all.get("MaxDD(%)"),
+            "usd_cagr_3y": usd_cagr_3y,
+            "usd_cagr_5y": usd_cagr_5y,
+            "dip_months_5y": dip_months,
+            "strong_months_5y": strong_months,
+        })
+
+    # Save flat CSV summary
+    flat_cols = [
+        "ticker", "short_name", "market", "fee_fund", "fee_etf", "payout_months", "rakuten_ok",
+        "ttm_yield_pct", "div_cagr_3y_pct",
+        "cagr_3y", "vol_3y", "sharpe_3y", "mdd_3y",
+        "cagr_5y", "vol_5y", "sharpe_5y", "mdd_5y",
+        "usd_cagr_3y", "usd_cagr_5y",
+    ]
+    nisa_df = pd.DataFrame(rows)
+    nisa_df[flat_cols].to_csv(PROC_DIR / "nisa_high_dividend.csv", index=False, encoding="utf-8-sig")
+
+    nisa_bundle = {
+        "fx": {
+            "latest_usdjpy": latest_fx,
+            "usdjpy_3y_chg_pct": round((latest_fx / fx_3y_ago - 1) * 100, 1),
+            "usdjpy_5y_chg_pct": round((latest_fx / fx_5y_ago - 1) * 100, 1),
+        },
+        "topix_ref": {
+            "3y": calc_perf_metrics(topix_m_3y, 12),
+            "5y": calc_perf_metrics(topix_m_5y, 12),
+            "monthly_5y": {str(m): round(float(topix_m_5y[topix_m_5y.index.month == m].mean() * 100), 2) for m in range(1, 13)},
+            "monthly_3y": {str(m): round(float(topix_m_3y[topix_m_3y.index.month == m].mean() * 100), 2) for m in range(1, 13)},
+        },
+        "items": rows,
+        "equity_5y": equity_5y,
+        "equity_3y": equity_3y,
+        "monthly_5y": monthly_5y_list,
+        "monthly_3y": monthly_3y_list,
+    }
+    return nisa_bundle, nisa_df
 
 
 def run_rule_backtests(close_df: pd.DataFrame):
@@ -569,7 +969,6 @@ def run_qlib_style_lgbm(ohlcv: dict, close_df: pd.DataFrame):
     for col in cs_features:
         panel[col] = panel.groupby("date")[col].transform(lambda x: (x - x.mean()) / (x.std(ddof=0) + 1e-8))
 
-    # Keep latest month rows separately for live signal before dropping NaN next_ex
     latest_all_date = panel["date"].max()
     latest_feature_rows = panel[(panel["date"] == latest_all_date)].dropna(subset=feature_cols).copy()
 
@@ -624,7 +1023,6 @@ def run_qlib_style_lgbm(ohlcv: dict, close_df: pd.DataFrame):
         "LightGBM Bottom3 (参考/グロス)": (1.0 + s_bot3).cumprod() * 100.0,
     })
 
-    # Fit latest full model for next-month prediction
     final_model = lgb.LGBMRegressor(
         n_estimators=120, learning_rate=0.03, num_leaves=15, min_child_samples=30,
         subsample=0.8, colsample_bytree=0.8, reg_alpha=1.0, reg_lambda=5.0, random_state=42, verbose=-1
@@ -658,7 +1056,7 @@ def run_qlib_style_lgbm(ohlcv: dict, close_df: pd.DataFrame):
     return summary, pred_df, imp_mean, oos_eq
 
 
-def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean):
+def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle):
     # Chart 1: Monthly Return Heatmap
     fig, ax = plt.subplots(figsize=(13, 8), dpi=180)
     order = pivot_ret.mean(axis=1).sort_values(ascending=False).index
@@ -668,7 +1066,7 @@ def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq
         data_hm, annot=True, fmt=".2f", cmap="RdYlGn", center=0.8,
         cbar_kws={"label": "月次平均リターン (%)"}, linewidths=0.5, ax=ax
     )
-    ax.set_title("TOPIX-17 セクター別 × 月次平均リターン ヒートマップ (配当込み%)", fontsize=14, fontweight="bold", pad=12)
+    ax.set_title("TOPIX-17 セクター別 × 月次平均リターン ヒートマップ (全期間・配当込み%)", fontsize=14, fontweight="bold", pad=12)
     ax.set_xlabel("")
     ax.set_ylabel("")
     plt.tight_layout()
@@ -763,18 +1161,13 @@ def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq
     plt.savefig(CHART_DIR / "05_qlib_lgbm_oos.png")
     plt.close()
 
-    # Chart 6: Monthly Sector Performance Line Chart (Major Sectors vs TOPIX)
+    # Chart 6: Monthly Sector Performance Line Chart
     fig, ax = plt.subplots(figsize=(13, 6.5), dpi=180)
     months = list(range(1, 13))
     month_labels = [f"{m}月" for m in months]
     featured = [
-        ("商社・卸売", "#f59e0b"),
-        ("電機・精密", "#ef4444"),
-        ("銀行", "#8b5cf6"),
-        ("情報通信・サービス", "#06b6d4"),
-        ("食品", "#10b981"),
-        ("小売", "#ec4899"),
-        ("鉄鋼・非鉄", "#f97316"),
+        ("商社・卸売", "#f59e0b"), ("電機・精密", "#ef4444"), ("銀行", "#8b5cf6"),
+        ("情報通信・サービス", "#06b6d4"), ("食品", "#10b981"), ("小売", "#ec4899"), ("鉄鋼・非鉄", "#f97316"),
     ]
     for sec, col in featured:
         if sec in pivot_ret.index:
@@ -783,11 +1176,76 @@ def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq
     ax.axhline(0, color="#94a3b8", linewidth=1)
     ax.axvspan(4, 9, color="#fb923c", alpha=0.08, label="夏相場 (5〜10月)")
     ax.set_ylabel("月次平均リターン (%)")
-    ax.set_title("月別セクターパフォーマンス推移（主要7セクター vs TOPIX）", fontsize=13.5, fontweight="bold", pad=12)
+    ax.set_title("月別セクターパフォーマンス推移（主要7セクター vs TOPIX・全期間）", fontsize=13.5, fontweight="bold", pad=12)
     ax.grid(True, linestyle="--", alpha=0.4)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.10), ncol=5, frameon=True)
     plt.tight_layout()
     plt.savefig(CHART_DIR / "06_monthly_sector_lines.png", bbox_inches="tight")
+    plt.close()
+
+    # Chart 7: NISA High-Dividend Watchlist (5y JPY Total Return & Yield vs 3y CAGR)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6), dpi=180, gridspec_kw={"width_ratios": [1.3, 1]})
+    eq5 = nisa_bundle["equity_5y"]
+    x_idx = np.arange(len(eq5["dates"]))
+    for item in nisa_bundle["items"]:
+        vals = eq5["series"].get(item["id"])
+        if vals:
+            ax1.plot(x_idx, vals, label=item["short_name"], color=item["color"], linewidth=2.2)
+    if "topix" in eq5["series"]:
+        ax1.plot(x_idx, eq5["series"]["topix"], label="TOPIX (1306)", color="#111827", linewidth=2.4, linestyle="--")
+    tick_step = max(1, len(eq5["dates"]) // 8)
+    ax1.set_xticks(x_idx[::tick_step])
+    ax1.set_xticklabels(eq5["dates"][::tick_step], rotation=30, fontsize=8.5)
+    ax1.set_ylabel("円建て累積トータルリターン (5年前=100)")
+    ax1.set_title("NISA高配当ウォッチ：直近5年 円建て累積推移 (配当再投資)", fontsize=11.5, fontweight="bold")
+    ax1.grid(True, linestyle="--", alpha=0.35)
+    ax1.legend(loc="upper left", fontsize=8.5)
+
+    for item in nisa_bundle["items"]:
+        if item["cagr_3y"] is not None:
+            ax2.scatter(
+                item["ttm_yield_pct"], item["cagr_3y"],
+                s=max(100, (item["sharpe_3y"] or 0.5) * 180),
+                color=item["color"], alpha=0.88, edgecolors="white", linewidth=1.5
+            )
+            ax2.annotate(
+                f"{item['short_name']}\n(Yld:{item['ttm_yield_pct']}%, SR:{item['sharpe_3y']})",
+                (item["ttm_yield_pct"], item["cagr_3y"]),
+                xytext=(6, 4), textcoords="offset points", fontsize=8
+            )
+    ax2.set_xlabel("直近12ヶ月 分配利回り (TTM Yield %)")
+    ax2.set_ylabel("直近3年 円建て年率CAGR (%)")
+    ax2.set_title("分配利回り × 直近3年成長力 (サイズ＝3年Sharpe)", fontsize=11.5, fontweight="bold")
+    ax2.grid(True, linestyle="--", alpha=0.35)
+    plt.tight_layout()
+    plt.savefig(CHART_DIR / "07_nisa_high_dividend.png")
+    plt.close()
+
+    # Chart 8: 3-Window Sector CAGR Comparison (All vs 5y vs 3y)
+    ov_all = pd.DataFrame(windows_map["all"]["overview"]).set_index("name")
+    ov_5y = pd.DataFrame(windows_map["5y"]["overview"]).set_index("name")
+    ov_3y = pd.DataFrame(windows_map["3y"]["overview"]).set_index("name")
+    sec_names = [n for n in SECTORS.values() if n in ov_3y.index and n in ov_5y.index and n in ov_all.index]
+    comp = pd.DataFrame({
+        "全期間": ov_all.loc[sec_names, "CAGR(%)"],
+        "直近5年": ov_5y.loc[sec_names, "CAGR(%)"],
+        "直近3年": ov_3y.loc[sec_names, "CAGR(%)"],
+    }).sort_values("直近3年", ascending=True)
+
+    fig, ax = plt.subplots(figsize=(12, 8), dpi=180)
+    y = np.arange(len(comp))
+    h = 0.26
+    ax.barh(y + h, comp["直近3年"], height=h, label="直近3年 CAGR (%)", color="#10b981")
+    ax.barh(y, comp["直近5年"], height=h, label="直近5年 CAGR (%)", color="#3b82f6")
+    ax.barh(y - h, comp["全期間"], height=h, label="全期間 CAGR (%)", color="#64748b")
+    ax.set_yticks(y)
+    ax.set_yticklabels(comp.index, fontsize=9.5)
+    ax.set_xlabel("年率リターン CAGR (%)")
+    ax.set_title("TOPIX-17 セクター別 期間別パフォーマンス比較（全期間 vs 直近5年 vs 直近3年）", fontsize=13, fontweight="bold", pad=12)
+    ax.grid(axis="x", linestyle="--", alpha=0.35)
+    ax.legend(loc="lower right", frameon=True)
+    plt.tight_layout()
+    plt.savefig(CHART_DIR / "08_period_comparison_3y_5y.png")
     plt.close()
 
 
@@ -802,6 +1260,8 @@ def build_static_html_report(data: dict):
         (4, "04_strategy_backtest.png"),
         (5, "05_qlib_lgbm_oos.png"),
         (6, "06_monthly_sector_lines.png"),
+        (7, "07_nisa_high_dividend.png"),
+        (8, "08_period_comparison_3y_5y.png"),
     ]}
 
     html = f"""<!DOCTYPE html>
@@ -809,24 +1269,26 @@ def build_static_html_report(data: dict):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日本株 TOPIX-17 静的グラフ完全レポート</title>
+  <title>日本株 TOPIX-17 & NISA高配当 静的グラフ完全レポート</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased">
   <div class="max-w-6xl mx-auto px-4 py-8 space-y-8">
     <header class="border-b border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-white">日本株 TOPIX-17 静的グラフ完全レポート</h1>
+        <h1 class="text-2xl font-bold text-white">日本株 TOPIX-17 &amp; NISA高配当 静的グラフ完全レポート</h1>
         <p class="text-sm text-slate-400">データ期間: {data['meta']['start']} 〜 {data['meta']['end']} | 最終更新: {data['meta']['updated_at']}</p>
       </div>
       <a href="../index.html" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white">インタラクティブサイトへ戻る</a>
     </header>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図1. 月別セクターパフォーマンス折れ線グラフ</h2><img src="data:image/png;base64,{imgs[6]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図2. セクター × 月次平均リターン ヒートマップ</h2><img src="data:image/png;base64,{imgs[1]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図3. Sell in May 検証（冬11-4月 vs 夏5-10月）</h2><img src="data:image/png;base64,{imgs[2]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図4. リスク・リターン分布</h2><img src="data:image/png;base64,{imgs[3]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図5. セクター・ローテーション戦略バックテスト</h2><img src="data:image/png;base64,{imgs[4]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図6. Qlib流 Alpha158 × LightGBM OOS & 特徴量重要度</h2><img src="data:image/png;base64,{imgs[5]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図1. NISA高配当ウォッチ（直近5年 円建て推移 &amp; 利回り×3年CAGR）</h2><img src="data:image/png;base64,{imgs[7]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図2. セクター別 期間別パフォーマンス比較（全期間 vs 直近5年 vs 直近3年）</h2><img src="data:image/png;base64,{imgs[8]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図3. 月別セクターパフォーマンス折れ線グラフ</h2><img src="data:image/png;base64,{imgs[6]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図4. セクター × 月次平均リターン ヒートマップ</h2><img src="data:image/png;base64,{imgs[1]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図5. Sell in May 検証（冬11-4月 vs 夏5-10月）</h2><img src="data:image/png;base64,{imgs[2]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図6. リスク・リターン分布</h2><img src="data:image/png;base64,{imgs[3]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図7. セクター・ローテーション戦略バックテスト</h2><img src="data:image/png;base64,{imgs[4]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図8. Qlib流 Alpha158 × LightGBM OOS &amp; 特徴量重要度</h2><img src="data:image/png;base64,{imgs[5]}" class="w-full rounded-lg"/></div>
   </div>
 </body>
 </html>"""
@@ -835,23 +1297,24 @@ def build_static_html_report(data: dict):
 
 def main():
     updated_at = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M JST")
-    print(f"=== JP Stock Sector Quant Lab ({updated_at}) ===")
+    print(f"=== JP Stock Sector & NISA High-Dividend Quant Lab ({updated_at}) ===")
 
     print("Step 1: Fetching raw Yahoo Finance data & cleansing (Total Return)...")
     ohlcv, close_df, vol_df = fetch_and_clean_all()
 
-    print("Step 2: Sector overview...")
-    overview_df = analyze_sector_overview(close_df)
-    overview_df.to_csv(PROC_DIR / "sector_overview.csv", index=False, encoding="utf-8-sig")
+    print("Step 2-4: Building multi-window analysis (All / 5Y / 3Y)...")
+    win_all, overview_df, anom_df, pivot_ret, pivot_ex, topix_monthly, sim_df, tom_df, dow_df, mar_sep_df = build_window_bundle(close_df, "all", "全期間 (2008〜)", None)
+    win_5y, ov_5y_df, _, _, _, _, _, _, _, _ = build_window_bundle(close_df, "5y", "直近5年", 5)
+    win_3y, ov_3y_df, _, _, _, _, _, _, _, _ = build_window_bundle(close_df, "3y", "直近3年", 3)
 
-    print("Step 3: Monthly anomaly analysis...")
-    anom_df, pivot_ret, pivot_ex, topix_monthly = analyze_monthly_anomalies(close_df)
+    windows_map = {"all": win_all, "5y": win_5y, "3y": win_3y}
+
+    overview_df.to_csv(PROC_DIR / "sector_overview.csv", index=False, encoding="utf-8-sig")
+    ov_5y_df.to_csv(PROC_DIR / "sector_overview_5y.csv", index=False, encoding="utf-8-sig")
+    ov_3y_df.to_csv(PROC_DIR / "sector_overview_3y.csv", index=False, encoding="utf-8-sig")
     anom_df.to_csv(PROC_DIR / "monthly_anomalies.csv", index=False, encoding="utf-8-sig")
     pivot_ret.to_csv(PROC_DIR / "monthly_return_matrix.csv", encoding="utf-8-sig")
     pivot_ex.to_csv(PROC_DIR / "monthly_excess_matrix.csv", encoding="utf-8-sig")
-
-    print("Step 4: Calendar & supply/demand anomalies...")
-    sim_df, tom_df, dow_df, mar_sep_df = analyze_calendar_anomalies(close_df)
     sim_df.to_csv(PROC_DIR / "sell_in_may.csv", index=False, encoding="utf-8-sig")
     tom_df.to_csv(PROC_DIR / "turn_of_month.csv", index=False, encoding="utf-8-sig")
     dow_df.to_csv(PROC_DIR / "day_of_week.csv", index=False, encoding="utf-8-sig")
@@ -864,13 +1327,13 @@ def main():
 
     print("Step 6: Qlib-style Alpha158 + Walk-Forward LightGBM...")
     lgbm_summary, pred_df, imp_mean, oos_eq = run_qlib_style_lgbm(ohlcv, close_df)
-    (PROC_DIR / "lgbm_summary.json").write_text(json.dumps(lgbm_summary, ensure_ascii=False, indent=2), encoding="utf-8")
     oos_eq.to_csv(PROC_DIR / "lgbm_oos_equity.csv", encoding="utf-8-sig")
 
-    print("Step 7: Generating 6 high-DPI charts...")
-    generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean)
+    nisa_bundle, nisa_df = analyze_nisa_watchlist(ohlcv, close_df)
 
-    # Compact equity curves for fast web rendering
+    print("Step 7: Generating 8 high-DPI charts...")
+    generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle)
+
     eq_dates = [str(d.date())[:7] for d in eq_df.index]
     eq_pick = [
         "Benchmark: TOPIX (1306)", "Benchmark: 日経225 (1321)", "17セクター均等(毎月リバランス)",
@@ -878,42 +1341,30 @@ def main():
         "モメンタム 3M Top3", "クラシックモメンタム (12M-1M) Top3", "モメンタム 1M Top3",
     ]
 
-    robust_pos = anom_df[
-        (anom_df["consistent_sign"]) & (anom_df["first_half_pct"] > 0.5) & (anom_df["second_half_pct"] > 0.5) & (anom_df["p_val"] < 0.05)
-    ].sort_values("mean_ret_pct", ascending=False)
-    robust_ex_pos = anom_df[
-        (anom_df["ex_consistent_sign"]) & (anom_df["ex_first_pct"] > 0.3) & (anom_df["ex_second_pct"] > 0.3) & (anom_df["ex_p_val"] < 0.05)
-    ].sort_values("excess_pct", ascending=False)
-    robust_ex_neg = anom_df[
-        (anom_df["ex_consistent_sign"]) & (anom_df["ex_first_pct"] < -0.3) & (anom_df["ex_second_pct"] < -0.3) & (anom_df["ex_p_val"] < 0.05)
-    ].sort_values("excess_pct", ascending=True)
-
     web_payload = {
         "meta": {
             "start": str(close_df.index.min().date()),
             "end": str(close_df.index.max().date()),
             "n_tickers": len(ohlcv),
             "updated_at": updated_at,
-            "fdr_sig_count": int((anom_df["p_fdr"] < 0.10).sum()),
-            "total_month_sector_pairs": int(len(anom_df)),
+            "fdr_sig_count": win_all["fdr_sig_count"],
+            "total_month_sector_pairs": win_all["total_pairs"],
         },
-        "topix_monthly": topix_monthly,
-        "monthly_matrix": [
-            {"sector": idx, **{str(m): float(pivot_ret.loc[idx, m]) for m in range(1, 13)}}
-            for idx in pivot_ret.index
-        ],
-        "monthly_excess_matrix": [
-            {"sector": idx, **{str(m): float(pivot_ex.loc[idx, m]) for m in range(1, 13)}}
-            for idx in pivot_ex.index
-        ],
-        "robust_pos": robust_pos[["sector", "month", "mean_ret_pct", "win_rate_pct", "first_half_pct", "second_half_pct", "p_val"]].head(10).to_dict(orient="records"),
-        "robust_ex_pos": robust_ex_pos[["sector", "month", "excess_pct", "ex_win_rate_pct", "ex_first_pct", "ex_second_pct", "ex_p_val"]].head(10).to_dict(orient="records"),
-        "robust_ex_neg": robust_ex_neg[["sector", "month", "excess_pct", "ex_win_rate_pct", "ex_first_pct", "ex_second_pct", "ex_p_val"]].head(10).to_dict(orient="records"),
-        "overview": overview_df.to_dict(orient="records"),
-        "sell_in_may": sim_df.to_dict(orient="records"),
-        "turn_of_month": tom_df.to_dict(orient="records"),
-        "day_of_week": dow_df.to_dict(orient="records"),
-        "mar_sep_dividend": mar_sep_df.to_dict(orient="records"),
+        # Multi-window bundles (all / 5y / 3y)
+        "windows": windows_map,
+        # Top-level compatibility aliases (all period)
+        "topix_monthly": win_all["topix_monthly"],
+        "monthly_matrix": win_all["monthly_matrix"],
+        "monthly_excess_matrix": win_all["monthly_excess_matrix"],
+        "robust_pos": win_all["robust_pos"],
+        "robust_ex_pos": win_all["robust_ex_pos"],
+        "robust_ex_neg": win_all["robust_ex_neg"],
+        "overview": win_all["overview"],
+        "sell_in_may": win_all["sell_in_may"],
+        "turn_of_month": win_all["turn_of_month"],
+        "day_of_week": win_all["day_of_week"],
+        "mar_sep_dividend": win_all["mar_sep_dividend"],
+        # Backtest & LGBM
         "backtests": bt_df.to_dict(orient="records"),
         "equity_curves": {
             "dates": eq_dates,
@@ -924,97 +1375,51 @@ def main():
             "dates": [str(d.date())[:7] for d in oos_eq.index],
             "series": {k: [round(float(v), 1) for v in oos_eq[k].values] for k in oos_eq.columns},
         },
+        # NISA High-Dividend Watchlist
+        "nisa_watch": nisa_bundle,
     }
-    def sanitize_json(obj):
-        if isinstance(obj, dict):
-            return {k: sanitize_json(v) for k, v in obj.items()}
-        if isinstance(obj, list):
-            return [sanitize_json(v) for v in obj]
-        if isinstance(obj, (float, np.floating)):
-            val = float(obj)
-            return None if (math.isnan(val) or math.isinf(val)) else val
-        if isinstance(obj, (np.integer,)):
-            return int(obj)
-        if isinstance(obj, (np.bool_,)):
-            return bool(obj)
-        return obj
 
     web_payload_clean = sanitize_json(web_payload)
     payload_str = json.dumps(web_payload_clean, ensure_ascii=False, indent=2, allow_nan=False)
     (PROC_DIR / "web_payload.json").write_text(payload_str, encoding="utf-8")
     (PROC_DIR / "web_payload.js").write_text(f"window.__QUANT_DATA__ = {payload_str};\n", encoding="utf-8")
+    (PROC_DIR / "nisa_watch.json").write_text(json.dumps(sanitize_json(nisa_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+    (PROC_DIR / "lgbm_summary.json").write_text(json.dumps(sanitize_json(lgbm_summary), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
-    lgbm_clean = sanitize_json(lgbm_summary)
-    (PROC_DIR / "lgbm_summary.json").write_text(json.dumps(lgbm_clean, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
-
-    # Full dashboard_data.json matching qlib_jp_lab structure
     dashboard_data = sanitize_json({
         **web_payload_clean,
         "monthly_anomalies": anom_df.to_dict(orient="records"),
     })
     (PROC_DIR / "dashboard_data.json").write_text(json.dumps(dashboard_data, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
-    # Also build static HTML report & Markdown report
-    build_static_html_report(web_payload)
-
-    sig_raw = anom_df[anom_df["p_fdr"] < 0.10].sort_values("p_fdr")
-    sig_ex = anom_df[anom_df["ex_p_fdr"] < 0.10].sort_values("ex_p_fdr")
-    cols_anom = ["sector", "month", "n_years", "mean_ret_pct", "win_rate_pct", "excess_pct", "first_half_pct", "second_half_pct", "p_val", "p_fdr"]
-    cols_ex = ["sector", "month", "n_years", "excess_pct", "ex_win_rate_pct", "ex_first_pct", "ex_second_pct", "ex_p_val", "ex_p_fdr"]
+    build_static_html_report(web_payload_clean)
 
     report_lines = [
-        "# 日本株 TOPIX-17 セクター別アノマリー & Qlib流ファクター確定分析レポート",
+        "# 日本株 TOPIX-17 セクター別アノマリー & NISA高配当ウォッチ確定レポート",
         f"- データ期間: {close_df.index.min().date()} 〜 {close_df.index.max().date()}",
         f"- 最終更新: {updated_at}",
-        f"- 対象: TOPIX-17 業種別ETF (17銘柄) + ベンチマーク4銘柄 (`1306`, `1321`, `1343`, `1489`)",
+        f"- 対象: TOPIX-17 業種別ETF (17銘柄) + ベンチマーク4銘柄 + NISA高配当ウォッチ7銘柄 (為替 USD/JPY={nisa_bundle['fx']['latest_usdjpy']})",
         "",
-        "## 1. 全期間セクター別パフォーマンス概況（シャープレシオ順）",
+        "## 1. NISA 高配当ウォッチ（円建てトータルリターン・直近3年/5年・分配利回り）",
+        nisa_df[["ticker", "short_name", "market", "fee_fund", "ttm_yield_pct", "div_cagr_3y_pct", "cagr_3y", "sharpe_3y", "mdd_3y", "cagr_5y", "sharpe_5y", "mdd_5y"]].to_markdown(index=False),
+        "",
+        "## 2. 期間別セクター概況：直近3年（シャープレシオ順）",
+        ov_3y_df.sort_values("Sharpe", ascending=False).to_markdown(index=False),
+        "",
+        "## 3. 期間別セクター概況：直近5年（シャープレシオ順）",
+        ov_5y_df.sort_values("Sharpe", ascending=False).to_markdown(index=False),
+        "",
+        "## 4. 全期間セクター別パフォーマンス概況（シャープレシオ順）",
         overview_df.sort_values("Sharpe", ascending=False).to_markdown(index=False),
         "",
-        "## 2. 月次アノマリー検証（多重検定FDR補正 & 前半/後半再現性テスト）",
-        "### 2-1. FDR補正後 (p_fdr < 0.10) 有意アノマリー",
-        sig_raw[cols_anom].to_markdown(index=False) if not sig_raw.empty else "該当なし (0 / 204)",
-        "",
-        "### 2-2. 前半(〜2016)＆後半(2017〜)ともに再現した強い月×セクター（絶対リターン p<0.05）",
-        robust_pos[cols_anom].head(15).to_markdown(index=False) if not robust_pos.empty else "該当なし",
-        "",
-        "### 2-3. 対TOPIX 勝ちやすい / 負けやすい再現ペア（ex_p_val<0.05）",
-        robust_ex_pos[cols_ex].head(10).to_markdown(index=False) if not robust_ex_pos.empty else "該当なし",
-        "",
-        robust_ex_neg[cols_ex].head(10).to_markdown(index=False) if not robust_ex_neg.empty else "該当なし",
-        "",
-        "### 2-4. セクター × 月 平均リターンマトリクス (%)",
-        pivot_ret.to_markdown(),
-        "",
-        "## 3. カレンダー＆需給アノマリー検証",
-        "### 3-1. Sell in May（5〜10月）vs 冬相場（11〜4月）",
+        "## 5. Sell in May（冬11〜4月 vs 夏5〜10月・全期間）",
         sim_df.to_markdown(index=False),
         "",
-        "### 3-2. 月初・月末効果（Turn of the Month）",
-        tom_df.to_markdown(index=False),
-        "",
-        "### 3-3. 曜日効果（TOPIX 1306）",
-        dow_df.to_markdown(index=False),
-        "",
-        "### 3-4. 3月・9月 決算月の前半 vs 月末3営業日",
-        mar_sep_df.to_markdown(index=False),
-        "",
-        "## 4. セクター・ローテーション戦略バックテスト（片道コスト0.1%控除）",
+        "## 6. セクター・ローテーション戦略バックテスト（片道コスト0.1%控除）",
         bt_df.to_markdown(index=False),
-        "",
-        "## 5. Qlib流 Alpha158因子 × LightGBM ウォークフォワード検証（完全OOS）",
-        f"- テスト期間: {lgbm_summary['oos_start']} 〜 {lgbm_summary['oos_end']} ({lgbm_summary['n_months']}ヶ月)",
-        f"- 平均 IC: {lgbm_summary['IC_mean']} (ICIR: {lgbm_summary['ICIR']})",
-        f"- 平均 Rank IC: {lgbm_summary['RankIC_mean']} (Rank ICIR: {lgbm_summary['RankICIR']})",
-        "",
-        pd.DataFrame([
-            {"Model": "LightGBM Top3 (コスト控除後)", **lgbm_summary["LGBM_Top3_Net"]},
-            {"Model": "LightGBM Bottom3 (参考/グロス)", **lgbm_summary["LGBM_Bottom3_Gross"]},
-            {"Model": "TOPIX (同期間ベンチマーク)", **lgbm_summary["TOPIX_SamePeriod"]},
-        ]).to_markdown(index=False),
     ]
     (REPORT_DIR / "report_clean.md").write_text("\n".join(report_lines), encoding="utf-8")
-    print("ALL DONE! Data, charts, reports, and web_payload.json updated.")
+    print("ALL DONE! Multi-window (all/5y/3y), NISA high-dividend watch, 8 charts, reports & strict JSON updated.")
 
 
 if __name__ == "__main__":
