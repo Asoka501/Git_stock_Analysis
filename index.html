@@ -58,12 +58,12 @@
       font-weight: 700;
       border-color: #34d399;
     }
-    .mode-btn.active, .nisa-win-btn.active, .fc-amt-btn.active, .pc-sort-btn.active {
+    .mode-btn.active, .nisa-win-btn.active, .fc-amt-btn.active, .pc-sort-btn.active, .id-metric-btn.active {
       background-color: #10b981;
       color: #04130d;
       font-weight: 700;
     }
-    .preset-btn.active, .fc-quick-btn.active {
+    .preset-btn.active, .fc-quick-btn.active, .id-ticker-btn.active, .id-5m-btn.active {
       background-color: rgba(59, 130, 246, 0.22);
       border-color: #3b82f6;
       color: #93c5fd;
@@ -120,7 +120,7 @@
         </div>
       </div>
 
-      <!-- タブナビゲーション (全8タブ・直感日本語) -->
+      <!-- タブナビゲーション (全9タブ・直感日本語) -->
       <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1" aria-label="Analysis Sections">
         <button data-tab="summary" class="tab-btn active shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
           1. 結論まとめ
@@ -140,11 +140,14 @@
         <button data-tab="forecast" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-purple-500/40 bg-purple-950/30 text-xs sm:text-sm font-semibold text-purple-200 hover:text-white hover:border-purple-400 transition">
           6. 🔮 未来予測 &amp; 干支12年
         </button>
+        <button data-tab="intraday" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-cyan-500/45 bg-cyan-950/30 text-xs sm:text-sm font-semibold text-cyan-200 hover:text-white hover:border-cyan-400 transition">
+          7. ⏱️ 1日の時間帯別 (15:00 vs 15:30)
+        </button>
         <button data-tab="nisa" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-950/30 text-xs sm:text-sm font-semibold text-emerald-200 hover:text-white hover:border-emerald-400 transition">
-          7. 💰 NISA高配当ウォッチ
+          8. 💰 NISA高配当ウォッチ
         </button>
         <button data-tab="assets" class="tab-btn shrink-0 px-3 py-2 rounded-lg border border-quantBorder bg-quantCard text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition">
-          8. 画像 &amp; 元データ
+          9. 画像 &amp; 元データ
         </button>
       </nav>
     </div>
@@ -301,8 +304,15 @@
         </div>
       </div>
 
-      <!-- クイック導線 3枚 -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- クイック導線 4枚 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-gradient-to-r from-cyan-950/60 via-quantCard to-blue-950/50 border border-cyan-500/40 p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">⏱️ 1日の時間帯別</h3>
+            <p class="text-xs text-slate-300 mt-1">15:00時代 vs 15:30時代・延長30分5分足。</p>
+          </div>
+          <button onclick="switchTab('intraday')" class="shrink-0 px-3 py-2 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition">開く →</button>
+        </div>
         <div class="rounded-xl bg-gradient-to-r from-purple-950/60 via-quantCard to-pink-950/50 border border-purple-500/35 p-4 flex items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-bold text-white">🔮 未来予測 &amp; 干支12年</h3>
@@ -317,7 +327,7 @@
           </div>
           <button onclick="switchTab('monthly')" class="shrink-0 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">開く →</button>
         </div>
-        <div class="rounded-xl bg-gradient-to-r from-blue-950/60 via-quantCard to-cyan-950/50 border border-blue-500/35 p-4 flex items-center justify-between gap-3">
+        <div class="rounded-xl bg-gradient-to-r from-blue-950/60 via-quantCard to-emerald-950/50 border border-blue-500/35 p-4 flex items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-bold text-white">💰 NISA高配当ウォッチ</h3>
             <p class="text-xs text-slate-300 mt-1">1489 / SCHD / VYM / DGRO を1・3・5年で比較。</p>
@@ -802,7 +812,168 @@
     </section>
 
     <!-- =========================================================
-         TAB 7: 💰 NISA 高配当ウォッチ
+         TAB 7: ⏱️ 1日の時間帯別アナリシス (15:00時代 vs 15:30時代)
+    ========================================================== -->
+    <section id="tab-intraday" class="tab-panel hidden space-y-6">
+
+      <!-- ヘッダー & 取得範囲バナー -->
+      <div class="rounded-xl bg-gradient-to-r from-cyan-950/60 via-quantCard to-blue-950/60 border border-cyan-500/40 p-5 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap mb-1">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">2024/11/5 取引時間30分延長の前後比較</span>
+              <span id="idSpanBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-quantBg text-slate-300 border border-quantBorder">60分足 取得上限730営業日</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">1日の時間帯別アナリシス：15:00終了時代 vs 15:30終了時代</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              「何時台に上がりやすく、何時台に荒れやすいか」「15:00〜15:30の延長30分で相場はどう変わったか」を60分足・5分足・日足5年データで検証。
+            </p>
+          </div>
+          <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder self-start shrink-0">
+            <button data-idmetric="mean_pct" class="id-metric-btn active px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition">平均騰落率 (%)</button>
+            <button data-idmetric="win_rate_pct" class="id-metric-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition">上昇確率 (%)</button>
+            <button data-idmetric="range_pct" class="id-metric-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 transition">平均値幅 (%)</button>
+          </div>
+        </div>
+        <div id="idLimitsNote" class="text-[11px] text-slate-300 bg-quantBg/75 border border-quantBorder rounded-lg px-3.5 py-2.5 leading-relaxed">
+          データ取得上限を読み込み中...
+        </div>
+      </div>
+
+      <!-- 対象銘柄切替ボタン -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-400 mr-1">対象銘柄:</span>
+        <div id="idTickerBtns" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 時間帯別サマリーKPI 4枚 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-quantCard border border-quantBorder p-4">
+          <p class="text-xs text-slate-400">15:30時代で最も上がりやすい時間帯</p>
+          <p id="idKpiBestVal" class="mt-1.5 text-xl font-bold text-emerald-400 num">--</p>
+          <p id="idKpiBestSub" class="mt-0.5 text-[11px] text-slate-400">--</p>
+        </div>
+        <div class="rounded-xl bg-quantCard border border-quantBorder p-4">
+          <p class="text-xs text-slate-400">15:30時代で押し目になりやすい時間帯</p>
+          <p id="idKpiWorstVal" class="mt-1.5 text-xl font-bold text-rose-400 num">--</p>
+          <p id="idKpiWorstSub" class="mt-0.5 text-[11px] text-slate-400">--</p>
+        </div>
+        <div class="rounded-xl bg-quantCard border border-quantBorder p-4">
+          <p class="text-xs text-slate-400">延長30分枠 (15:00〜15:30) の実績</p>
+          <p id="idKpiExtVal" class="mt-1.5 text-xl font-bold text-amber-400 num">--</p>
+          <p id="idKpiExtSub" class="mt-0.5 text-[11px] text-slate-400">--</p>
+        </div>
+        <div class="rounded-xl bg-quantCard border border-quantBorder p-4">
+          <p class="text-xs text-slate-400">14時台の値幅変化（延長前 → 延長後）</p>
+          <p id="idKpi14Val" class="mt-1.5 text-xl font-bold text-cyan-400 num">--</p>
+          <p id="idKpi14Sub" class="mt-0.5 text-[11px] text-slate-400">大引け前の売買が15時台へ分散</p>
+        </div>
+      </div>
+
+      <!-- 2カラムグラフ：時間帯別棒グラフ ＋ 1日の平均累積推移 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
+          <div>
+            <h3 id="idHourlyTitle" class="text-base font-bold text-white">時間帯別リターン比較（15:00終了時代 vs 15:30終了時代）</h3>
+            <p id="idHourlySub" class="text-xs text-slate-400 mt-0.5">灰色＝15:00終了時代 / 緑色＝15:30終了時代</p>
+          </div>
+          <div class="relative w-full h-[360px] bg-quantBg/70 rounded-xl border border-quantBorder/80 p-3">
+            <canvas id="intradayHourlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
+          <div>
+            <h3 class="text-base font-bold text-white">1日の平均値動きカーブ（前日終値 = 100.00）</h3>
+            <p class="text-xs text-slate-400 mt-0.5">前日終値から9:00始値（夜間ギャップ）〜大引けまでの典型的な1日パターンを重ね合わせ。</p>
+          </div>
+          <div class="relative w-full h-[360px] bg-quantBg/70 rounded-xl border border-quantBorder/80 p-3">
+            <canvas id="intradayDayCurveChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 時間帯別 詳細比較テーブル -->
+      <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
+        <div>
+          <h3 id="idHourlyTableTitle" class="text-base font-bold text-white">時間帯別 統計一覧表（15:00時代 vs 15:30時代）</h3>
+          <p class="text-xs text-slate-400 mt-0.5">各時間帯の1日あたり平均騰落率・上昇確率（勝率）・平均高安レンジを比較。</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-quantBorder">
+              <tr>
+                <th class="py-2 px-2">時間帯</th>
+                <th class="py-2 px-2 text-right">15:00時代 平均</th>
+                <th class="py-2 px-2 text-right">15:00時代 勝率</th>
+                <th class="py-2 px-2 text-right">15:00時代 値幅</th>
+                <th class="py-2 px-2 text-right text-emerald-400">15:30時代 平均</th>
+                <th class="py-2 px-2 text-right text-emerald-400">15:30時代 勝率</th>
+                <th class="py-2 px-2 text-right text-emerald-400">15:30時代 値幅</th>
+                <th class="py-2 px-2 text-right">年換算目安(15:30)</th>
+              </tr>
+            </thead>
+            <tbody id="idHourlyTableBody" class="divide-y divide-quantBorder/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5分足 精密分析（1日カーブ ＋ 延長30分枠14:45〜15:25） -->
+      <div class="rounded-xl bg-quantCard border border-amber-500/35 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">5分足 精密分析：寄り付き〜延長30分枠 (15:00〜15:30) の動き</h3>
+            <p id="id5mSub" class="text-xs text-slate-400 mt-0.5">直近60営業日の5分足データから算出（9:00始値 = 100.00）。</p>
+          </div>
+          <div id="id5mTickerBtns" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-3 space-y-2">
+            <div class="text-xs font-semibold text-slate-300">1日の5分刻み平均推移（9:00始値=100 / 黄色帯＝延長30分枠）</div>
+            <div class="relative w-full h-[330px] bg-quantBg/70 rounded-xl border border-quantBorder/80 p-3">
+              <canvas id="intraday5mChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-2 space-y-2">
+            <div class="text-xs font-semibold text-amber-300">引け前ズーム：14:45〜15:25 の5分ごと騰落率 (%)</div>
+            <div class="relative w-full h-[330px] bg-quantBg/70 rounded-xl border border-quantBorder/80 p-3">
+              <canvas id="intradayExtChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日足5年ベース完全比較（15:00時代 過去5年 vs 15:30時代） -->
+      <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">過去5年フル比較（日足ベース）：15:00終了時代 5年間 vs 15:30終了時代</h3>
+          <p id="idDaily5ySub" class="text-xs text-slate-400 mt-0.5">
+            60分足の上限を超える過去5年分（2019/11〜2024/11・1,222営業日）は日足から「夜間（前日終値→始値）」と「日中ザラ場（始値→終値）」に分解して厳密比較しています。
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-quantBorder">
+              <tr>
+                <th class="py-2 px-2">銘柄</th>
+                <th class="py-2 px-2 text-right">15:00時代(5年) 夜間</th>
+                <th class="py-2 px-2 text-right">15:00時代(5年) 日中</th>
+                <th class="py-2 px-2 text-right">15:00時代 1日値幅</th>
+                <th class="py-2 px-2 text-right text-emerald-400">15:30時代 夜間</th>
+                <th class="py-2 px-2 text-right text-emerald-400">15:30時代 日中</th>
+                <th class="py-2 px-2 text-right text-cyan-300">15:30時代 1日値幅</th>
+                <th class="py-2 px-2 text-right">値幅変化</th>
+              </tr>
+            </thead>
+            <tbody id="idDaily5yBody" class="divide-y divide-quantBorder/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 8: 💰 NISA 高配当ウォッチ
     ========================================================== -->
     <section id="tab-nisa" class="tab-panel hidden space-y-6">
       <div class="rounded-xl bg-gradient-to-r from-emerald-950/60 via-quantCard to-blue-950/60 border border-emerald-500/30 p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -902,15 +1073,19 @@
     </section>
 
     <!-- =========================================================
-         TAB 8: グラフ画像 & 元データ
+         TAB 9: グラフ画像 & 元データ
     ========================================================== -->
     <section id="tab-assets" class="tab-panel hidden space-y-6">
       <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">高解像度グラフ画像一覧（全10枚・毎月1日に自動更新）</h2>
+          <h2 class="text-base sm:text-lg font-bold text-white">高解像度グラフ画像一覧（全11枚・毎月1日に自動更新）</h2>
           <p class="text-xs text-slate-400 mt-0.5">画像をクリックすると別タブで拡大表示できます。</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="./charts/11_intraday_analysis.png" target="_blank" class="block bg-quantBg border border-cyan-500/45 rounded-xl p-3 hover:border-cyan-400 transition">
+            <div class="text-xs font-semibold text-cyan-300 mb-2">11. 1日の時間帯別アナリシス（15:00終了時代 vs 15:30終了時代 &amp; 5分足）</div>
+            <img src="./charts/11_intraday_analysis.png" alt="Intraday Analysis" class="w-full rounded-lg" loading="lazy" />
+          </a>
           <a href="./charts/09_future_forecast.png" target="_blank" class="block bg-quantBg border border-purple-500/45 rounded-xl p-3 hover:border-purple-400 transition">
             <div class="text-xs font-semibold text-purple-300 mb-2">09. 半年後・1年後の未来シミュレーション（確率バンド付き）</div>
             <img src="./charts/09_future_forecast.png" alt="Future Forecast" class="w-full rounded-lg" loading="lazy" />
@@ -958,6 +1133,9 @@
         <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-3">
           <h3 class="text-base font-bold text-white">集計済みデータ (<code>data/processed/</code>)</h3>
           <ul class="space-y-2 text-xs font-mono">
+            <li><a class="text-cyan-400 hover:underline" href="./data/processed/intraday_hourly.csv" target="_blank">data/processed/intraday_hourly.csv</a> <span class="text-slate-500">- 15:00時代 vs 15:30時代 時間帯別CSV</span></li>
+            <li><a class="text-cyan-400 hover:underline" href="./data/processed/intraday_daily_5y_compare.csv" target="_blank">data/processed/intraday_daily_5y_compare.csv</a> <span class="text-slate-500">- 日足5年 夜間vs日中比較CSV</span></li>
+            <li><a class="text-cyan-400 hover:underline" href="./data/processed/intraday.json" target="_blank">data/processed/intraday.json</a> <span class="text-slate-500">- 時間帯別・5分足詳細JSON</span></li>
             <li><a class="text-purple-400 hover:underline" href="./data/processed/forecast_summary.csv" target="_blank">data/processed/forecast_summary.csv</a> <span class="text-slate-500">- 半年・1年後予測サマリーCSV</span></li>
             <li><a class="text-pink-400 hover:underline" href="./data/processed/zodiac_summary.csv" target="_blank">data/processed/zodiac_summary.csv</a> <span class="text-slate-500">- 干支12年（62年間）集計CSV</span></li>
             <li><a class="text-emerald-400 hover:underline" href="./data/processed/web_payload.json" target="_blank">data/processed/web_payload.json</a> <span class="text-slate-500">- 全期間/5年/3年/1年＋予測＋干支＋NISA統合JSON</span></li>
@@ -1097,6 +1275,9 @@
     let currentFcKey = '1306.T';
     let currentFcAmount = 100;     // 万円
     let zodiacLogScale = true;
+    let currentIdTicker = '1306.T';
+    let currentIdMetric = 'mean_pct';
+    let currentId5mTicker = '1306.T';
 
     function getWin() {
       return (DATA.windows && DATA.windows[currentWindow]) ? DATA.windows[currentWindow] : DATA;
@@ -1156,6 +1337,11 @@
         initZodiacSimChart();
         initNextZodiacPathChart();
         initNextZodiacSecChart();
+      } else if (currentTab === 'intraday') {
+        initIntradayHourlyChart();
+        initIntradayDayCurveChart();
+        initIntraday5mChart();
+        initIntradayExtChart();
       } else if (currentTab === 'nisa') {
         initNisaEquityChart();
         initNisaScatterChart();
@@ -2484,11 +2670,346 @@
       });
     }
 
+    // =========================================================
+    // TAB 7: ⏱️ 1日の時間帯別アナリシス (15:00 vs 15:30)
+    // =========================================================
+    function renderIntradayStatic() {
+      const id = DATA.intraday;
+      if (!id) return;
+
+      document.getElementById('idSpanBadge').textContent = `15:00時代: ${id.pre_hourly_span} / 15:30時代: ${id.post_hourly_span}`;
+      document.getElementById('idLimitsNote').textContent = id.data_limits_note;
+      document.getElementById('id5mSub').textContent = `直近5分足期間: ${id.fivemin_span}（9:00始値 = 100.00 / 黄色帯＝延長30分枠 15:00〜15:30）`;
+      document.getElementById('idDaily5ySub').textContent =
+        `日足5年比較：15:00時代 [${id.daily_5y_pre_span}] vs 15:30時代 [${id.daily_5y_post_span}]。夜間（前日終値→9:00始値）と日中（9:00始値→大引け）に分解比較。`;
+
+      // 対象銘柄ボタン生成
+      const tWrap = document.getElementById('idTickerBtns');
+      tWrap.innerHTML = '';
+      (id.targets || []).forEach(t => {
+        const b = document.createElement('button');
+        b.dataset.idticker = t.ticker;
+        b.className = `id-ticker-btn ${t.ticker === currentIdTicker ? 'active' : ''} px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition`;
+        b.textContent = t.label;
+        b.addEventListener('click', () => {
+          currentIdTicker = t.ticker;
+          document.querySelectorAll('.id-ticker-btn').forEach(x => x.classList.toggle('active', x.dataset.idticker === currentIdTicker));
+          updateIntradayHourlyViews();
+          if (currentTab === 'intraday') {
+            initIntradayHourlyChart();
+            initIntradayDayCurveChart();
+          }
+        });
+        tWrap.appendChild(b);
+      });
+
+      // 5分足対象銘柄ボタン
+      const fmWrap = document.getElementById('id5mTickerBtns');
+      fmWrap.innerHTML = '';
+      (id.targets || []).filter(t => t.has_5m && id.fivemin[t.ticker]).forEach(t => {
+        const b = document.createElement('button');
+        b.dataset.id5m = t.ticker;
+        b.className = `id-5m-btn ${t.ticker === currentId5mTicker ? 'active' : ''} px-2.5 py-1 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition`;
+        b.textContent = t.short;
+        b.addEventListener('click', () => {
+          currentId5mTicker = t.ticker;
+          document.querySelectorAll('.id-5m-btn').forEach(x => x.classList.toggle('active', x.dataset.id5m === currentId5mTicker));
+          if (currentTab === 'intraday') {
+            initIntraday5mChart();
+            initIntradayExtChart();
+          }
+        });
+        fmWrap.appendChild(b);
+      });
+
+      // 指標切替ボタン
+      document.querySelectorAll('.id-metric-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.id-metric-btn').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          currentIdMetric = btn.dataset.idmetric;
+          if (currentTab === 'intraday') initIntradayHourlyChart();
+        };
+      });
+
+      // 日足5年比較テーブル
+      document.getElementById('idDaily5yBody').innerHTML = (id.daily_5y_compare || []).map(r => {
+        const rngDiff = r.post_range_pct - r.pre5_range_pct;
+        return `
+          <tr class="hover:bg-quantCardHover/60">
+            <td class="py-2.5 px-2 font-medium text-white whitespace-nowrap">${r.label}</td>
+            <td class="py-2.5 px-2 text-right num ${r.pre5_overnight_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.pre5_overnight_pct >= 0 ? '+' : ''}${r.pre5_overnight_pct.toFixed(3)}%</td>
+            <td class="py-2.5 px-2 text-right num ${r.pre5_intraday_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.pre5_intraday_pct >= 0 ? '+' : ''}${r.pre5_intraday_pct.toFixed(3)}%</td>
+            <td class="py-2.5 px-2 text-right num text-slate-300">${r.pre5_range_pct.toFixed(2)}%</td>
+            <td class="py-2.5 px-2 text-right num font-semibold ${r.post_overnight_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.post_overnight_pct >= 0 ? '+' : ''}${r.post_overnight_pct.toFixed(3)}%</td>
+            <td class="py-2.5 px-2 text-right num font-semibold ${r.post_intraday_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.post_intraday_pct >= 0 ? '+' : ''}${r.post_intraday_pct.toFixed(3)}%</td>
+            <td class="py-2.5 px-2 text-right num font-semibold text-cyan-300">${r.post_range_pct.toFixed(2)}%</td>
+            <td class="py-2.5 px-2 text-right num font-bold ${rngDiff >= 0 ? 'text-amber-300' : 'text-emerald-300'}">${rngDiff >= 0 ? '+' : ''}${rngDiff.toFixed(2)}pt</td>
+          </tr>
+        `;
+      }).join('');
+
+      updateIntradayHourlyViews();
+    }
+
+    function updateIntradayHourlyViews() {
+      const id = DATA.intraday;
+      if (!id || !id.hourly[currentIdTicker]) return;
+      const h = id.hourly[currentIdTicker];
+      const slots = id.hourly_slots;
+
+      // 日中スロットから15:30時代の最良・最悪抽出
+      const intradayOnly = slots.filter(s => s.key !== 'overnight' && h.post[s.key]);
+      const sortedPost = [...intradayOnly].sort((a, b) => h.post[b.key].mean_pct - h.post[a.key].mean_pct);
+      const best = sortedPost[0];
+      const worst = sortedPost[sortedPost.length - 1];
+      const ext = h.post['15:00'];
+      const r14Pre = h.pre['14:00'];
+      const r14Post = h.post['14:00'];
+
+      if (best) {
+        const st = h.post[best.key];
+        document.getElementById('idKpiBestVal').textContent = `${best.short} (${st.mean_pct >= 0 ? '+' : ''}${st.mean_pct.toFixed(3)}%)`;
+        document.getElementById('idKpiBestSub').textContent = `勝率 ${st.win_rate_pct}% / 平均値幅 ${st.range_pct}% (${h.short})`;
+      }
+      if (worst) {
+        const st = h.post[worst.key];
+        document.getElementById('idKpiWorstVal').textContent = `${worst.short} (${st.mean_pct >= 0 ? '+' : ''}${st.mean_pct.toFixed(3)}%)`;
+        document.getElementById('idKpiWorstSub').textContent = `勝率 ${st.win_rate_pct}% / 平均値幅 ${st.range_pct}% (${h.short})`;
+      }
+      if (ext) {
+        document.getElementById('idKpiExtVal').textContent = `${ext.mean_pct >= 0 ? '+' : ''}${ext.mean_pct.toFixed(3)}%`;
+        document.getElementById('idKpiExtSub').textContent = `勝率 ${ext.win_rate_pct}% / 平均値幅 ${ext.range_pct}% (${ext.n}営業日)`;
+      }
+      if (r14Pre && r14Post && r14Pre.range_pct !== null && r14Post.range_pct !== null) {
+        const diffR = r14Post.range_pct - r14Pre.range_pct;
+        document.getElementById('idKpi14Val').textContent = `${r14Pre.range_pct.toFixed(2)}% → ${r14Post.range_pct.toFixed(2)}%`;
+        document.getElementById('idKpi14Sub').textContent = `14時台の値幅 ${diffR >= 0 ? '+' : ''}${diffR.toFixed(2)}pt（15時台へ分散）`;
+      }
+
+      document.getElementById('idHourlyTableTitle').textContent = `${h.label} 時間帯別 統計一覧表（15:00時代 ${h.pre_days}日 vs 15:30時代 ${h.post_days}日）`;
+
+      const fmtCell = (obj, field, suffix = '%', digits = 3, signed = false) => {
+        if (!obj || obj[field] === null || obj[field] === undefined) return '<span class="text-slate-600">—</span>';
+        const v = obj[field];
+        const s = signed && v >= 0 ? '+' : '';
+        return `${s}${v.toFixed(digits)}${suffix}`;
+      };
+
+      document.getElementById('idHourlyTableBody').innerHTML = slots.map(sl => {
+        const p1 = h.pre[sl.key];
+        const p2 = h.post[sl.key];
+        const isExt = sl.key === '15:00';
+        const isOn = sl.key === 'overnight';
+        const rowCls = isExt ? 'bg-amber-950/30' : (isOn ? 'bg-slate-800/35' : 'hover:bg-quantCardHover/60');
+        const c1 = p1 ? (p1.mean_pct >= 0 ? 'text-emerald-300' : 'text-rose-300') : 'text-slate-600';
+        const c2 = p2 ? (p2.mean_pct >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold') : 'text-slate-600';
+        const ann = p2 ? `${p2.ann_approx_pct >= 0 ? '+' : ''}${p2.ann_approx_pct.toFixed(1)}%` : '—';
+        return `
+          <tr class="${rowCls}">
+            <td class="py-2 px-2 font-medium text-white whitespace-nowrap">${sl.label}</td>
+            <td class="py-2 px-2 text-right num ${c1}">${fmtCell(p1, 'mean_pct', '%', 3, true)}</td>
+            <td class="py-2 px-2 text-right num text-slate-300">${fmtCell(p1, 'win_rate_pct', '%', 1, false)}</td>
+            <td class="py-2 px-2 text-right num text-slate-400">${fmtCell(p1, 'range_pct', '%', 2, false)}</td>
+            <td class="py-2 px-2 text-right num ${c2}">${fmtCell(p2, 'mean_pct', '%', 3, true)}</td>
+            <td class="py-2 px-2 text-right num text-slate-200">${fmtCell(p2, 'win_rate_pct', '%', 1, false)}</td>
+            <td class="py-2 px-2 text-right num text-cyan-300">${fmtCell(p2, 'range_pct', '%', 2, false)}</td>
+            <td class="py-2 px-2 text-right num text-slate-300">${ann}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function initIntradayHourlyChart() {
+      const id = DATA?.intraday;
+      if (!id || !id.hourly[currentIdTicker]) return;
+      const h = id.hourly[currentIdTicker];
+      const slots = id.hourly_slots;
+      const ctx = document.getElementById('intradayHourlyChart').getContext('2d');
+      if (charts.intradayHourly) charts.intradayHourly.destroy();
+
+      const metricLabels = {
+        mean_pct: { title: '時間帯別 平均騰落率 (%)', unit: '%', signed: true },
+        win_rate_pct: { title: '時間帯別 上昇確率・勝率 (%)', unit: '%', signed: false },
+        range_pct: { title: '時間帯別 平均高安レンジ・値幅 (%)', unit: '%', signed: false }
+      };
+      const ml = metricLabels[currentIdMetric];
+      document.getElementById('idHourlyTitle').textContent = `${h.label} ${ml.title}`;
+      document.getElementById('idHourlySub').textContent = `灰色＝15:00終了時代 (${h.pre_days}営業日) / 緑色＝15:30終了時代 (${h.post_days}営業日)`;
+
+      const pickSlots = currentIdMetric === 'range_pct' ? slots.filter(s => s.key !== 'overnight') : slots;
+      const preData = pickSlots.map(s => (h.pre[s.key] && h.pre[s.key][currentIdMetric] !== null) ? h.pre[s.key][currentIdMetric] : null);
+      const postData = pickSlots.map(s => (h.post[s.key] && h.post[s.key][currentIdMetric] !== null) ? h.post[s.key][currentIdMetric] : null);
+
+      charts.intradayHourly = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: pickSlots.map(s => s.short),
+          datasets: [
+            { label: `15:00終了時代 (${h.pre_days}日)`, data: preData, backgroundColor: 'rgba(148, 163, 184, 0.72)', borderRadius: 4 },
+            { label: `15:30終了時代 (${h.post_days}日)`, data: postData, backgroundColor: 'rgba(16, 185, 129, 0.88)', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const v = ctx.parsed.y;
+                  if (v === null) return `${ctx.dataset.label}: 取引なし`;
+                  const s = ml.signed && v >= 0 ? '+' : '';
+                  const d = currentIdMetric === 'mean_pct' ? 3 : (currentIdMetric === 'range_pct' ? 2 : 1);
+                  return `${ctx.dataset.label}: ${s}${v.toFixed(d)}${ml.unit}`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              suggestedMin: currentIdMetric === 'win_rate_pct' ? 35 : undefined,
+              suggestedMax: currentIdMetric === 'win_rate_pct' ? 65 : undefined,
+              ticks: { callback: v => `${ml.signed && v > 0 ? '+' : ''}${v}%` }
+            },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function initIntradayDayCurveChart() {
+      const id = DATA?.intraday;
+      if (!id || !id.hourly[currentIdTicker]) return;
+      const h = id.hourly[currentIdTicker];
+      const ctx = document.getElementById('intradayDayCurveChart').getContext('2d');
+      if (charts.intradayDayCurve) charts.intradayDayCurve.destroy();
+
+      charts.intradayDayCurve = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: id.curve_labels,
+          datasets: [
+            { label: `15:30終了時代 (${h.post_days}日平均)`, data: h.curve_post, borderColor: '#10b981', backgroundColor: '#10b981', borderWidth: 2.8, pointRadius: 3.5, tension: 0.2 },
+            { label: `15:00終了時代 (${h.pre_days}日平均)`, data: h.curve_pre, borderColor: '#94a3b8', backgroundColor: '#94a3b8', borderDash: [6, 4], borderWidth: 2.2, pointRadius: 3, tension: 0.2, spanGaps: false }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  if (ctx.parsed.y === null) return null;
+                  const diff = ctx.parsed.y - 100.0;
+                  return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)} (${diff >= 0 ? '+' : ''}${diff.toFixed(3)}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: (ctx) => ctx.tick && Math.abs(ctx.tick.value - 100) < 0.0005 ? 'rgba(248, 250, 252, 0.4)' : 'rgba(30, 41, 59, 0.7)' },
+              ticks: { callback: v => v.toFixed(2) }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function initIntraday5mChart() {
+      const id = DATA?.intraday;
+      const fm = id?.fivemin?.[currentId5mTicker];
+      if (!fm) return;
+      const ctx = document.getElementById('intraday5mChart').getContext('2d');
+      if (charts.intraday5m) charts.intraday5m.destroy();
+
+      const labels = fm.slots.map(s => s.hm);
+      const vals = fm.slots.map(s => s.rel_idx_mean);
+      const extOverlay = fm.slots.map(s => s.hm >= '15:00' ? s.rel_idx_mean : null);
+
+      charts.intraday5m = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: `${fm.label} 5分足平均`, data: vals, borderColor: '#38bdf8', borderWidth: 2.3, pointRadius: 0, tension: 0.2 },
+            { label: '延長30分枠 (15:00〜15:30)', data: extOverlay, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.2)', borderWidth: 3.0, pointRadius: 2.5, fill: false, tension: 0.2 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  if (ctx.parsed.y === null) return null;
+                  const diff = ctx.parsed.y - 100.0;
+                  return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)} (始値比 ${diff >= 0 ? '+' : ''}${diff.toFixed(3)}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 12, font: { size: 10 } } },
+            y: {
+              grid: { color: (ctx) => ctx.tick && Math.abs(ctx.tick.value - 100) < 0.0005 ? 'rgba(248, 250, 252, 0.45)' : 'rgba(30, 41, 59, 0.7)' },
+              ticks: { callback: v => v.toFixed(2) }
+            }
+          }
+        }
+      });
+    }
+
+    function initIntradayExtChart() {
+      const id = DATA?.intraday;
+      const fm = id?.fivemin?.[currentId5mTicker];
+      if (!fm) return;
+      const ctx = document.getElementById('intradayExtChart').getContext('2d');
+      if (charts.intradayExt) charts.intradayExt.destroy();
+
+      const ext = fm.extension_slots || [];
+      charts.intradayExt = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ext.map(s => s.hm),
+          datasets: [{
+            label: '5分間 平均騰落率 (%)',
+            data: ext.map(s => s.mean_ret_pct),
+            backgroundColor: ext.map(s => s.hm >= '15:00' ? (s.mean_ret_pct >= 0 ? '#f59e0b' : '#f43f5e') : 'rgba(148, 163, 184, 0.7)'),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const row = ext[ctx.dataIndex];
+                  return `${row.mean_ret_pct >= 0 ? '+' : ''}${row.mean_ret_pct.toFixed(4)}% (勝率 ${row.win_rate_pct}% / 平均値幅 ${row.range_pct.toFixed(3)}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: { ticks: { callback: v => `${v > 0 ? '+' : ''}${v}%` } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
     function renderAll() {
       renderSectorChips();
       renderWindowBoundViews();
       renderStrategyAndLgbmTables();
       renderForecastAndZodiacStatic();
+      renderIntradayStatic();
       renderNisaStaticViews();
     }
 

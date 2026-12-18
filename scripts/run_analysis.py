@@ -1423,7 +1423,293 @@ def analyze_zodiac_cycle(close_df: pd.DataFrame):
     }, z_df
 
 
-def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle, forecast_bundle, zodiac_bundle):
+INTRADAY_TARGETS = [
+    {"ticker": "1306.T", "label": "市場平均 TOPIX (1306)", "short": "TOPIX", "color": "#f8fafc", "has_5m": True},
+    {"ticker": "1321.T", "label": "日経平均 225 (1321)", "short": "日経225", "color": "#3b82f6", "has_5m": True},
+    {"ticker": "1489.T", "label": "日経高配当50 (1489)", "short": "高配当50", "color": "#10b981", "has_5m": True},
+    {"ticker": "^N225",  "label": "日経平均 現物指数",    "short": "日経現物", "color": "#f59e0b", "has_5m": True},
+    {"ticker": "1631.T", "label": "銀行 (1631)",           "short": "銀行",    "color": "#f43f5e", "has_5m": False},
+    {"ticker": "1625.T", "label": "電機・精密 (1625)",     "short": "電機",    "color": "#06b6d4", "has_5m": False},
+    {"ticker": "1629.T", "label": "商社・卸売 (1629)",     "short": "商社",    "color": "#22c55e", "has_5m": False},
+    {"ticker": "1617.T", "label": "食品 (1617)",           "short": "食品",    "color": "#a855f7", "has_5m": False},
+]
+
+HOURLY_SLOTS = [
+    {"key": "overnight", "hm": None,    "label": "夜間ギャップ",       "short": "夜間",   "detail": "前日終値→当日9:00始値"},
+    {"key": "09:00",     "hm": "09:00", "label": "9時台 (9:00〜10:00)", "short": "9時台",  "detail": "寄り付き〜10:00"},
+    {"key": "10:00",     "hm": "10:00", "label": "10時台 (10:00〜11:00)","short": "10時台", "detail": "前場中盤"},
+    {"key": "11:00",     "hm": "11:00", "label": "11時台 (11:00〜11:30)","short": "11時台", "detail": "前場引けまで30分"},
+    {"key": "12:00",     "hm": "12:00", "label": "12時台 (12:30〜13:00)","short": "12時台", "detail": "後場寄り30分"},
+    {"key": "13:00",     "hm": "13:00", "label": "13時台 (13:00〜14:00)","short": "13時台", "detail": "後場中盤"},
+    {"key": "14:00",     "hm": "14:00", "label": "14時台 (14:00〜15:00)","short": "14時台", "detail": "旧大引け帯 / 延長前は終盤"},
+    {"key": "15:00",     "hm": "15:00", "label": "15時台 (15:00〜15:30)","short": "15時台", "detail": "延長30分枠 (2024/11/5〜新設)"},
+]
+
+
+def _fetch_merge_intraday(ticker: str, interval: str, period: str, tag: str) -> pd.DataFrame:
+    """Yahoo Financeから時間足/分足を取得し、既存CSVがあれば結合して長期蓄積する"""
+    safe_sym = ticker.replace(".T", "").replace("^", "IDX_")
+    csv_path = RAW_DIR / f"RAW_INTRADAY_{tag}_{safe_sym}.csv"
+    fresh = yf.Ticker(ticker).history(period=period, interval=interval)
+    if not fresh.empty:
+        if fresh.index.tz is not None:
+            fresh.index = fresh.index.tz_convert("Asia/Tokyo").tz_localize(None)
+        fresh = fresh[["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Open", "Close"])
+        fresh.index.name = "datetime"
+    frames = []
+    if csv_path.exists():
+        try:
+            old = pd.read_csv(csv_path, parse_dates=["datetime"]).set_index("datetime")
+            frames.append(old[["Open", "High", "Low", "Close", "Volume"]])
+        except Exception:
+            pass
+    if not fresh.empty:
+        frames.append(fresh)
+    if not frames:
+        return pd.DataFrame()
+    merged = pd.concat(frames).sort_index()
+    merged = merged[~merged.index.duplicated(keep="last")]
+    merged.reset_index().to_csv(csv_path, index=False)
+    return merged
+
+
+def analyze_intraday_patterns(ohlcv_daily: dict):
+    """1日の時間帯別アナリシス：
+    1) 60分足（取得上限730営業日）：15:00終了時代 vs 15:30終了時代の時間帯別比較
+    2) 5分足（取得上限60営業日）：寄り付き〜延長30分(15:00-15:30)の5分刻み精密推移
+    3) 日足5年比較：15:00時代 過去5年(2019/11〜2024/11) vs 15:30時代(2024/11〜現在)の夜間 vs 日中構造比較
+    """
+    print("Step 6.9: Fetching & analyzing intraday hourly (730d max), 5-min (60d max) & 5Y daily regime comparison...")
+    cutoff = pd.Timestamp("2024-11-05")
+    pre_5y_start = pd.Timestamp("2019-11-05")
+
+    hourly_by_ticker = {}
+    fivemin_by_ticker = {}
+    daily_5y_compare = []
+    flat_hourly_rows = []
+
+    def calc_slot_stats(rets: pd.Series, ranges: pd.Series | None = None):
+        r = rets.dropna()
+        r = r[(r > -15.0) & (r < 15.0)]
+        if len(r) < 5:
+            return None
+        t_stat, p_val = stats.ttest_1samp(r, 0.0)
+        p_clean = round(float(p_val), 4) if not math.isnan(p_val) else 1.0
+        mean_r = float(r.mean())
+        ann_approx = ((1.0 + mean_r / 100.0) ** 245 - 1.0) * 100.0
+        rng_val = round(float(ranges.dropna().mean()), 3) if (ranges is not None and len(ranges.dropna()) >= 5) else None
+        return {
+            "n": int(len(r)),
+            "mean_pct": round(mean_r, 4),
+            "median_pct": round(float(r.median()), 4),
+            "win_rate_pct": round(float((r > 0).mean() * 100.0), 1),
+            "std_pct": round(float(r.std()), 3),
+            "range_pct": rng_val,
+            "ann_approx_pct": round(float(ann_approx), 1),
+            "p_val": p_clean,
+        }
+
+    for meta in INTRADAY_TARGETS:
+        t = meta["ticker"]
+        # --- 1) 60m analysis (max 730 trading days) ---
+        df60 = _fetch_merge_intraday(t, "60m", "730d", "60M")
+        if df60.empty:
+            continue
+        df60 = df60.copy()
+        df60["hm"] = df60.index.strftime("%H:%M")
+        df60["d"] = df60.index.normalize()
+        df60["ret_oc"] = (df60["Close"] / df60["Open"] - 1.0) * 100.0
+        df60["range_pct"] = (df60["High"] - df60["Low"]) / df60["Open"] * 100.0
+
+        # Build overnight gap per trading day: prev trading day's valid closing bar -> today 09:00 Open
+        day_open9 = df60[df60["hm"] == "09:00"].groupby("d")["Open"].first()
+        # For PRE (<2024-11-05), valid close bar is 14:00 (since 15:00 bar is 95% zero-volume dummy); for POST, 15:00 or last bar
+        pre_close_bars = df60[(df60["d"] < cutoff) & (df60["hm"] == "14:00")].groupby("d")["Close"].last()
+        post_close_bars = df60[df60["d"] >= cutoff].groupby("d")["Close"].last()
+        day_close = pd.concat([pre_close_bars, post_close_bars]).sort_index()
+        day_close = day_close[~day_close.index.duplicated(keep="last")]
+        day_frame = pd.DataFrame({"open9": day_open9, "close_eod": day_close}).dropna()
+        day_frame["overnight_pct"] = (day_frame["open9"] / day_frame["close_eod"].shift(1) - 1.0) * 100.0
+
+        pre_df = df60[df60["d"] < cutoff]
+        post_df = df60[df60["d"] >= cutoff]
+        pre_on = day_frame.loc[day_frame.index < cutoff, "overnight_pct"]
+        post_on = day_frame.loc[day_frame.index >= cutoff, "overnight_pct"]
+
+        pre_slots = {}
+        post_slots = {}
+        for sl in HOURLY_SLOTS:
+            k = sl["key"]
+            if k == "overnight":
+                pre_slots[k] = calc_slot_stats(pre_on, None)
+                post_slots[k] = calc_slot_stats(post_on, None)
+            elif k == "15:00":
+                # 15:00-15:30 did not exist before 2024-11-05
+                pre_slots[k] = None
+                sub_post = post_df[post_df["hm"] == "15:00"]
+                post_slots[k] = calc_slot_stats(sub_post["ret_oc"], sub_post["range_pct"])
+            else:
+                sub_pre = pre_df[pre_df["hm"] == k]
+                sub_post = post_df[post_df["hm"] == k]
+                pre_slots[k] = calc_slot_stats(sub_pre["ret_oc"], sub_pre["range_pct"])
+                post_slots[k] = calc_slot_stats(sub_post["ret_oc"], sub_post["range_pct"])
+
+            if t in ("1306.T", "1321.T", "1489.T", "^N225"):
+                flat_hourly_rows.append({
+                    "ticker": t,
+                    "label": meta["short"],
+                    "slot": sl["label"],
+                    "pre_mean_pct": pre_slots[k]["mean_pct"] if pre_slots[k] else None,
+                    "pre_win_pct": pre_slots[k]["win_rate_pct"] if pre_slots[k] else None,
+                    "pre_range_pct": pre_slots[k]["range_pct"] if pre_slots[k] else None,
+                    "post_mean_pct": post_slots[k]["mean_pct"] if post_slots[k] else None,
+                    "post_win_pct": post_slots[k]["win_rate_pct"] if post_slots[k] else None,
+                    "post_range_pct": post_slots[k]["range_pct"] if post_slots[k] else None,
+                })
+
+        # Build average cumulative 1-day intraday curve (prev close = 100.000)
+        def build_day_curve(slot_dict: dict, include_15: bool):
+            val = 100.0
+            pts = [100.0]
+            for sl in HOURLY_SLOTS:
+                k = sl["key"]
+                if k == "15:00" and not include_15:
+                    pts.append(None)
+                    continue
+                st = slot_dict.get(k)
+                if st:
+                    val = val * (1.0 + st["mean_pct"] / 100.0)
+                    pts.append(round(val, 4))
+                else:
+                    pts.append(round(val, 4))
+            return pts
+
+        hourly_by_ticker[t] = {
+            **meta,
+            "pre_start": str(pre_df["d"].min().date()) if not pre_df.empty else None,
+            "pre_end": str(pre_df["d"].max().date()) if not pre_df.empty else None,
+            "pre_days": int(pre_df["d"].nunique()),
+            "post_start": str(post_df["d"].min().date()) if not post_df.empty else None,
+            "post_end": str(post_df["d"].max().date()) if not post_df.empty else None,
+            "post_days": int(post_df["d"].nunique()),
+            "pre": pre_slots,
+            "post": post_slots,
+            "curve_pre": build_day_curve(pre_slots, include_15=False),
+            "curve_post": build_day_curve(post_slots, include_15=True),
+        }
+
+        # --- 2) 5m analysis (max 60 trading days, key indices) ---
+        if meta["has_5m"]:
+            df5 = _fetch_merge_intraday(t, "5m", "60d", "5M")
+            if not df5.empty:
+                df5 = df5.copy()
+                df5["hm"] = df5.index.strftime("%H:%M")
+                df5["d"] = df5.index.normalize()
+                df5["ret_oc"] = (df5["Close"] / df5["Open"] - 1.0) * 100.0
+                df5["range_pct"] = (df5["High"] - df5["Low"]) / df5["Open"] * 100.0
+
+                # Normalize each day relative to 09:00 Open = 100.0
+                d_open = df5[df5["hm"] == "09:00"].groupby("d")["Open"].first()
+                df5["day_open"] = df5["d"].map(d_open)
+                df5["rel_idx"] = (df5["Close"] / df5["day_open"]) * 100.0
+
+                # Valid TSE trading times only (09:00..11:25, 12:30..15:25)
+                valid_hms = sorted([
+                    hm for hm in df5["hm"].unique()
+                    if ("09:00" <= hm <= "11:25") or ("12:30" <= hm <= "15:25")
+                ])
+                slots_5m = []
+                for hm in valid_hms:
+                    sub = df5[df5["hm"] == hm]
+                    if len(sub) < 10:
+                        continue
+                    slots_5m.append({
+                        "hm": hm,
+                        "n": int(len(sub)),
+                        "mean_ret_pct": round(float(sub["ret_oc"].mean()), 4),
+                        "rel_idx_mean": round(float(sub["rel_idx"].dropna().mean()), 4),
+                        "range_pct": round(float(sub["range_pct"].mean()), 4),
+                        "win_rate_pct": round(float((sub["ret_oc"] > 0).mean() * 100.0), 1),
+                    })
+                ext_5m = [x for x in slots_5m if x["hm"] >= "14:45"]
+                open_5m = [x for x in slots_5m if x["hm"] <= "09:30"]
+                fivemin_by_ticker[t] = {
+                    **meta,
+                    "start": str(df5["d"].min().date()),
+                    "end": str(df5["d"].max().date()),
+                    "n_days": int(df5["d"].nunique()),
+                    "slots": slots_5m,
+                    "extension_slots": ext_5m,
+                    "opening_slots": open_5m,
+                }
+
+        # --- 3) 5-year daily comparison: 15:00 era (2019/11/05..2024/11/01) vs 15:30 era (2024/11/05..now) ---
+        if t in ohlcv_daily:
+            ddf = ohlcv_daily[t][["open", "high", "low", "close"]].copy()
+        elif t == "^N225":
+            raw_n = pd.read_csv(RAW_DIR / "RAW_N225_LONG.csv", parse_dates=["date"]).set_index("date")
+            ddf = raw_n[["Open", "High", "Low", "Close"]].rename(columns=str.lower)
+        else:
+            ddf = pd.DataFrame()
+
+        if not ddf.empty:
+            ddf = ddf.sort_index()
+            ddf["overnight"] = (ddf["open"] / ddf["close"].shift(1) - 1.0) * 100.0
+            ddf["intraday"] = (ddf["close"] / ddf["open"] - 1.0) * 100.0
+            ddf["day_range"] = (ddf["high"] - ddf["low"]) / ddf["open"] * 100.0
+            ddf["total_day"] = ddf["close"].pct_change() * 100.0
+
+            d_pre5 = ddf[(ddf.index >= pre_5y_start) & (ddf.index < cutoff)].dropna()
+            d_post = ddf[ddf.index >= cutoff].dropna()
+            if len(d_pre5) >= 100 and len(d_post) >= 50:
+                daily_5y_compare.append({
+                    "ticker": t,
+                    "label": meta["label"],
+                    "short": meta["short"],
+                    "pre5_days": int(len(d_pre5)),
+                    "pre5_overnight_pct": round(float(d_pre5["overnight"].mean()), 4),
+                    "pre5_intraday_pct": round(float(d_pre5["intraday"].mean()), 4),
+                    "pre5_intraday_win": round(float((d_pre5["intraday"] > 0).mean() * 100.0), 1),
+                    "pre5_range_pct": round(float(d_pre5["day_range"].mean()), 3),
+                    "pre5_vol_ann": round(float(d_pre5["total_day"].std() * np.sqrt(245)), 1),
+                    "post_days": int(len(d_post)),
+                    "post_overnight_pct": round(float(d_post["overnight"].mean()), 4),
+                    "post_intraday_pct": round(float(d_post["intraday"].mean()), 4),
+                    "post_intraday_win": round(float((d_post["intraday"] > 0).mean() * 100.0), 1),
+                    "post_range_pct": round(float(d_post["day_range"].mean()), 3),
+                    "post_vol_ann": round(float(d_post["total_day"].std() * np.sqrt(245)), 1),
+                })
+
+    pd.DataFrame(flat_hourly_rows).to_csv(PROC_DIR / "intraday_hourly.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(daily_5y_compare).to_csv(PROC_DIR / "intraday_daily_5y_compare.csv", index=False, encoding="utf-8-sig")
+
+    topix_h = hourly_by_ticker.get("1306.T", {})
+    topix_5m = fivemin_by_ticker.get("1306.T", {})
+    return {
+        "cutoff_date": "2024-11-05",
+        "data_limits_note": (
+            "Qlibの標準公式データには日本株の過去分足/時間足は含まれず、無料API（Yahoo Finance）の上限は"
+            "60分足＝最大730営業日（2023/12〜現在）、5分足＝最大60営業日です。"
+            "そのため『15:00終了時代の過去5年分(2019/11〜2024/11)』は日足ベースの夜間vs日中構造で完全比較し、"
+            "1時間刻みの時間帯別分析は取得上限の730営業日（15:00時代 約10.5ヶ月 vs 15:30時代 全期間約2年超）で直接比較しています。"
+            "さらに本ツールは毎月の自動更新時に過去の時間足・5分足CSVへ自動追記蓄積します。"
+        ),
+        "hourly_slots": HOURLY_SLOTS,
+        "curve_labels": ["前日終値", "9:00始値(夜間)", "10:00", "11:00", "11:30(前引)", "13:00", "14:00", "15:00", "15:30(大引)"],
+        "pre_hourly_span": f"{topix_h.get('pre_start')} 〜 {topix_h.get('pre_end')} ({topix_h.get('pre_days')}営業日)",
+        "post_hourly_span": f"{topix_h.get('post_start')} 〜 {topix_h.get('post_end')} ({topix_h.get('post_days')}営業日)",
+        "fivemin_span": f"{topix_5m.get('start')} 〜 {topix_5m.get('end')} ({topix_5m.get('n_days')}営業日)",
+        "daily_5y_pre_span": "2019-11-05 〜 2024-11-01 (過去5年)",
+        "daily_5y_post_span": f"2024-11-05 〜 {topix_h.get('post_end')}",
+        "default_ticker": "1306.T",
+        "targets": [{"ticker": m["ticker"], "label": m["label"], "short": m["short"], "has_5m": m["has_5m"]} for m in INTRADAY_TARGETS if m["ticker"] in hourly_by_ticker],
+        "hourly": hourly_by_ticker,
+        "fivemin": fivemin_by_ticker,
+        "daily_5y_compare": daily_5y_compare,
+    }
+
+
+def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle, forecast_bundle, zodiac_bundle, intraday_bundle):
     # Chart 1: Monthly Return Heatmap
     fig, ax = plt.subplots(figsize=(13, 8), dpi=180)
     order = pivot_ret.mean(axis=1).sort_values(ascending=False).index
@@ -1688,6 +1974,48 @@ def generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq
     plt.savefig(CHART_DIR / "10_zodiac_12y_cycle.png")
     plt.close()
 
+    # Chart 11: Intraday Hourly & 5-Min Analysis (15:00 close era vs 15:30 close era)
+    h1306 = intraday_bundle["hourly"].get("1306.T")
+    fm1306 = intraday_bundle["fivemin"].get("1306.T")
+    if h1306 and fm1306:
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 5.8), dpi=180, gridspec_kw={"width_ratios": [1.15, 1]})
+        slots = intraday_bundle["hourly_slots"]
+        x = np.arange(len(slots))
+        w = 0.36
+        pre_vals = [h1306["pre"][s["key"]]["mean_pct"] if h1306["pre"].get(s["key"]) else 0.0 for s in slots]
+        post_vals = [h1306["post"][s["key"]]["mean_pct"] if h1306["post"].get(s["key"]) else 0.0 for s in slots]
+        ax1.bar(x - w / 2, pre_vals, width=w, label=f"15:00終了時代 ({h1306['pre_days']}日)", color="#64748b", alpha=0.88)
+        ax1.bar(x + w / 2, post_vals, width=w, label=f"15:30終了時代 ({h1306['post_days']}日)", color="#10b981", alpha=0.90)
+        ax1.axhline(0, color="#111827", linewidth=0.9)
+        ax1.set_xticks(x)
+        ax1.set_xticklabels([s["short"] for s in slots], fontsize=9)
+        ax1.set_ylabel("1時間帯あたり平均リターン (%)")
+        ax1.set_title("TOPIX (1306) 時間帯別リターン比較：15:00時代 vs 15:30時代", fontsize=11, fontweight="bold")
+        ax1.grid(axis="y", linestyle="--", alpha=0.35)
+        ax1.legend(loc="upper right", fontsize=8.5)
+
+        s5 = fm1306["slots"]
+        x5 = np.arange(len(s5))
+        y5 = [p["rel_idx_mean"] for p in s5]
+        ax2.plot(x5, y5, color="#2563eb", linewidth=2.2, label="TOPIX (1306) 5分足平均推移")
+        fm1489 = intraday_bundle["fivemin"].get("1489.T")
+        if fm1489 and len(fm1489["slots"]) == len(s5):
+            ax2.plot(x5, [p["rel_idx_mean"] for p in fm1489["slots"]], color="#10b981", linewidth=2.0, label="日経高配当50 (1489)")
+        ax2.axhline(100.0, color="#94a3b8", linestyle="--", linewidth=1)
+        ext_idx = next((i for i, p in enumerate(s5) if p["hm"] == "15:00"), None)
+        if ext_idx is not None:
+            ax2.axvspan(ext_idx, len(s5) - 1, color="#f59e0b", alpha=0.18, label="延長30分枠 (15:00〜15:30)")
+        tick_pos = [i for i, p in enumerate(s5) if p["hm"] in ("09:00", "09:30", "10:00", "10:30", "11:00", "12:30", "13:00", "14:00", "15:00", "15:25")]
+        ax2.set_xticks(tick_pos)
+        ax2.set_xticklabels([s5[i]["hm"] for i in tick_pos], rotation=30, fontsize=8.5)
+        ax2.set_ylabel("9:00始値 = 100 とした平均推移")
+        ax2.set_title(f"5分足でみる1日の値動き推移 (直近{fm1306['n_days']}営業日)", fontsize=11, fontweight="bold")
+        ax2.grid(True, linestyle="--", alpha=0.35)
+        ax2.legend(loc="best", fontsize=8)
+        plt.tight_layout()
+        plt.savefig(CHART_DIR / "11_intraday_analysis.png")
+        plt.close()
+
 
 def build_static_html_report(data: dict):
     def img_b64(name: str) -> str:
@@ -1704,6 +2032,7 @@ def build_static_html_report(data: dict):
         (8, "08_period_comparison_3y_5y.png"),
         (9, "09_future_forecast.png"),
         (10, "10_zodiac_12y_cycle.png"),
+        (11, "11_intraday_analysis.png"),
     ]}
 
     html = f"""<!DOCTYPE html>
@@ -1711,28 +2040,29 @@ def build_static_html_report(data: dict):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日本株セクター・未来予測・干支12年・NISA高配当 静的グラフ完全レポート</title>
+  <title>日本株セクター・未来予測・干支12年・時間帯別・NISA高配当 静的レポート</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased">
   <div class="max-w-6xl mx-auto px-4 py-8 space-y-8">
     <header class="border-b border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-white">日本株セクター・未来予測・干支12年・NISA高配当 静的レポート</h1>
+        <h1 class="text-2xl font-bold text-white">日本株セクター・未来予測・干支12年・時間帯別・NISA高配当 静的レポート</h1>
         <p class="text-sm text-slate-400">データ期間: {data['meta']['start']} 〜 {data['meta']['end']} | 最終更新: {data['meta']['updated_at']}</p>
       </div>
       <a href="../index.html" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white">インタラクティブサイトへ戻る</a>
     </header>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図1. 半年後・1年後の未来シミュレーション（確率バンド付き予測）</h2><img src="data:image/png;base64,{imgs[9]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図2. 干支（十二支）12年サイクル分析＆62年シミュレーション</h2><img src="data:image/png;base64,{imgs[10]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図3. NISA高配当ウォッチ（直近5年 円建て推移 &amp; 利回り×成長力）</h2><img src="data:image/png;base64,{imgs[7]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図4. 業種別 期間シフト比較（全期間 vs 直近5年 vs 直近3年 vs 直近1年）</h2><img src="data:image/png;base64,{imgs[8]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図5. 月ごとの業種別パフォーマンス折れ線</h2><img src="data:image/png;base64,{imgs[6]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図6. 業種 × 月別リターン早見表（ヒートマップ）</h2><img src="data:image/png;base64,{imgs[1]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図7. 冬相場(11-4月) vs 夏相場(5-10月) 比較</h2><img src="data:image/png;base64,{imgs[2]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図8. 増えやすさ × 値動きの荒さ分布</h2><img src="data:image/png;base64,{imgs[3]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図9. 自動売買ルール 資産推移シミュレーション</h2><img src="data:image/png;base64,{imgs[4]}" class="w-full rounded-lg"/></div>
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図10. AI翌月予測テスト &amp; 判断材料ランキング</h2><img src="data:image/png;base64,{imgs[5]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図1. 1日の時間帯別アナリシス（15:00終了時代 vs 15:30終了時代 &amp; 5分足推移）</h2><img src="data:image/png;base64,{imgs[11]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図2. 半年後・1年後の未来シミュレーション（確率バンド付き予測）</h2><img src="data:image/png;base64,{imgs[9]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図3. 干支（十二支）12年サイクル分析＆62年シミュレーション</h2><img src="data:image/png;base64,{imgs[10]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図4. NISA高配当ウォッチ（直近5年 円建て推移 &amp; 利回り×成長力）</h2><img src="data:image/png;base64,{imgs[7]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図5. 業種別 期間シフト比較（全期間 vs 直近5年 vs 直近3年 vs 直近1年）</h2><img src="data:image/png;base64,{imgs[8]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図6. 月ごとの業種別パフォーマンス折れ線</h2><img src="data:image/png;base64,{imgs[6]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図7. 業種 × 月別リターン早見表（ヒートマップ）</h2><img src="data:image/png;base64,{imgs[1]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図8. 冬相場(11-4月) vs 夏相場(5-10月) 比較</h2><img src="data:image/png;base64,{imgs[2]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図9. 増えやすさ × 値動きの荒さ分布</h2><img src="data:image/png;base64,{imgs[3]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図10. 自動売買ルール 資産推移シミュレーション</h2><img src="data:image/png;base64,{imgs[4]}" class="w-full rounded-lg"/></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5"><h2 class="font-bold mb-3">図11. AI翌月予測テスト &amp; 判断材料ランキング</h2><img src="data:image/png;base64,{imgs[5]}" class="w-full rounded-lg"/></div>
   </div>
 </body>
 </html>"""
@@ -1778,9 +2108,10 @@ def main():
     nisa_bundle, nisa_df, nisa_tr_jpy = analyze_nisa_watchlist(ohlcv, close_df)
     forecast_bundle, forecast_df = run_future_forecast(close_df, nisa_tr_jpy, n_sims=5000)
     zodiac_bundle, zodiac_df = analyze_zodiac_cycle(close_df)
+    intraday_bundle = analyze_intraday_patterns(ohlcv)
 
-    print("Step 7: Generating 10 high-DPI charts...")
-    generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle, forecast_bundle, zodiac_bundle)
+    print("Step 7: Generating 11 high-DPI charts...")
+    generate_charts(overview_df, pivot_ret, topix_monthly, sim_df, eq_df, oos_eq, imp_mean, windows_map, nisa_bundle, forecast_bundle, zodiac_bundle, intraday_bundle)
 
     eq_dates = [str(d.date())[:7] for d in eq_df.index]
     eq_pick = [
@@ -1823,6 +2154,7 @@ def main():
         "nisa_watch": nisa_bundle,
         "forecast": forecast_bundle,
         "zodiac": zodiac_bundle,
+        "intraday": intraday_bundle,
     }
 
     web_payload_clean = sanitize_json(web_payload)
@@ -1832,6 +2164,7 @@ def main():
     (PROC_DIR / "nisa_watch.json").write_text(json.dumps(sanitize_json(nisa_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     (PROC_DIR / "forecast.json").write_text(json.dumps(sanitize_json(forecast_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     (PROC_DIR / "zodiac.json").write_text(json.dumps(sanitize_json(zodiac_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+    (PROC_DIR / "intraday.json").write_text(json.dumps(sanitize_json(intraday_bundle), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     (PROC_DIR / "lgbm_summary.json").write_text(json.dumps(sanitize_json(lgbm_summary), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
     dashboard_data = sanitize_json({

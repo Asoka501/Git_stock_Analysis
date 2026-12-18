@@ -1,9 +1,9 @@
 window.__QUANT_DATA__ = {
   "meta": {
     "start": "2008-03-19",
-    "end": "2026-12-14",
+    "end": "2026-12-17",
     "n_tickers": 21,
-    "updated_at": "2026-12-16 03:06 JST",
+    "updated_at": "2026-12-19 01:10 JST",
     "fdr_sig_count": 0,
     "total_month_sector_pairs": 204
   },
@@ -12,7 +12,7 @@ window.__QUANT_DATA__ = {
       "key": "all",
       "label": "全期間 (2008〜)",
       "start": "2008-04-30",
-      "end": "2026-12-14",
+      "end": "2026-12-17",
       "fdr_sig_count": 0,
       "total_pairs": 204,
       "topix_monthly": {
@@ -27,7 +27,7 @@ window.__QUANT_DATA__ = {
         "9": 1.28,
         "10": 0.98,
         "11": 2.13,
-        "12": 1.41
+        "12": 1.4
       },
       "monthly_matrix": [
         {
@@ -43,7 +43,7 @@ window.__QUANT_DATA__ = {
           "9": 1.31,
           "10": -0.89,
           "11": 0.05,
-          "12": 2.7
+          "12": 2.58
         },
         {
           "sector": "不動産",
@@ -58,7 +58,7 @@ window.__QUANT_DATA__ = {
           "9": 0.57,
           "10": 0.38,
           "11": 0.75,
-          "12": 1.52
+          "12": 1.39
         },
         {
           "sector": "医薬品",
@@ -73,7 +73,7 @@ window.__QUANT_DATA__ = {
           "9": 0.4,
           "10": -0.67,
           "11": 2.2,
-          "12": 0.38
+          "12": 0.12
         },
         {
           "sector": "商社・卸売",
@@ -88,7 +88,7 @@ window.__QUANT_DATA__ = {
           "9": 1.9,
           "10": 0.73,
           "11": 2.33,
-          "12": 2.35
+          "12": 2.19
         },
         {
           "sector": "小売",
@@ -103,7 +103,7 @@ window.__QUANT_DATA__ = {
           "9": 1.2,
           "10": -0.63,
           "11": 2.53,
-          "12": 1.29
+          "12": 1.13
         },
         {
           "sector": "建設・資材",
@@ -133,7 +133,7 @@ window.__QUANT_DATA__ = {
           "9": 0.52,
           "10": -0.49,
           "11": 1.42,
-          "12": 0.8
+          "12": 0.85
         },
         {
           "sector": "機械",
@@ -148,7 +148,7 @@ window.__QUANT_DATA__ = {
           "9": 0.84,
           "10": -0.57,
           "11": 2.81,
-          "12": 1.75
+          "12": 1.85
         },
         {
           "sector": "素材・化学",
@@ -163,7 +163,7 @@ window.__QUANT_DATA__ = {
           "9": 0.51,
           "10": -0.53,
           "11": 2.07,
-          "12": 1.97
+          "12": 1.98
         },
         {
           "sector": "自動車・輸送機",
@@ -178,7 +178,7 @@ window.__QUANT_DATA__ = {
           "9": 0.12,
           "10": 0.77,
           "11": 1.73,
-          "12": 2.24
+          "12": 2.03
         },
         {
           "sector": "運輸・物流",
@@ -193,7 +193,7 @@ window.__QUANT_DATA__ = {
           "9": 0.52,
           "10": -1.14,
           "11": 1.06,
-          "12": 1.42
+          "12": 1.3
         },
         {
           "sector": "金融(除く銀行)",
@@ -208,7 +208,7 @@ window.__QUANT_DATA__ = {
           "9": 0.5,
           "10": 0.55,
           "11": 2.1,
-          "12": 2.53
+          "12": 2.48
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -223,7 +223,7 @@ window.__QUANT_DATA__ = {
           "9": -0.88,
           "10": -0.94,
           "11": 1.14,
-          "12": 2.96
+          "12": 3.1
         },
         {
           "sector": "銀行",
@@ -238,7 +238,7 @@ window.__QUANT_DATA__ = {
           "9": 1.67,
           "10": -1.55,
           "11": 2.51,
-          "12": 2.05
+          "12": 1.97
         },
         {
           "sector": "電力・ガス",
@@ -253,7 +253,7 @@ window.__QUANT_DATA__ = {
           "9": 0.17,
           "10": -0.81,
           "11": 1.53,
-          "12": 0.66
+          "12": 0.67
         },
         {
           "sector": "電機・精密",
@@ -268,7 +268,7 @@ window.__QUANT_DATA__ = {
           "9": 0.1,
           "10": 1.02,
           "11": 2.58,
-          "12": 1.23
+          "12": 1.39
         },
         {
           "sector": "食品",
@@ -283,7 +283,7 @@ window.__QUANT_DATA__ = {
           "9": 0.96,
           "10": -0.82,
           "11": 1.11,
-          "12": 0.76
+          "12": 0.64
         }
       ],
       "monthly_excess_matrix": [
@@ -300,7 +300,7 @@ window.__QUANT_DATA__ = {
           "9": 1.33,
           "10": -0.37,
           "11": -2.24,
-          "12": 0.66
+          "12": 0.54
         },
         {
           "sector": "不動産",
@@ -315,7 +315,7 @@ window.__QUANT_DATA__ = {
           "9": 0.03,
           "10": 0.44,
           "11": -0.67,
-          "12": 0.07
+          "12": -0.05
         },
         {
           "sector": "医薬品",
@@ -330,7 +330,7 @@ window.__QUANT_DATA__ = {
           "9": -0.3,
           "10": -0.88,
           "11": 0.13,
-          "12": -1.22
+          "12": -1.48
         },
         {
           "sector": "商社・卸売",
@@ -345,7 +345,7 @@ window.__QUANT_DATA__ = {
           "9": 0.63,
           "10": -0.25,
           "11": 0.2,
-          "12": 0.94
+          "12": 0.8
         },
         {
           "sector": "小売",
@@ -360,7 +360,7 @@ window.__QUANT_DATA__ = {
           "9": 0.35,
           "10": -0.95,
           "11": 0.58,
-          "12": -0.48
+          "12": -0.64
         },
         {
           "sector": "建設・資材",
@@ -375,7 +375,7 @@ window.__QUANT_DATA__ = {
           "9": 0.89,
           "10": -0.81,
           "11": -0.23,
-          "12": 0.92
+          "12": 0.93
         },
         {
           "sector": "情報通信・サービス",
@@ -390,7 +390,7 @@ window.__QUANT_DATA__ = {
           "9": -0.11,
           "10": -0.51,
           "11": -0.85,
-          "12": -0.96
+          "12": -0.9
         },
         {
           "sector": "機械",
@@ -405,7 +405,7 @@ window.__QUANT_DATA__ = {
           "9": 0.52,
           "10": 0.02,
           "11": 0.44,
-          "12": 0.32
+          "12": 0.44
         },
         {
           "sector": "素材・化学",
@@ -420,7 +420,7 @@ window.__QUANT_DATA__ = {
           "9": 0.01,
           "10": -0.66,
           "11": 0.13,
-          "12": 0.57
+          "12": 0.59
         },
         {
           "sector": "自動車・輸送機",
@@ -435,7 +435,7 @@ window.__QUANT_DATA__ = {
           "9": -0.5,
           "10": 0.97,
           "11": 0.55,
-          "12": 1.27
+          "12": 1.05
         },
         {
           "sector": "運輸・物流",
@@ -450,7 +450,7 @@ window.__QUANT_DATA__ = {
           "9": -0.17,
           "10": -1.47,
           "11": -1.16,
-          "12": 0.06
+          "12": -0.05
         },
         {
           "sector": "金融(除く銀行)",
@@ -465,7 +465,7 @@ window.__QUANT_DATA__ = {
           "9": -0.33,
           "10": 0.98,
           "11": 0.88,
-          "12": 0.79
+          "12": 0.74
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -480,7 +480,7 @@ window.__QUANT_DATA__ = {
           "9": -0.89,
           "10": -0.56,
           "11": -0.81,
-          "12": 1.72
+          "12": 1.88
         },
         {
           "sector": "銀行",
@@ -495,7 +495,7 @@ window.__QUANT_DATA__ = {
           "9": 0.6,
           "10": -0.94,
           "11": 0.69,
-          "12": 0.41
+          "12": 0.33
         },
         {
           "sector": "電力・ガス",
@@ -510,7 +510,7 @@ window.__QUANT_DATA__ = {
           "9": -0.54,
           "10": -1.95,
           "11": -0.68,
-          "12": -0.97
+          "12": -0.95
         },
         {
           "sector": "電機・精密",
@@ -525,7 +525,7 @@ window.__QUANT_DATA__ = {
           "9": -0.16,
           "10": 1.49,
           "11": 1.08,
-          "12": -0.17
+          "12": 0.0
         },
         {
           "sector": "食品",
@@ -540,10 +540,20 @@ window.__QUANT_DATA__ = {
           "9": 0.35,
           "10": -1.01,
           "11": -1.11,
-          "12": -0.49
+          "12": -0.61
         }
       ],
       "robust_pos": [
+        {
+          "sector": "鉄鋼・非鉄",
+          "month": 12,
+          "n_years": 19,
+          "mean_ret_pct": 3.1,
+          "win_rate_pct": 68.4,
+          "first_half_pct": 5.04,
+          "second_half_pct": 1.36,
+          "p_val": 0.0403
+        },
         {
           "sector": "小売",
           "month": 11,
@@ -587,6 +597,16 @@ window.__QUANT_DATA__ = {
       ],
       "robust_ex_pos": [
         {
+          "sector": "鉄鋼・非鉄",
+          "month": 12,
+          "n_years": 19,
+          "excess_pct": 1.88,
+          "ex_win_rate_pct": 66.7,
+          "ex_first_pct": 2.25,
+          "ex_second_pct": 1.59,
+          "ex_p_val": 0.0081
+        },
+        {
           "sector": "商社・卸売",
           "month": 2,
           "n_years": 18,
@@ -595,16 +615,6 @@ window.__QUANT_DATA__ = {
           "ex_first_pct": 1.43,
           "ex_second_pct": 1.96,
           "ex_p_val": 0.0257
-        },
-        {
-          "sector": "鉄鋼・非鉄",
-          "month": 12,
-          "n_years": 19,
-          "excess_pct": 1.72,
-          "ex_win_rate_pct": 66.7,
-          "ex_first_pct": 2.25,
-          "ex_second_pct": 1.29,
-          "ex_p_val": 0.0217
         },
         {
           "sector": "情報通信・サービス",
@@ -620,11 +630,11 @@ window.__QUANT_DATA__ = {
           "sector": "建設・資材",
           "month": 12,
           "n_years": 19,
-          "excess_pct": 0.92,
+          "excess_pct": 0.93,
           "ex_win_rate_pct": 72.2,
           "ex_first_pct": 1.26,
-          "ex_second_pct": 0.65,
-          "ex_p_val": 0.0218
+          "ex_second_pct": 0.66,
+          "ex_p_val": 0.0216
         }
       ],
       "robust_ex_neg": [
@@ -656,7 +666,7 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 11.7,
+          "CAGR(%)": 11.69,
           "Vol(%)": 16.03,
           "Sharpe": 0.73,
           "Sortino": 1.1,
@@ -672,14 +682,14 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 13.08,
-          "Vol(%)": 18.36,
-          "Sharpe": 0.71,
+          "CAGR(%)": 13.19,
+          "Vol(%)": 18.34,
+          "Sharpe": 0.72,
           "Sortino": 1.17,
           "MaxDD(%)": -24.33,
           "WinRate(%)": 60.9,
           "N": 215,
-          "Beta_TOPIX": 1.04,
+          "Beta_TOPIX": 1.03,
           "Corr_TOPIX": 0.9
         },
         {
@@ -688,12 +698,12 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 6.81,
+          "CAGR(%)": 6.82,
           "Vol(%)": 16.24,
           "Sharpe": 0.42,
           "Sortino": 0.57,
           "MaxDD(%)": -29.18,
-          "WinRate(%)": 57.7,
+          "WinRate(%)": 58.1,
           "N": 215,
           "Beta_TOPIX": 0.48,
           "Corr_TOPIX": 0.47
@@ -704,10 +714,10 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2017-03-31",
           "end": "2026-12-31",
-          "CAGR(%)": 16.97,
-          "Vol(%)": 15.62,
-          "Sharpe": 1.09,
-          "Sortino": 1.81,
+          "CAGR(%)": 16.67,
+          "Vol(%)": 15.69,
+          "Sharpe": 1.06,
+          "Sortino": 1.78,
           "MaxDD(%)": -30.03,
           "WinRate(%)": 61.9,
           "N": 118,
@@ -720,10 +730,10 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 9.33,
-          "Vol(%)": 13.86,
-          "Sharpe": 0.67,
-          "Sortino": 1.03,
+          "CAGR(%)": 9.19,
+          "Vol(%)": 13.85,
+          "Sharpe": 0.66,
+          "Sortino": 1.01,
           "MaxDD(%)": -24.97,
           "WinRate(%)": 62.8,
           "N": 215,
@@ -736,10 +746,10 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 8.25,
-          "Vol(%)": 23.87,
-          "Sharpe": 0.35,
-          "Sortino": 0.57,
+          "CAGR(%)": 8.1,
+          "Vol(%)": 23.9,
+          "Sharpe": 0.34,
+          "Sortino": 0.56,
           "MaxDD(%)": -57.51,
           "WinRate(%)": 57.2,
           "N": 215,
@@ -752,7 +762,7 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 11.37,
+          "CAGR(%)": 11.36,
           "Vol(%)": 17.86,
           "Sharpe": 0.64,
           "Sortino": 0.97,
@@ -768,7 +778,7 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 9.52,
+          "CAGR(%)": 9.53,
           "Vol(%)": 16.32,
           "Sharpe": 0.58,
           "Sortino": 0.9,
@@ -784,10 +794,10 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 8.37,
-          "Vol(%)": 16.9,
-          "Sharpe": 0.5,
-          "Sortino": 0.74,
+          "CAGR(%)": 8.07,
+          "Vol(%)": 16.96,
+          "Sharpe": 0.48,
+          "Sortino": 0.72,
           "MaxDD(%)": -22.17,
           "WinRate(%)": 57.7,
           "N": 215,
@@ -800,12 +810,12 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 10.97,
-          "Vol(%)": 22.18,
-          "Sharpe": 0.49,
-          "Sortino": 0.86,
+          "CAGR(%)": 10.72,
+          "Vol(%)": 22.2,
+          "Sharpe": 0.48,
+          "Sortino": 0.84,
           "MaxDD(%)": -36.59,
-          "WinRate(%)": 58.1,
+          "WinRate(%)": 57.7,
           "N": 215,
           "Beta_TOPIX": 1.12,
           "Corr_TOPIX": 0.81
@@ -816,10 +826,10 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 6.95,
-          "Vol(%)": 27.53,
-          "Sharpe": 0.25,
-          "Sortino": 0.44,
+          "CAGR(%)": 7.12,
+          "Vol(%)": 27.5,
+          "Sharpe": 0.26,
+          "Sortino": 0.45,
           "MaxDD(%)": -59.29,
           "WinRate(%)": 54.4,
           "N": 215,
@@ -832,8 +842,8 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 12.03,
-          "Vol(%)": 22.05,
+          "CAGR(%)": 12.15,
+          "Vol(%)": 22.06,
           "Sharpe": 0.55,
           "Sortino": 0.9,
           "MaxDD(%)": -32.5,
@@ -848,14 +858,14 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 13.12,
-          "Vol(%)": 21.7,
-          "Sharpe": 0.6,
-          "Sortino": 0.91,
+          "CAGR(%)": 13.32,
+          "Vol(%)": 21.66,
+          "Sharpe": 0.61,
+          "Sortino": 0.92,
           "MaxDD(%)": -42.07,
           "WinRate(%)": 60.0,
           "N": 215,
-          "Beta_TOPIX": 1.13,
+          "Beta_TOPIX": 1.12,
           "Corr_TOPIX": 0.83
         },
         {
@@ -864,10 +874,10 @@ window.__QUANT_DATA__ = {
           "category": "内需・グロース",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 11.39,
+          "CAGR(%)": 11.45,
           "Vol(%)": 15.21,
           "Sharpe": 0.75,
-          "Sortino": 1.2,
+          "Sortino": 1.21,
           "MaxDD(%)": -23.46,
           "WinRate(%)": 58.6,
           "N": 215,
@@ -880,7 +890,7 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 0.63,
+          "CAGR(%)": 0.64,
           "Vol(%)": 20.75,
           "Sharpe": 0.03,
           "Sortino": 0.04,
@@ -896,12 +906,12 @@ window.__QUANT_DATA__ = {
           "category": "内需・物流",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 6.11,
-          "Vol(%)": 15.74,
-          "Sharpe": 0.39,
-          "Sortino": 0.6,
+          "CAGR(%)": 5.99,
+          "Vol(%)": 15.73,
+          "Sharpe": 0.38,
+          "Sortino": 0.58,
           "MaxDD(%)": -33.78,
-          "WinRate(%)": 55.3,
+          "WinRate(%)": 55.8,
           "N": 215,
           "Beta_TOPIX": 0.69,
           "Corr_TOPIX": 0.7
@@ -912,10 +922,10 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 14.8,
-          "Vol(%)": 18.6,
-          "Sharpe": 0.8,
-          "Sortino": 1.48,
+          "CAGR(%)": 14.61,
+          "Vol(%)": 18.64,
+          "Sharpe": 0.78,
+          "Sortino": 1.46,
           "MaxDD(%)": -28.3,
           "WinRate(%)": 59.5,
           "N": 215,
@@ -928,14 +938,14 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 10.22,
-          "Vol(%)": 15.18,
-          "Sharpe": 0.67,
-          "Sortino": 0.97,
+          "CAGR(%)": 10.02,
+          "Vol(%)": 15.25,
+          "Sharpe": 0.66,
+          "Sortino": 0.95,
           "MaxDD(%)": -22.64,
           "WinRate(%)": 59.5,
           "N": 215,
-          "Beta_TOPIX": 0.69,
+          "Beta_TOPIX": 0.7,
           "Corr_TOPIX": 0.73
         },
         {
@@ -944,15 +954,15 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 10.19,
-          "Vol(%)": 23.41,
-          "Sharpe": 0.44,
-          "Sortino": 0.71,
+          "CAGR(%)": 10.09,
+          "Vol(%)": 23.45,
+          "Sharpe": 0.43,
+          "Sortino": 0.7,
           "MaxDD(%)": -47.61,
           "WinRate(%)": 57.7,
           "N": 215,
           "Beta_TOPIX": 1.12,
-          "Corr_TOPIX": 0.77
+          "Corr_TOPIX": 0.76
         },
         {
           "ticker": "1632",
@@ -960,9 +970,9 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 11.88,
-          "Vol(%)": 23.42,
-          "Sharpe": 0.51,
+          "CAGR(%)": 11.82,
+          "Vol(%)": 23.44,
+          "Sharpe": 0.5,
           "Sortino": 0.76,
           "MaxDD(%)": -48.96,
           "WinRate(%)": 57.7,
@@ -976,10 +986,10 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2009-02-28",
           "end": "2026-12-31",
-          "CAGR(%)": 9.04,
+          "CAGR(%)": 8.9,
           "Vol(%)": 24.98,
           "Sharpe": 0.36,
-          "Sortino": 0.56,
+          "Sortino": 0.55,
           "MaxDD(%)": -41.2,
           "WinRate(%)": 59.5,
           "N": 215,
@@ -992,89 +1002,78 @@ window.__QUANT_DATA__ = {
           "ticker": "1623",
           "sector": "鉄鋼・非鉄",
           "category": "資源・素材",
-          "winter_avg_m(%)": 1.77,
+          "winter_avg_m(%)": 1.79,
           "summer_avg_m(%)": -0.56,
-          "diff_w_minus_s(%)": 2.33,
-          "winter_sharpe": 0.73,
+          "diff_w_minus_s(%)": 2.35,
+          "winter_sharpe": 0.74,
           "summer_sharpe": -0.24,
-          "p_val": 0.0342
+          "p_val": 0.0322
         },
         {
           "ticker": "1624",
           "sector": "機械",
           "category": "外需・製造",
-          "winter_avg_m(%)": 1.92,
+          "winter_avg_m(%)": 1.94,
           "summer_avg_m(%)": -0.11,
-          "diff_w_minus_s(%)": 2.03,
-          "winter_sharpe": 0.99,
+          "diff_w_minus_s(%)": 2.05,
+          "winter_sharpe": 1.0,
           "summer_sharpe": -0.06,
-          "p_val": 0.0254
+          "p_val": 0.0242
         },
         {
           "ticker": "1618",
           "sector": "エネルギー資源",
           "category": "資源・素材",
-          "winter_avg_m(%)": 1.66,
+          "winter_avg_m(%)": 1.64,
           "summer_avg_m(%)": -0.17,
-          "diff_w_minus_s(%)": 1.83,
-          "winter_sharpe": 0.81,
+          "diff_w_minus_s(%)": 1.81,
+          "winter_sharpe": 0.8,
           "summer_sharpe": -0.08,
-          "p_val": 0.0608
+          "p_val": 0.0641
         },
         {
           "ticker": "1631",
           "sector": "銀行",
           "category": "金融",
-          "winter_avg_m(%)": 1.74,
+          "winter_avg_m(%)": 1.73,
           "summer_avg_m(%)": -0.0,
-          "diff_w_minus_s(%)": 1.74,
-          "winter_sharpe": 0.79,
+          "diff_w_minus_s(%)": 1.73,
+          "winter_sharpe": 0.78,
           "summer_sharpe": -0.0,
-          "p_val": 0.0738
+          "p_val": 0.0764
         },
         {
           "ticker": "1633",
           "sector": "不動産",
           "category": "内需・金利/建設",
-          "winter_avg_m(%)": 1.57,
+          "winter_avg_m(%)": 1.55,
           "summer_avg_m(%)": -0.15,
-          "diff_w_minus_s(%)": 1.72,
-          "winter_sharpe": 0.63,
+          "diff_w_minus_s(%)": 1.7,
+          "winter_sharpe": 0.62,
           "summer_sharpe": -0.08,
-          "p_val": 0.0939
+          "p_val": 0.0979
         },
         {
           "ticker": "1632",
           "sector": "金融(除く銀行)",
           "category": "金融",
-          "winter_avg_m(%)": 1.75,
+          "winter_avg_m(%)": 1.74,
           "summer_avg_m(%)": 0.1,
-          "diff_w_minus_s(%)": 1.66,
+          "diff_w_minus_s(%)": 1.65,
           "winter_sharpe": 0.8,
           "summer_sharpe": 0.05,
-          "p_val": 0.086
-        },
-        {
-          "ticker": "1622",
-          "sector": "自動車・輸送機",
-          "category": "外需・製造",
-          "winter_avg_m(%)": 1.52,
-          "summer_avg_m(%)": 0.11,
-          "diff_w_minus_s(%)": 1.41,
-          "winter_sharpe": 0.75,
-          "summer_sharpe": 0.06,
-          "p_val": 0.1124
+          "p_val": 0.0879
         },
         {
           "ticker": "1629",
           "sector": "商社・卸売",
           "category": "資源・素材",
-          "winter_avg_m(%)": 2.0,
+          "winter_avg_m(%)": 1.97,
           "summer_avg_m(%)": 0.6,
-          "diff_w_minus_s(%)": 1.4,
-          "winter_sharpe": 1.35,
+          "diff_w_minus_s(%)": 1.37,
+          "winter_sharpe": 1.33,
           "summer_sharpe": 0.38,
-          "p_val": 0.0559
+          "p_val": 0.0612
         },
         {
           "ticker": "1619",
@@ -1085,7 +1084,18 @@ window.__QUANT_DATA__ = {
           "diff_w_minus_s(%)": 1.37,
           "winter_sharpe": 0.98,
           "summer_sharpe": 0.12,
-          "p_val": 0.0564
+          "p_val": 0.0565
+        },
+        {
+          "ticker": "1622",
+          "sector": "自動車・輸送機",
+          "category": "外需・製造",
+          "winter_avg_m(%)": 1.48,
+          "summer_avg_m(%)": 0.11,
+          "diff_w_minus_s(%)": 1.37,
+          "winter_sharpe": 0.73,
+          "summer_sharpe": 0.06,
+          "p_val": 0.1223
         },
         {
           "ticker": "1620",
@@ -1096,40 +1106,29 @@ window.__QUANT_DATA__ = {
           "diff_w_minus_s(%)": 1.33,
           "winter_sharpe": 0.97,
           "summer_sharpe": 0.01,
-          "p_val": 0.0425
+          "p_val": 0.0422
         },
         {
           "ticker": "1625",
           "sector": "電機・精密",
           "category": "外需・製造",
-          "winter_avg_m(%)": 1.56,
+          "winter_avg_m(%)": 1.58,
           "summer_avg_m(%)": 0.34,
-          "diff_w_minus_s(%)": 1.22,
-          "winter_sharpe": 0.82,
+          "diff_w_minus_s(%)": 1.24,
+          "winter_sharpe": 0.83,
           "summer_sharpe": 0.18,
-          "p_val": 0.1712
+          "p_val": 0.1613
         },
         {
           "ticker": "1630",
           "sector": "小売",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.2,
+          "winter_avg_m(%)": 1.17,
           "summer_avg_m(%)": 0.38,
-          "diff_w_minus_s(%)": 0.82,
-          "winter_sharpe": 0.78,
+          "diff_w_minus_s(%)": 0.79,
+          "winter_sharpe": 0.76,
           "summer_sharpe": 0.35,
-          "p_val": 0.1863
-        },
-        {
-          "ticker": "1628",
-          "sector": "運輸・物流",
-          "category": "内需・物流",
-          "winter_avg_m(%)": 0.75,
-          "summer_avg_m(%)": 0.15,
-          "diff_w_minus_s(%)": 0.61,
-          "winter_sharpe": 0.58,
-          "summer_sharpe": 0.11,
-          "p_val": 0.3286
+          "p_val": 0.2039
         },
         {
           "ticker": "1306",
@@ -1138,20 +1137,31 @@ window.__QUANT_DATA__ = {
           "winter_avg_m(%)": 1.34,
           "summer_avg_m(%)": 0.73,
           "diff_w_minus_s(%)": 0.61,
-          "winter_sharpe": 0.98,
+          "winter_sharpe": 0.97,
           "summer_sharpe": 0.56,
-          "p_val": 0.3313
+          "p_val": 0.3326
+        },
+        {
+          "ticker": "1628",
+          "sector": "運輸・物流",
+          "category": "内需・物流",
+          "winter_avg_m(%)": 0.73,
+          "summer_avg_m(%)": 0.15,
+          "diff_w_minus_s(%)": 0.59,
+          "winter_sharpe": 0.57,
+          "summer_sharpe": 0.11,
+          "p_val": 0.3443
         },
         {
           "ticker": "1621",
           "sector": "医薬品",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.01,
+          "winter_avg_m(%)": 0.97,
           "summer_avg_m(%)": 0.45,
-          "diff_w_minus_s(%)": 0.56,
-          "winter_sharpe": 0.69,
+          "diff_w_minus_s(%)": 0.52,
+          "winter_sharpe": 0.65,
           "summer_sharpe": 0.31,
-          "p_val": 0.4027
+          "p_val": 0.4416
         },
         {
           "ticker": "1627",
@@ -1160,166 +1170,166 @@ window.__QUANT_DATA__ = {
           "winter_avg_m(%)": 0.48,
           "summer_avg_m(%)": 0.01,
           "diff_w_minus_s(%)": 0.46,
-          "winter_sharpe": 0.27,
+          "winter_sharpe": 0.28,
           "summer_sharpe": 0.01,
-          "p_val": 0.5609
+          "p_val": 0.5593
         },
         {
           "ticker": "1617",
           "sector": "食品",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 0.85,
+          "winter_avg_m(%)": 0.82,
           "summer_avg_m(%)": 0.46,
-          "diff_w_minus_s(%)": 0.39,
-          "winter_sharpe": 0.69,
+          "diff_w_minus_s(%)": 0.37,
+          "winter_sharpe": 0.68,
           "summer_sharpe": 0.37,
-          "p_val": 0.4923
+          "p_val": 0.516
         },
         {
           "ticker": "1626",
           "sector": "情報通信・サービス",
           "category": "内需・グロース",
-          "winter_avg_m(%)": 0.99,
+          "winter_avg_m(%)": 1.0,
           "summer_avg_m(%)": 0.69,
-          "diff_w_minus_s(%)": 0.3,
+          "diff_w_minus_s(%)": 0.31,
           "winter_sharpe": 0.75,
           "summer_sharpe": 0.51,
-          "p_val": 0.6311
+          "p_val": 0.6214
         }
       ],
       "turn_of_month": [
         {
           "sector": "鉄鋼・非鉄",
-          "TOM_daily_bps": 4.8,
-          "Other_daily_bps": 2.88,
-          "Diff_bps": 1.92,
-          "p_val": 0.788
+          "TOM_daily_bps": 5.5,
+          "Other_daily_bps": 2.75,
+          "Diff_bps": 2.76,
+          "p_val": 0.6993
         },
         {
           "sector": "自動車・輸送機",
-          "TOM_daily_bps": 2.86,
-          "Other_daily_bps": 4.84,
-          "Diff_bps": -1.97,
-          "p_val": 0.7506
+          "TOM_daily_bps": 2.42,
+          "Other_daily_bps": 4.86,
+          "Diff_bps": -2.44,
+          "p_val": 0.6943
         },
         {
           "sector": "電機・精密",
-          "TOM_daily_bps": 2.52,
-          "Other_daily_bps": 5.67,
-          "Diff_bps": -3.15,
-          "p_val": 0.6077
+          "TOM_daily_bps": 3.0,
+          "Other_daily_bps": 5.6,
+          "Diff_bps": -2.6,
+          "p_val": 0.6713
         },
         {
           "sector": "機械",
-          "TOM_daily_bps": 2.14,
-          "Other_daily_bps": 5.43,
-          "Diff_bps": -3.29,
-          "p_val": 0.5876
-        },
-        {
-          "sector": "医薬品",
-          "TOM_daily_bps": 1.25,
-          "Other_daily_bps": 4.63,
-          "Diff_bps": -3.38,
-          "p_val": 0.4549
-        },
-        {
-          "sector": "素材・化学",
-          "TOM_daily_bps": 1.12,
-          "Other_daily_bps": 4.54,
-          "Diff_bps": -3.42,
-          "p_val": 0.4774
-        },
-        {
-          "sector": "商社・卸売",
-          "TOM_daily_bps": 3.85,
-          "Other_daily_bps": 7.53,
-          "Diff_bps": -3.68,
-          "p_val": 0.5092
-        },
-        {
-          "sector": "不動産",
-          "TOM_daily_bps": 1.28,
-          "Other_daily_bps": 4.98,
-          "Diff_bps": -3.7,
-          "p_val": 0.59
+          "TOM_daily_bps": 2.46,
+          "Other_daily_bps": 5.38,
+          "Diff_bps": -2.91,
+          "p_val": 0.6308
         },
         {
           "sector": "金融(除く銀行)",
-          "TOM_daily_bps": 2.12,
-          "Other_daily_bps": 5.9,
-          "Diff_bps": -3.78,
-          "p_val": 0.5655
+          "TOM_daily_bps": 2.6,
+          "Other_daily_bps": 5.72,
+          "Diff_bps": -3.12,
+          "p_val": 0.6351
         },
         {
-          "sector": "小売",
-          "TOM_daily_bps": 1.28,
-          "Other_daily_bps": 5.25,
-          "Diff_bps": -3.97,
-          "p_val": 0.3469
+          "sector": "素材・化学",
+          "TOM_daily_bps": 1.31,
+          "Other_daily_bps": 4.48,
+          "Diff_bps": -3.17,
+          "p_val": 0.5088
         },
         {
-          "sector": "建設・資材",
-          "TOM_daily_bps": 1.44,
-          "Other_daily_bps": 5.53,
-          "Diff_bps": -4.09,
-          "p_val": 0.3929
+          "sector": "医薬品",
+          "TOM_daily_bps": 1.01,
+          "Other_daily_bps": 4.56,
+          "Diff_bps": -3.55,
+          "p_val": 0.4322
         },
         {
           "sector": "銀行",
-          "TOM_daily_bps": 1.34,
-          "Other_daily_bps": 5.63,
-          "Diff_bps": -4.29,
-          "p_val": 0.5141
+          "TOM_daily_bps": 1.82,
+          "Other_daily_bps": 5.43,
+          "Diff_bps": -3.61,
+          "p_val": 0.5829
+        },
+        {
+          "sector": "商社・卸売",
+          "TOM_daily_bps": 3.82,
+          "Other_daily_bps": 7.45,
+          "Diff_bps": -3.63,
+          "p_val": 0.5156
+        },
+        {
+          "sector": "小売",
+          "TOM_daily_bps": 1.22,
+          "Other_daily_bps": 5.17,
+          "Diff_bps": -3.94,
+          "p_val": 0.3495
+        },
+        {
+          "sector": "建設・資材",
+          "TOM_daily_bps": 1.51,
+          "Other_daily_bps": 5.5,
+          "Diff_bps": -3.99,
+          "p_val": 0.4045
         },
         {
           "sector": "情報通信・サービス",
-          "TOM_daily_bps": 1.02,
-          "Other_daily_bps": 5.44,
-          "Diff_bps": -4.42,
-          "p_val": 0.3193
+          "TOM_daily_bps": 1.36,
+          "Other_daily_bps": 5.36,
+          "Diff_bps": -4.0,
+          "p_val": 0.3666
+        },
+        {
+          "sector": "不動産",
+          "TOM_daily_bps": 0.95,
+          "Other_daily_bps": 5.02,
+          "Diff_bps": -4.07,
+          "p_val": 0.5537
         },
         {
           "sector": "エネルギー資源",
-          "TOM_daily_bps": -0.89,
-          "Other_daily_bps": 5.57,
-          "Diff_bps": -6.46,
-          "p_val": 0.314
-        },
-        {
-          "sector": "食品",
-          "TOM_daily_bps": -1.98,
-          "Other_daily_bps": 5.12,
-          "Diff_bps": -7.1,
-          "p_val": 0.083
+          "TOM_daily_bps": -0.61,
+          "Other_daily_bps": 5.41,
+          "Diff_bps": -6.02,
+          "p_val": 0.3478
         },
         {
           "sector": "TOPIX",
-          "TOM_daily_bps": -0.4,
-          "Other_daily_bps": 6.89,
-          "Diff_bps": -7.29,
-          "p_val": 0.1145
+          "TOM_daily_bps": -0.16,
+          "Other_daily_bps": 6.8,
+          "Diff_bps": -6.96,
+          "p_val": 0.1314
         },
         {
           "sector": "日経225",
-          "TOM_daily_bps": -0.17,
-          "Other_daily_bps": 7.44,
-          "Diff_bps": -7.6,
-          "p_val": 0.1243
+          "TOM_daily_bps": 0.24,
+          "Other_daily_bps": 7.35,
+          "Diff_bps": -7.12,
+          "p_val": 0.1495
+        },
+        {
+          "sector": "食品",
+          "TOM_daily_bps": -2.12,
+          "Other_daily_bps": 5.09,
+          "Diff_bps": -7.21,
+          "p_val": 0.0785
         },
         {
           "sector": "電力・ガス",
-          "TOM_daily_bps": -5.92,
-          "Other_daily_bps": 3.78,
-          "Diff_bps": -9.7,
-          "p_val": 0.065
+          "TOM_daily_bps": -6.0,
+          "Other_daily_bps": 3.81,
+          "Diff_bps": -9.81,
+          "p_val": 0.0616
         },
         {
           "sector": "運輸・物流",
-          "TOM_daily_bps": -4.93,
-          "Other_daily_bps": 4.85,
-          "Diff_bps": -9.78,
-          "p_val": 0.0391
+          "TOM_daily_bps": -5.26,
+          "Other_daily_bps": 4.88,
+          "Diff_bps": -10.14,
+          "p_val": 0.0324
         }
       ],
       "day_of_week": [
@@ -1332,24 +1342,24 @@ window.__QUANT_DATA__ = {
         },
         {
           "day": "火曜",
-          "mean_bps": 6.63,
-          "win_rate(%)": 52.5,
-          "n_days": 890,
-          "p_val": 0.1136
+          "mean_bps": 6.54,
+          "win_rate(%)": 52.4,
+          "n_days": 891,
+          "p_val": 0.1183
         },
         {
           "day": "水曜",
-          "mean_bps": 8.15,
+          "mean_bps": 8.01,
           "win_rate(%)": 51.6,
-          "n_days": 895,
-          "p_val": 0.0428
+          "n_days": 896,
+          "p_val": 0.0462
         },
         {
           "day": "木曜",
-          "mean_bps": 5.2,
+          "mean_bps": 5.39,
           "win_rate(%)": 51.8,
-          "n_days": 898,
-          "p_val": 0.198
+          "n_days": 899,
+          "p_val": 0.1824
         },
         {
           "day": "金曜",
@@ -1462,7 +1472,7 @@ window.__QUANT_DATA__ = {
       "key": "5y",
       "label": "直近5年",
       "start": "2021-12-31",
-      "end": "2026-12-14",
+      "end": "2026-12-17",
       "fdr_sig_count": 0,
       "total_pairs": 204,
       "topix_monthly": {
@@ -1477,7 +1487,7 @@ window.__QUANT_DATA__ = {
         "9": -1.01,
         "10": 1.36,
         "11": 1.44,
-        "12": 0.34
+        "12": 0.31
       },
       "monthly_matrix": [
         {
@@ -1493,7 +1503,7 @@ window.__QUANT_DATA__ = {
           "9": 0.25,
           "10": 2.59,
           "11": -0.63,
-          "12": -0.8
+          "12": -1.18
         },
         {
           "sector": "不動産",
@@ -1508,7 +1518,7 @@ window.__QUANT_DATA__ = {
           "9": -0.66,
           "10": 0.28,
           "11": 3.0,
-          "12": -0.58
+          "12": -0.97
         },
         {
           "sector": "医薬品",
@@ -1523,7 +1533,7 @@ window.__QUANT_DATA__ = {
           "9": -2.0,
           "10": 2.73,
           "11": 3.27,
-          "12": -1.13
+          "12": -1.94
         },
         {
           "sector": "商社・卸売",
@@ -1538,7 +1548,7 @@ window.__QUANT_DATA__ = {
           "9": 0.18,
           "10": 1.0,
           "11": 2.92,
-          "12": 1.69
+          "12": 1.22
         },
         {
           "sector": "小売",
@@ -1553,7 +1563,7 @@ window.__QUANT_DATA__ = {
           "9": -0.83,
           "10": 2.21,
           "11": 4.34,
-          "12": -0.24
+          "12": -0.77
         },
         {
           "sector": "建設・資材",
@@ -1568,7 +1578,7 @@ window.__QUANT_DATA__ = {
           "9": 0.58,
           "10": -0.41,
           "11": 3.17,
-          "12": 1.05
+          "12": 1.03
         },
         {
           "sector": "情報通信・サービス",
@@ -1583,7 +1593,7 @@ window.__QUANT_DATA__ = {
           "9": -1.07,
           "10": 2.37,
           "11": -0.94,
-          "12": 0.05
+          "12": 0.21
         },
         {
           "sector": "機械",
@@ -1598,7 +1608,7 @@ window.__QUANT_DATA__ = {
           "9": -1.23,
           "10": 0.21,
           "11": -0.1,
-          "12": 1.02
+          "12": 1.34
         },
         {
           "sector": "素材・化学",
@@ -1613,7 +1623,7 @@ window.__QUANT_DATA__ = {
           "9": -0.94,
           "10": -1.02,
           "11": 1.79,
-          "12": 0.55
+          "12": 0.59
         },
         {
           "sector": "自動車・輸送機",
@@ -1628,7 +1638,7 @@ window.__QUANT_DATA__ = {
           "9": -2.51,
           "10": 3.14,
           "11": 1.53,
-          "12": 1.41
+          "12": 0.74
         },
         {
           "sector": "運輸・物流",
@@ -1643,7 +1653,7 @@ window.__QUANT_DATA__ = {
           "9": -0.51,
           "10": 0.22,
           "11": 0.91,
-          "12": 1.55
+          "12": 1.19
         },
         {
           "sector": "金融(除く銀行)",
@@ -1658,7 +1668,7 @@ window.__QUANT_DATA__ = {
           "9": 0.1,
           "10": 0.79,
           "11": 3.35,
-          "12": 1.41
+          "12": 1.25
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -1673,7 +1683,7 @@ window.__QUANT_DATA__ = {
           "9": 0.19,
           "10": -0.67,
           "11": -0.87,
-          "12": 0.87
+          "12": 1.32
         },
         {
           "sector": "銀行",
@@ -1688,7 +1698,7 @@ window.__QUANT_DATA__ = {
           "9": 2.29,
           "10": 0.05,
           "11": 4.75,
-          "12": 2.0
+          "12": 1.75
         },
         {
           "sector": "電力・ガス",
@@ -1703,7 +1713,7 @@ window.__QUANT_DATA__ = {
           "9": -1.95,
           "10": 1.1,
           "11": 1.53,
-          "12": -0.76
+          "12": -0.73
         },
         {
           "sector": "電機・精密",
@@ -1718,7 +1728,7 @@ window.__QUANT_DATA__ = {
           "9": -1.38,
           "10": 2.81,
           "11": 1.53,
-          "12": -0.5
+          "12": -0.01
         },
         {
           "sector": "食品",
@@ -1733,7 +1743,7 @@ window.__QUANT_DATA__ = {
           "9": -0.06,
           "10": 1.25,
           "11": 0.5,
-          "12": 0.32
+          "12": -0.07
         }
       ],
       "monthly_excess_matrix": [
@@ -1750,7 +1760,7 @@ window.__QUANT_DATA__ = {
           "9": 1.26,
           "10": 1.24,
           "11": -2.07,
-          "12": -1.14
+          "12": -1.5
         },
         {
           "sector": "不動産",
@@ -1765,7 +1775,7 @@ window.__QUANT_DATA__ = {
           "9": 0.35,
           "10": -1.08,
           "11": 1.56,
-          "12": -0.92
+          "12": -1.28
         },
         {
           "sector": "医薬品",
@@ -1780,7 +1790,7 @@ window.__QUANT_DATA__ = {
           "9": -0.99,
           "10": 1.37,
           "11": 1.83,
-          "12": -1.47
+          "12": -2.25
         },
         {
           "sector": "商社・卸売",
@@ -1795,7 +1805,7 @@ window.__QUANT_DATA__ = {
           "9": 1.18,
           "10": -0.36,
           "11": 1.48,
-          "12": 1.35
+          "12": 0.91
         },
         {
           "sector": "小売",
@@ -1810,7 +1820,7 @@ window.__QUANT_DATA__ = {
           "9": 0.18,
           "10": 0.85,
           "11": 2.9,
-          "12": -0.58
+          "12": -1.08
         },
         {
           "sector": "建設・資材",
@@ -1825,7 +1835,7 @@ window.__QUANT_DATA__ = {
           "9": 1.59,
           "10": -1.77,
           "11": 1.73,
-          "12": 0.71
+          "12": 0.72
         },
         {
           "sector": "情報通信・サービス",
@@ -1840,7 +1850,7 @@ window.__QUANT_DATA__ = {
           "9": -0.06,
           "10": 1.02,
           "11": -2.38,
-          "12": -0.29
+          "12": -0.1
         },
         {
           "sector": "機械",
@@ -1855,7 +1865,7 @@ window.__QUANT_DATA__ = {
           "9": -0.23,
           "10": -1.14,
           "11": -1.54,
-          "12": 0.68
+          "12": 1.03
         },
         {
           "sector": "素材・化学",
@@ -1870,7 +1880,7 @@ window.__QUANT_DATA__ = {
           "9": 0.07,
           "10": -2.38,
           "11": 0.35,
-          "12": 0.21
+          "12": 0.28
         },
         {
           "sector": "自動車・輸送機",
@@ -1885,7 +1895,7 @@ window.__QUANT_DATA__ = {
           "9": -1.5,
           "10": 1.78,
           "11": 0.09,
-          "12": 1.07
+          "12": 0.43
         },
         {
           "sector": "運輸・物流",
@@ -1900,7 +1910,7 @@ window.__QUANT_DATA__ = {
           "9": 0.5,
           "10": -1.14,
           "11": -0.53,
-          "12": 1.21
+          "12": 0.88
         },
         {
           "sector": "金融(除く銀行)",
@@ -1915,7 +1925,7 @@ window.__QUANT_DATA__ = {
           "9": 1.11,
           "10": -0.57,
           "11": 1.91,
-          "12": 1.07
+          "12": 0.94
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -1930,7 +1940,7 @@ window.__QUANT_DATA__ = {
           "9": 1.19,
           "10": -2.02,
           "11": -2.31,
-          "12": 0.53
+          "12": 1.01
         },
         {
           "sector": "銀行",
@@ -1945,7 +1955,7 @@ window.__QUANT_DATA__ = {
           "9": 3.3,
           "10": -1.31,
           "11": 3.31,
-          "12": 1.66
+          "12": 1.44
         },
         {
           "sector": "電力・ガス",
@@ -1960,7 +1970,7 @@ window.__QUANT_DATA__ = {
           "9": -0.94,
           "10": -0.26,
           "11": 0.09,
-          "12": -1.1
+          "12": -1.04
         },
         {
           "sector": "電機・精密",
@@ -1975,7 +1985,7 @@ window.__QUANT_DATA__ = {
           "9": -0.37,
           "10": 1.45,
           "11": 0.09,
-          "12": -0.84
+          "12": -0.32
         },
         {
           "sector": "食品",
@@ -1990,7 +2000,7 @@ window.__QUANT_DATA__ = {
           "9": 0.94,
           "10": -0.11,
           "11": -0.94,
-          "12": -0.02
+          "12": -0.38
         }
       ],
       "robust_pos": [
@@ -2137,16 +2147,6 @@ window.__QUANT_DATA__ = {
           "ex_p_val": 0.0529
         },
         {
-          "sector": "運輸・物流",
-          "month": 12,
-          "n_years": 6,
-          "excess_pct": 1.21,
-          "ex_win_rate_pct": 83.3,
-          "ex_first_pct": 0.48,
-          "ex_second_pct": 2.69,
-          "ex_p_val": 0.3571
-        },
-        {
           "sector": "鉄鋼・非鉄",
           "month": 2,
           "n_years": 5,
@@ -2155,6 +2155,16 @@ window.__QUANT_DATA__ = {
           "ex_first_pct": 4.05,
           "ex_second_pct": 12.97,
           "ex_p_val": 0.1472
+        },
+        {
+          "sector": "エネルギー資源",
+          "month": 3,
+          "n_years": 5,
+          "excess_pct": 6.5,
+          "ex_win_rate_pct": 80.0,
+          "ex_first_pct": 4.48,
+          "ex_second_pct": 9.54,
+          "ex_p_val": 0.1107
         }
       ],
       "robust_ex_neg": [
@@ -2209,6 +2219,26 @@ window.__QUANT_DATA__ = {
           "ex_p_val": 0.1171
         },
         {
+          "sector": "医薬品",
+          "month": 12,
+          "n_years": 6,
+          "excess_pct": -2.25,
+          "ex_win_rate_pct": 16.7,
+          "ex_first_pct": -2.35,
+          "ex_second_pct": -2.06,
+          "ex_p_val": 0.0714
+        },
+        {
+          "sector": "不動産",
+          "month": 12,
+          "n_years": 6,
+          "excess_pct": -1.28,
+          "ex_win_rate_pct": 16.7,
+          "ex_first_pct": -2.61,
+          "ex_second_pct": 1.39,
+          "ex_p_val": 0.3143
+        },
+        {
           "sector": "不動産",
           "month": 5,
           "n_years": 5,
@@ -2217,26 +2247,6 @@ window.__QUANT_DATA__ = {
           "ex_first_pct": -3.86,
           "ex_second_pct": -8.67,
           "ex_p_val": 0.0941
-        },
-        {
-          "sector": "建設・資材",
-          "month": 5,
-          "n_years": 5,
-          "excess_pct": -2.62,
-          "ex_win_rate_pct": 20.0,
-          "ex_first_pct": -1.96,
-          "ex_second_pct": -3.6,
-          "ex_p_val": 0.0354
-        },
-        {
-          "sector": "エネルギー資源",
-          "month": 6,
-          "n_years": 5,
-          "excess_pct": -2.52,
-          "ex_win_rate_pct": 20.0,
-          "ex_first_pct": -1.41,
-          "ex_second_pct": -4.19,
-          "ex_p_val": 0.2801
         }
       ],
       "overview": [
@@ -2246,10 +2256,10 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 17.03,
-          "Vol(%)": 12.7,
+          "CAGR(%)": 16.99,
+          "Vol(%)": 12.71,
           "Sharpe": 1.34,
-          "Sortino": 1.98,
+          "Sortino": 1.97,
           "MaxDD(%)": -10.09,
           "WinRate(%)": 68.9,
           "N": 61,
@@ -2262,11 +2272,11 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 17.59,
-          "Vol(%)": 19.61,
-          "Sharpe": 0.9,
+          "CAGR(%)": 17.99,
+          "Vol(%)": 19.56,
+          "Sharpe": 0.92,
           "Sortino": 1.73,
-          "MaxDD(%)": -15.09,
+          "MaxDD(%)": -13.59,
           "WinRate(%)": 59.0,
           "N": 61,
           "Beta_TOPIX": 1.35,
@@ -2278,12 +2288,12 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 0.77,
-          "Vol(%)": 10.1,
+          "CAGR(%)": 0.78,
+          "Vol(%)": 10.11,
           "Sharpe": 0.08,
           "Sortino": 0.12,
           "MaxDD(%)": -15.97,
-          "WinRate(%)": 54.1,
+          "WinRate(%)": 55.7,
           "N": 61,
           "Beta_TOPIX": 0.34,
           "Corr_TOPIX": 0.42
@@ -2294,14 +2304,14 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 31.43,
-          "Vol(%)": 14.62,
-          "Sharpe": 2.15,
-          "Sortino": 4.11,
+          "CAGR(%)": 30.79,
+          "Vol(%)": 14.8,
+          "Sharpe": 2.08,
+          "Sortino": 3.94,
           "MaxDD(%)": -8.62,
           "WinRate(%)": 72.1,
           "N": 61,
-          "Beta_TOPIX": 0.82,
+          "Beta_TOPIX": 0.83,
           "Corr_TOPIX": 0.71
         },
         {
@@ -2310,15 +2320,15 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 14.22,
-          "Vol(%)": 10.66,
-          "Sharpe": 1.33,
-          "Sortino": 2.45,
+          "CAGR(%)": 13.71,
+          "Vol(%)": 10.64,
+          "Sharpe": 1.29,
+          "Sortino": 2.36,
           "MaxDD(%)": -8.57,
           "WinRate(%)": 68.9,
           "N": 61,
-          "Beta_TOPIX": 0.38,
-          "Corr_TOPIX": 0.45
+          "Beta_TOPIX": 0.39,
+          "Corr_TOPIX": 0.46
         },
         {
           "ticker": "1618",
@@ -2326,15 +2336,15 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 27.1,
-          "Vol(%)": 22.84,
-          "Sharpe": 1.19,
-          "Sortino": 1.77,
-          "MaxDD(%)": -23.67,
+          "CAGR(%)": 26.49,
+          "Vol(%)": 22.98,
+          "Sharpe": 1.15,
+          "Sortino": 1.74,
+          "MaxDD(%)": -25.5,
           "WinRate(%)": 67.2,
           "N": 61,
-          "Beta_TOPIX": 0.64,
-          "Corr_TOPIX": 0.35
+          "Beta_TOPIX": 0.65,
+          "Corr_TOPIX": 0.36
         },
         {
           "ticker": "1619",
@@ -2342,7 +2352,7 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 18.38,
+          "CAGR(%)": 18.35,
           "Vol(%)": 14.95,
           "Sharpe": 1.23,
           "Sortino": 1.55,
@@ -2358,14 +2368,14 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 8.72,
-          "Vol(%)": 13.44,
+          "CAGR(%)": 8.78,
+          "Vol(%)": 13.45,
           "Sharpe": 0.65,
-          "Sortino": 1.25,
+          "Sortino": 1.26,
           "MaxDD(%)": -16.06,
           "WinRate(%)": 59.0,
           "N": 61,
-          "Beta_TOPIX": 0.87,
+          "Beta_TOPIX": 0.86,
           "Corr_TOPIX": 0.82
         },
         {
@@ -2374,15 +2384,15 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 11.78,
-          "Vol(%)": 14.68,
-          "Sharpe": 0.8,
-          "Sortino": 1.36,
+          "CAGR(%)": 10.69,
+          "Vol(%)": 14.93,
+          "Sharpe": 0.72,
+          "Sortino": 1.24,
           "MaxDD(%)": -18.02,
           "WinRate(%)": 60.7,
           "N": 61,
-          "Beta_TOPIX": 0.37,
-          "Corr_TOPIX": 0.32
+          "Beta_TOPIX": 0.39,
+          "Corr_TOPIX": 0.33
         },
         {
           "ticker": "1622",
@@ -2390,14 +2400,14 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 12.41,
-          "Vol(%)": 21.73,
-          "Sharpe": 0.57,
-          "Sortino": 1.04,
+          "CAGR(%)": 11.52,
+          "Vol(%)": 21.81,
+          "Sharpe": 0.53,
+          "Sortino": 0.98,
           "MaxDD(%)": -26.55,
-          "WinRate(%)": 62.3,
+          "WinRate(%)": 60.7,
           "N": 61,
-          "Beta_TOPIX": 1.21,
+          "Beta_TOPIX": 1.22,
           "Corr_TOPIX": 0.71
         },
         {
@@ -2406,15 +2416,15 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 25.91,
-          "Vol(%)": 30.07,
-          "Sharpe": 0.86,
-          "Sortino": 1.36,
-          "MaxDD(%)": -40.88,
+          "CAGR(%)": 26.61,
+          "Vol(%)": 29.96,
+          "Sharpe": 0.89,
+          "Sortino": 1.38,
+          "MaxDD(%)": -39.17,
           "WinRate(%)": 63.9,
           "N": 61,
-          "Beta_TOPIX": 1.72,
-          "Corr_TOPIX": 0.73
+          "Beta_TOPIX": 1.71,
+          "Corr_TOPIX": 0.72
         },
         {
           "ticker": "1624",
@@ -2422,15 +2432,15 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 15.03,
-          "Vol(%)": 21.81,
-          "Sharpe": 0.69,
-          "Sortino": 1.15,
+          "CAGR(%)": 15.46,
+          "Vol(%)": 21.84,
+          "Sharpe": 0.71,
+          "Sortino": 1.19,
           "MaxDD(%)": -26.24,
           "WinRate(%)": 62.3,
           "N": 61,
-          "Beta_TOPIX": 1.49,
-          "Corr_TOPIX": 0.87
+          "Beta_TOPIX": 1.48,
+          "Corr_TOPIX": 0.86
         },
         {
           "ticker": "1625",
@@ -2438,14 +2448,14 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 13.03,
-          "Vol(%)": 23.66,
-          "Sharpe": 0.55,
-          "Sortino": 0.92,
+          "CAGR(%)": 13.72,
+          "Vol(%)": 23.53,
+          "Sharpe": 0.58,
+          "Sortino": 0.96,
           "MaxDD(%)": -24.01,
           "WinRate(%)": 57.4,
           "N": 61,
-          "Beta_TOPIX": 1.54,
+          "Beta_TOPIX": 1.53,
           "Corr_TOPIX": 0.83
         },
         {
@@ -2454,14 +2464,14 @@ window.__QUANT_DATA__ = {
           "category": "内需・グロース",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 11.48,
-          "Vol(%)": 13.83,
-          "Sharpe": 0.83,
-          "Sortino": 1.84,
+          "CAGR(%)": 11.68,
+          "Vol(%)": 13.84,
+          "Sharpe": 0.84,
+          "Sortino": 1.87,
           "MaxDD(%)": -16.95,
           "WinRate(%)": 57.4,
           "N": 61,
-          "Beta_TOPIX": 0.64,
+          "Beta_TOPIX": 0.63,
           "Corr_TOPIX": 0.58
         },
         {
@@ -2470,7 +2480,7 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 19.43,
+          "CAGR(%)": 19.48,
           "Vol(%)": 17.36,
           "Sharpe": 1.12,
           "Sortino": 2.43,
@@ -2486,15 +2496,15 @@ window.__QUANT_DATA__ = {
           "category": "内需・物流",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 13.55,
-          "Vol(%)": 9.95,
-          "Sharpe": 1.36,
-          "Sortino": 2.94,
+          "CAGR(%)": 13.07,
+          "Vol(%)": 9.92,
+          "Sharpe": 1.32,
+          "Sortino": 2.84,
           "MaxDD(%)": -8.69,
           "WinRate(%)": 59.0,
           "N": 61,
-          "Beta_TOPIX": 0.33,
-          "Corr_TOPIX": 0.43
+          "Beta_TOPIX": 0.34,
+          "Corr_TOPIX": 0.44
         },
         {
           "ticker": "1629",
@@ -2502,14 +2512,14 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 28.06,
-          "Vol(%)": 19.05,
-          "Sharpe": 1.47,
-          "Sortino": 3.19,
+          "CAGR(%)": 27.33,
+          "Vol(%)": 19.22,
+          "Sharpe": 1.42,
+          "Sortino": 3.08,
           "MaxDD(%)": -20.53,
           "WinRate(%)": 60.7,
           "N": 61,
-          "Beta_TOPIX": 1.01,
+          "Beta_TOPIX": 1.02,
           "Corr_TOPIX": 0.68
         },
         {
@@ -2518,14 +2528,14 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 14.68,
-          "Vol(%)": 11.4,
-          "Sharpe": 1.29,
-          "Sortino": 2.02,
+          "CAGR(%)": 13.94,
+          "Vol(%)": 11.72,
+          "Sharpe": 1.19,
+          "Sortino": 1.77,
           "MaxDD(%)": -9.33,
           "WinRate(%)": 62.3,
           "N": 61,
-          "Beta_TOPIX": 0.42,
+          "Beta_TOPIX": 0.43,
           "Corr_TOPIX": 0.46
         },
         {
@@ -2534,15 +2544,15 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 38.62,
-          "Vol(%)": 20.8,
-          "Sharpe": 1.86,
-          "Sortino": 2.62,
-          "MaxDD(%)": -19.64,
+          "CAGR(%)": 38.18,
+          "Vol(%)": 20.95,
+          "Sharpe": 1.82,
+          "Sortino": 2.55,
+          "MaxDD(%)": -20.94,
           "WinRate(%)": 73.8,
           "N": 61,
-          "Beta_TOPIX": 0.81,
-          "Corr_TOPIX": 0.49
+          "Beta_TOPIX": 0.82,
+          "Corr_TOPIX": 0.5
         },
         {
           "ticker": "1632",
@@ -2550,14 +2560,14 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 27.85,
-          "Vol(%)": 15.49,
-          "Sharpe": 1.8,
-          "Sortino": 2.96,
+          "CAGR(%)": 27.59,
+          "Vol(%)": 15.61,
+          "Sharpe": 1.77,
+          "Sortino": 2.84,
           "MaxDD(%)": -12.86,
           "WinRate(%)": 67.2,
           "N": 61,
-          "Beta_TOPIX": 0.65,
+          "Beta_TOPIX": 0.66,
           "Corr_TOPIX": 0.54
         },
         {
@@ -2566,50 +2576,50 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2021-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 15.4,
-          "Vol(%)": 18.95,
-          "Sharpe": 0.81,
-          "Sortino": 1.15,
+          "CAGR(%)": 14.89,
+          "Vol(%)": 18.92,
+          "Sharpe": 0.79,
+          "Sortino": 1.11,
           "MaxDD(%)": -25.26,
           "WinRate(%)": 65.6,
           "N": 61,
-          "Beta_TOPIX": 0.78,
-          "Corr_TOPIX": 0.52
+          "Beta_TOPIX": 0.79,
+          "Corr_TOPIX": 0.53
         }
       ],
       "sell_in_may": [
         {
-          "ticker": "1633",
-          "sector": "不動産",
-          "category": "内需・金利/建設",
-          "winter_avg_m(%)": 2.16,
-          "summer_avg_m(%)": 0.5,
-          "diff_w_minus_s(%)": 1.67,
-          "winter_sharpe": 1.15,
-          "summer_sharpe": 0.43,
-          "p_val": 0.2345
-        },
-        {
           "ticker": "1623",
           "sector": "鉄鋼・非鉄",
           "category": "資源・素材",
-          "winter_avg_m(%)": 3.04,
+          "winter_avg_m(%)": 3.13,
           "summer_avg_m(%)": 1.52,
-          "diff_w_minus_s(%)": 1.52,
-          "winter_sharpe": 1.11,
+          "diff_w_minus_s(%)": 1.61,
+          "winter_sharpe": 1.15,
           "summer_sharpe": 0.67,
-          "p_val": 0.4976
+          "p_val": 0.4712
+        },
+        {
+          "ticker": "1633",
+          "sector": "不動産",
+          "category": "内需・金利/建設",
+          "winter_avg_m(%)": 2.09,
+          "summer_avg_m(%)": 0.5,
+          "diff_w_minus_s(%)": 1.59,
+          "winter_sharpe": 1.11,
+          "summer_sharpe": 0.43,
+          "p_val": 0.2559
         },
         {
           "ticker": "1629",
           "sector": "商社・卸売",
           "category": "資源・素材",
-          "winter_avg_m(%)": 2.97,
+          "winter_avg_m(%)": 2.88,
           "summer_avg_m(%)": 1.46,
-          "diff_w_minus_s(%)": 1.51,
-          "winter_sharpe": 1.76,
+          "diff_w_minus_s(%)": 1.42,
+          "winter_sharpe": 1.68,
           "summer_sharpe": 0.99,
-          "p_val": 0.2854
+          "p_val": 0.3197
         },
         {
           "ticker": "1619",
@@ -2620,296 +2630,296 @@ window.__QUANT_DATA__ = {
           "diff_w_minus_s(%)": 1.03,
           "winter_sharpe": 1.36,
           "summer_sharpe": 1.04,
-          "p_val": 0.3522
+          "p_val": 0.3537
         },
         {
           "ticker": "1624",
           "sector": "機械",
           "category": "外需・製造",
-          "winter_avg_m(%)": 1.73,
+          "winter_avg_m(%)": 1.79,
           "summer_avg_m(%)": 1.0,
-          "diff_w_minus_s(%)": 0.73,
-          "winter_sharpe": 0.83,
+          "diff_w_minus_s(%)": 0.79,
+          "winter_sharpe": 0.85,
           "summer_sharpe": 0.66,
-          "p_val": 0.654
-        },
-        {
-          "ticker": "1622",
-          "sector": "自動車・輸送機",
-          "category": "外需・製造",
-          "winter_avg_m(%)": 1.33,
-          "summer_avg_m(%)": 1.01,
-          "diff_w_minus_s(%)": 0.32,
-          "winter_sharpe": 0.69,
-          "summer_sharpe": 0.58,
-          "p_val": 0.8418
+          "p_val": 0.6271
         },
         {
           "ticker": "1620",
           "sector": "素材・化学",
           "category": "資源・素材",
-          "winter_avg_m(%)": 0.86,
+          "winter_avg_m(%)": 0.87,
           "summer_avg_m(%)": 0.68,
-          "diff_w_minus_s(%)": 0.18,
-          "winter_sharpe": 0.67,
+          "diff_w_minus_s(%)": 0.19,
+          "winter_sharpe": 0.68,
           "summer_sharpe": 0.72,
-          "p_val": 0.8537
+          "p_val": 0.8475
         },
         {
-          "ticker": "1631",
-          "sector": "銀行",
-          "category": "金融",
-          "winter_avg_m(%)": 3.02,
-          "summer_avg_m(%)": 2.85,
-          "diff_w_minus_s(%)": 0.18,
-          "winter_sharpe": 1.59,
-          "summer_sharpe": 1.81,
-          "p_val": 0.9094
-        },
-        {
-          "ticker": "1632",
-          "sector": "金融(除く銀行)",
-          "category": "金融",
-          "winter_avg_m(%)": 2.24,
-          "summer_avg_m(%)": 2.08,
-          "diff_w_minus_s(%)": 0.16,
-          "winter_sharpe": 1.64,
-          "summer_sharpe": 1.7,
-          "p_val": 0.8904
+          "ticker": "1622",
+          "sector": "自動車・輸送機",
+          "category": "外需・製造",
+          "winter_avg_m(%)": 1.2,
+          "summer_avg_m(%)": 1.01,
+          "diff_w_minus_s(%)": 0.19,
+          "winter_sharpe": 0.62,
+          "summer_sharpe": 0.58,
+          "p_val": 0.9048
         },
         {
           "ticker": "1627",
           "sector": "電力・ガス",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.68,
+          "winter_avg_m(%)": 1.69,
           "summer_avg_m(%)": 1.54,
-          "diff_w_minus_s(%)": 0.14,
-          "winter_sharpe": 1.13,
+          "diff_w_minus_s(%)": 0.15,
+          "winter_sharpe": 1.14,
           "summer_sharpe": 1.08,
-          "p_val": 0.9112
+          "p_val": 0.9072
+        },
+        {
+          "ticker": "1632",
+          "sector": "金融(除く銀行)",
+          "category": "金融",
+          "winter_avg_m(%)": 2.21,
+          "summer_avg_m(%)": 2.08,
+          "diff_w_minus_s(%)": 0.13,
+          "winter_sharpe": 1.59,
+          "summer_sharpe": 1.7,
+          "p_val": 0.9122
+        },
+        {
+          "ticker": "1631",
+          "sector": "銀行",
+          "category": "金融",
+          "winter_avg_m(%)": 2.98,
+          "summer_avg_m(%)": 2.85,
+          "diff_w_minus_s(%)": 0.13,
+          "winter_sharpe": 1.54,
+          "summer_sharpe": 1.81,
+          "p_val": 0.9346
         },
         {
           "ticker": "1621",
           "sector": "医薬品",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.02,
+          "winter_avg_m(%)": 0.86,
           "summer_avg_m(%)": 1.02,
-          "diff_w_minus_s(%)": 0.0,
-          "winter_sharpe": 0.74,
+          "diff_w_minus_s(%)": -0.15,
+          "winter_sharpe": 0.61,
           "summer_sharpe": 0.95,
-          "p_val": 0.9983
-        },
-        {
-          "ticker": "1617",
-          "sector": "食品",
-          "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.08,
-          "summer_avg_m(%)": 1.24,
-          "diff_w_minus_s(%)": -0.17,
-          "winter_sharpe": 1.02,
-          "summer_sharpe": 1.82,
-          "p_val": 0.835
+          "p_val": 0.89
         },
         {
           "ticker": "1306",
           "sector": "TOPIX",
           "category": "ベンチマーク",
-          "winter_avg_m(%)": 1.29,
+          "winter_avg_m(%)": 1.28,
           "summer_avg_m(%)": 1.49,
           "diff_w_minus_s(%)": -0.2,
           "winter_sharpe": 1.08,
           "summer_sharpe": 1.61,
-          "p_val": 0.8337
+          "p_val": 0.8293
+        },
+        {
+          "ticker": "1617",
+          "sector": "食品",
+          "category": "ディフェンシブ",
+          "winter_avg_m(%)": 1.0,
+          "summer_avg_m(%)": 1.24,
+          "diff_w_minus_s(%)": -0.24,
+          "winter_sharpe": 0.95,
+          "summer_sharpe": 1.82,
+          "p_val": 0.7609
         },
         {
           "ticker": "1630",
           "sector": "小売",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.0,
+          "winter_avg_m(%)": 0.9,
           "summer_avg_m(%)": 1.41,
-          "diff_w_minus_s(%)": -0.4,
-          "winter_sharpe": 0.86,
+          "diff_w_minus_s(%)": -0.5,
+          "winter_sharpe": 0.75,
           "summer_sharpe": 2.06,
-          "p_val": 0.6359
+          "p_val": 0.5628
         },
         {
           "ticker": "1628",
           "sector": "運輸・物流",
           "category": "内需・物流",
-          "winter_avg_m(%)": 0.86,
+          "winter_avg_m(%)": 0.79,
           "summer_avg_m(%)": 1.35,
-          "diff_w_minus_s(%)": -0.49,
-          "winter_sharpe": 1.02,
+          "diff_w_minus_s(%)": -0.56,
+          "winter_sharpe": 0.94,
           "summer_sharpe": 1.65,
-          "p_val": 0.5093
+          "p_val": 0.4493
         },
         {
           "ticker": "1618",
           "sector": "エネルギー資源",
           "category": "資源・素材",
-          "winter_avg_m(%)": 1.94,
+          "winter_avg_m(%)": 1.86,
           "summer_avg_m(%)": 2.54,
-          "diff_w_minus_s(%)": -0.6,
-          "winter_sharpe": 0.95,
+          "diff_w_minus_s(%)": -0.67,
+          "winter_sharpe": 0.9,
           "summer_sharpe": 1.43,
-          "p_val": 0.7263
+          "p_val": 0.6955
         },
         {
           "ticker": "1625",
           "sector": "電機・精密",
           "category": "外需・製造",
-          "winter_avg_m(%)": 0.8,
+          "winter_avg_m(%)": 0.89,
           "summer_avg_m(%)": 1.72,
-          "diff_w_minus_s(%)": -0.92,
-          "winter_sharpe": 0.39,
+          "diff_w_minus_s(%)": -0.83,
+          "winter_sharpe": 0.44,
           "summer_sharpe": 0.89,
-          "p_val": 0.6016
+          "p_val": 0.6381
         },
         {
           "ticker": "1626",
           "sector": "情報通信・サービス",
           "category": "内需・グロース",
-          "winter_avg_m(%)": -0.08,
+          "winter_avg_m(%)": -0.05,
           "summer_avg_m(%)": 2.08,
-          "diff_w_minus_s(%)": -2.16,
-          "winter_sharpe": -0.07,
+          "diff_w_minus_s(%)": -2.13,
+          "winter_sharpe": -0.04,
           "summer_sharpe": 1.81,
-          "p_val": 0.0336
+          "p_val": 0.0364
         }
       ],
       "turn_of_month": [
         {
-          "sector": "機械",
-          "TOM_daily_bps": 16.84,
-          "Other_daily_bps": 2.68,
-          "Diff_bps": 14.15,
-          "p_val": 0.235
+          "sector": "鉄鋼・非鉄",
+          "TOM_daily_bps": 24.1,
+          "Other_daily_bps": 6.84,
+          "Diff_bps": 17.26,
+          "p_val": 0.2355
         },
         {
-          "sector": "鉄鋼・非鉄",
-          "TOM_daily_bps": 20.82,
-          "Other_daily_bps": 7.44,
-          "Diff_bps": 13.38,
-          "p_val": 0.3599
+          "sector": "機械",
+          "TOM_daily_bps": 18.2,
+          "Other_daily_bps": 2.54,
+          "Diff_bps": 15.66,
+          "p_val": 0.1877
         },
         {
           "sector": "電機・精密",
-          "TOM_daily_bps": 9.74,
-          "Other_daily_bps": 4.86,
-          "Diff_bps": 4.88,
-          "p_val": 0.6993
+          "TOM_daily_bps": 11.46,
+          "Other_daily_bps": 4.54,
+          "Diff_bps": 6.93,
+          "p_val": 0.5831
         },
         {
           "sector": "素材・化学",
-          "TOM_daily_bps": 4.63,
-          "Other_daily_bps": 3.4,
-          "Diff_bps": 1.23,
-          "p_val": 0.8847
+          "TOM_daily_bps": 5.82,
+          "Other_daily_bps": 3.1,
+          "Diff_bps": 2.72,
+          "p_val": 0.7464
         },
         {
           "sector": "建設・資材",
-          "TOM_daily_bps": 5.32,
-          "Other_daily_bps": 7.51,
-          "Diff_bps": -2.2,
-          "p_val": 0.7957
+          "TOM_daily_bps": 5.99,
+          "Other_daily_bps": 7.38,
+          "Diff_bps": -1.39,
+          "p_val": 0.8696
         },
         {
           "sector": "日経225",
-          "TOM_daily_bps": 3.45,
-          "Other_daily_bps": 8.21,
-          "Diff_bps": -4.76,
-          "p_val": 0.6409
+          "TOM_daily_bps": 5.11,
+          "Other_daily_bps": 7.88,
+          "Diff_bps": -2.77,
+          "p_val": 0.7857
         },
         {
           "sector": "TOPIX",
-          "TOM_daily_bps": 3.02,
-          "Other_daily_bps": 8.0,
-          "Diff_bps": -4.98,
-          "p_val": 0.5747
-        },
-        {
-          "sector": "電力・ガス",
-          "TOM_daily_bps": 2.57,
-          "Other_daily_bps": 10.38,
-          "Diff_bps": -7.8,
-          "p_val": 0.4697
-        },
-        {
-          "sector": "自動車・輸送機",
-          "TOM_daily_bps": -0.33,
-          "Other_daily_bps": 7.56,
-          "Diff_bps": -7.9,
-          "p_val": 0.5314
-        },
-        {
-          "sector": "情報通信・サービス",
-          "TOM_daily_bps": -2.34,
-          "Other_daily_bps": 6.55,
-          "Diff_bps": -8.88,
-          "p_val": 0.2896
+          "TOM_daily_bps": 4.2,
+          "Other_daily_bps": 7.64,
+          "Diff_bps": -3.44,
+          "p_val": 0.6969
         },
         {
           "sector": "銀行",
-          "TOM_daily_bps": 7.64,
-          "Other_daily_bps": 16.88,
-          "Diff_bps": -9.24,
-          "p_val": 0.4976
+          "TOM_daily_bps": 9.49,
+          "Other_daily_bps": 16.21,
+          "Diff_bps": -6.72,
+          "p_val": 0.6204
+        },
+        {
+          "sector": "情報通信・サービス",
+          "TOM_daily_bps": -0.9,
+          "Other_daily_bps": 6.26,
+          "Diff_bps": -7.16,
+          "p_val": 0.3898
+        },
+        {
+          "sector": "電力・ガス",
+          "TOM_daily_bps": 2.8,
+          "Other_daily_bps": 10.43,
+          "Diff_bps": -7.63,
+          "p_val": 0.4792
         },
         {
           "sector": "商社・卸売",
-          "TOM_daily_bps": 4.19,
-          "Other_daily_bps": 13.5,
-          "Diff_bps": -9.3,
-          "p_val": 0.4252
+          "TOM_daily_bps": 4.49,
+          "Other_daily_bps": 13.06,
+          "Diff_bps": -8.57,
+          "p_val": 0.4628
         },
         {
           "sector": "食品",
-          "TOM_daily_bps": -1.59,
-          "Other_daily_bps": 7.71,
-          "Diff_bps": -9.31,
-          "p_val": 0.1765
+          "TOM_daily_bps": -1.54,
+          "Other_daily_bps": 7.59,
+          "Diff_bps": -9.13,
+          "p_val": 0.1846
         },
         {
-          "sector": "運輸・物流",
-          "TOM_daily_bps": -2.32,
-          "Other_daily_bps": 7.55,
-          "Diff_bps": -9.87,
-          "p_val": 0.2171
-        },
-        {
-          "sector": "小売",
-          "TOM_daily_bps": -2.25,
-          "Other_daily_bps": 8.25,
-          "Diff_bps": -10.5,
-          "p_val": 0.1758
-        },
-        {
-          "sector": "不動産",
-          "TOM_daily_bps": -1.57,
-          "Other_daily_bps": 9.38,
-          "Diff_bps": -10.96,
-          "p_val": 0.3601
+          "sector": "自動車・輸送機",
+          "TOM_daily_bps": -2.29,
+          "Other_daily_bps": 7.66,
+          "Diff_bps": -9.95,
+          "p_val": 0.4308
         },
         {
           "sector": "金融(除く銀行)",
-          "TOM_daily_bps": 1.53,
-          "Other_daily_bps": 14.34,
-          "Diff_bps": -12.81,
-          "p_val": 0.3008
+          "TOM_daily_bps": 3.59,
+          "Other_daily_bps": 13.63,
+          "Diff_bps": -10.05,
+          "p_val": 0.4162
+        },
+        {
+          "sector": "小売",
+          "TOM_daily_bps": -2.35,
+          "Other_daily_bps": 7.98,
+          "Diff_bps": -10.33,
+          "p_val": 0.182
+        },
+        {
+          "sector": "運輸・物流",
+          "TOM_daily_bps": -3.07,
+          "Other_daily_bps": 7.72,
+          "Diff_bps": -10.79,
+          "p_val": 0.1781
+        },
+        {
+          "sector": "不動産",
+          "TOM_daily_bps": -2.08,
+          "Other_daily_bps": 9.52,
+          "Diff_bps": -11.6,
+          "p_val": 0.3323
         },
         {
           "sector": "医薬品",
-          "TOM_daily_bps": -5.33,
-          "Other_daily_bps": 8.23,
-          "Diff_bps": -13.56,
-          "p_val": 0.1292
+          "TOM_daily_bps": -5.7,
+          "Other_daily_bps": 7.93,
+          "Diff_bps": -13.62,
+          "p_val": 0.1262
         },
         {
           "sector": "エネルギー資源",
-          "TOM_daily_bps": -0.62,
-          "Other_daily_bps": 14.97,
-          "Diff_bps": -15.59,
-          "p_val": 0.2286
+          "TOM_daily_bps": -0.0,
+          "Other_daily_bps": 14.43,
+          "Diff_bps": -14.43,
+          "p_val": 0.2652
         }
       ],
       "day_of_week": [
@@ -2922,24 +2932,24 @@ window.__QUANT_DATA__ = {
         },
         {
           "day": "火曜",
-          "mean_bps": 19.56,
-          "win_rate(%)": 57.4,
+          "mean_bps": 19.21,
+          "win_rate(%)": 57.0,
           "n_days": 251,
-          "p_val": 0.0085
+          "p_val": 0.0099
         },
         {
           "day": "水曜",
-          "mean_bps": 9.04,
+          "mean_bps": 8.86,
           "win_rate(%)": 51.0,
           "n_days": 253,
-          "p_val": 0.227
+          "p_val": 0.2373
         },
         {
           "day": "木曜",
-          "mean_bps": 11.39,
-          "win_rate(%)": 56.2,
-          "n_days": 256,
-          "p_val": 0.1257
+          "mean_bps": 12.02,
+          "win_rate(%)": 56.4,
+          "n_days": 257,
+          "p_val": 0.1061
         },
         {
           "day": "金曜",
@@ -3052,7 +3062,7 @@ window.__QUANT_DATA__ = {
       "key": "3y",
       "label": "直近3年",
       "start": "2023-12-31",
-      "end": "2026-12-14",
+      "end": "2026-12-17",
       "fdr_sig_count": 0,
       "total_pairs": 204,
       "topix_monthly": {
@@ -3067,7 +3077,7 @@ window.__QUANT_DATA__ = {
         "9": 0.23,
         "10": 1.57,
         "11": -0.36,
-        "12": 0.81
+        "12": 0.77
       },
       "monthly_matrix": [
         {
@@ -3083,7 +3093,7 @@ window.__QUANT_DATA__ = {
           "9": 0.94,
           "10": 3.18,
           "11": -1.79,
-          "12": -0.99
+          "12": -1.57
         },
         {
           "sector": "不動産",
@@ -3098,7 +3108,7 @@ window.__QUANT_DATA__ = {
           "9": -2.11,
           "10": 0.71,
           "11": 3.05,
-          "12": 1.57
+          "12": 0.99
         },
         {
           "sector": "医薬品",
@@ -3113,7 +3123,7 @@ window.__QUANT_DATA__ = {
           "9": -3.59,
           "10": 4.6,
           "11": 4.23,
-          "12": -1.35
+          "12": -2.56
         },
         {
           "sector": "商社・卸売",
@@ -3128,7 +3138,7 @@ window.__QUANT_DATA__ = {
           "9": 2.07,
           "10": 1.05,
           "11": -0.1,
-          "12": 1.65
+          "12": 0.95
         },
         {
           "sector": "小売",
@@ -3143,7 +3153,7 @@ window.__QUANT_DATA__ = {
           "9": -0.51,
           "10": 3.34,
           "11": 5.41,
-          "12": -0.74
+          "12": -1.53
         },
         {
           "sector": "建設・資材",
@@ -3158,7 +3168,7 @@ window.__QUANT_DATA__ = {
           "9": 1.45,
           "10": -0.77,
           "11": 3.84,
-          "12": 1.25
+          "12": 1.23
         },
         {
           "sector": "情報通信・サービス",
@@ -3173,7 +3183,7 @@ window.__QUANT_DATA__ = {
           "9": -0.28,
           "10": 2.63,
           "11": -2.69,
-          "12": 1.12
+          "12": 1.36
         },
         {
           "sector": "機械",
@@ -3188,7 +3198,7 @@ window.__QUANT_DATA__ = {
           "9": 1.7,
           "10": 1.25,
           "11": -4.12,
-          "12": 1.62
+          "12": 2.1
         },
         {
           "sector": "素材・化学",
@@ -3203,7 +3213,7 @@ window.__QUANT_DATA__ = {
           "9": 1.01,
           "10": -1.22,
           "11": -0.83,
-          "12": 1.47
+          "12": 1.54
         },
         {
           "sector": "自動車・輸送機",
@@ -3218,7 +3228,7 @@ window.__QUANT_DATA__ = {
           "9": -2.99,
           "10": 4.38,
           "11": 0.39,
-          "12": 3.7
+          "12": 2.7
         },
         {
           "sector": "運輸・物流",
@@ -3233,7 +3243,7 @@ window.__QUANT_DATA__ = {
           "9": 0.31,
           "10": 0.62,
           "11": 0.45,
-          "12": 2.06
+          "12": 1.51
         },
         {
           "sector": "金融(除く銀行)",
@@ -3248,7 +3258,7 @@ window.__QUANT_DATA__ = {
           "9": -1.13,
           "10": -0.05,
           "11": 3.81,
-          "12": 0.25
+          "12": 0.01
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -3263,7 +3273,7 @@ window.__QUANT_DATA__ = {
           "9": 1.54,
           "10": 0.36,
           "11": -6.18,
-          "12": 0.1
+          "12": 0.79
         },
         {
           "sector": "銀行",
@@ -3278,7 +3288,7 @@ window.__QUANT_DATA__ = {
           "9": 1.29,
           "10": -1.19,
           "11": 5.65,
-          "12": -1.32
+          "12": -1.7
         },
         {
           "sector": "電力・ガス",
@@ -3293,7 +3303,7 @@ window.__QUANT_DATA__ = {
           "9": -1.34,
           "10": 2.69,
           "11": 2.4,
-          "12": -1.85
+          "12": -1.8
         },
         {
           "sector": "電機・精密",
@@ -3308,7 +3318,7 @@ window.__QUANT_DATA__ = {
           "9": 2.03,
           "10": 3.73,
           "11": -3.0,
-          "12": 0.42
+          "12": 1.16
         },
         {
           "sector": "食品",
@@ -3323,7 +3333,7 @@ window.__QUANT_DATA__ = {
           "9": 0.11,
           "10": 2.08,
           "11": -1.26,
-          "12": -0.1
+          "12": -0.69
         }
       ],
       "monthly_excess_matrix": [
@@ -3340,7 +3350,7 @@ window.__QUANT_DATA__ = {
           "9": 0.71,
           "10": 1.61,
           "11": -1.43,
-          "12": -1.8
+          "12": -2.33
         },
         {
           "sector": "不動産",
@@ -3355,7 +3365,7 @@ window.__QUANT_DATA__ = {
           "9": -2.35,
           "10": -0.86,
           "11": 3.41,
-          "12": 0.76
+          "12": 0.22
         },
         {
           "sector": "医薬品",
@@ -3370,7 +3380,7 @@ window.__QUANT_DATA__ = {
           "9": -3.82,
           "10": 3.03,
           "11": 4.59,
-          "12": -2.15
+          "12": -3.32
         },
         {
           "sector": "商社・卸売",
@@ -3385,7 +3395,7 @@ window.__QUANT_DATA__ = {
           "9": 1.84,
           "10": -0.52,
           "11": 0.26,
-          "12": 0.84
+          "12": 0.18
         },
         {
           "sector": "小売",
@@ -3400,7 +3410,7 @@ window.__QUANT_DATA__ = {
           "9": -0.74,
           "10": 1.77,
           "11": 5.77,
-          "12": -1.54
+          "12": -2.3
         },
         {
           "sector": "建設・資材",
@@ -3415,7 +3425,7 @@ window.__QUANT_DATA__ = {
           "9": 1.21,
           "10": -2.34,
           "11": 4.2,
-          "12": 0.45
+          "12": 0.47
         },
         {
           "sector": "情報通信・サービス",
@@ -3430,7 +3440,7 @@ window.__QUANT_DATA__ = {
           "9": -0.51,
           "10": 1.06,
           "11": -2.33,
-          "12": 0.32
+          "12": 0.6
         },
         {
           "sector": "機械",
@@ -3445,7 +3455,7 @@ window.__QUANT_DATA__ = {
           "9": 1.47,
           "10": -0.32,
           "11": -3.76,
-          "12": 0.81
+          "12": 1.33
         },
         {
           "sector": "素材・化学",
@@ -3460,7 +3470,7 @@ window.__QUANT_DATA__ = {
           "9": 0.78,
           "10": -2.79,
           "11": -0.47,
-          "12": 0.67
+          "12": 0.77
         },
         {
           "sector": "自動車・輸送機",
@@ -3475,7 +3485,7 @@ window.__QUANT_DATA__ = {
           "9": -3.22,
           "10": 2.81,
           "11": 0.75,
-          "12": 2.89
+          "12": 1.93
         },
         {
           "sector": "運輸・物流",
@@ -3490,7 +3500,7 @@ window.__QUANT_DATA__ = {
           "9": 0.08,
           "10": -0.95,
           "11": 0.81,
-          "12": 1.25
+          "12": 0.75
         },
         {
           "sector": "金融(除く銀行)",
@@ -3505,7 +3515,7 @@ window.__QUANT_DATA__ = {
           "9": -1.36,
           "10": -1.62,
           "11": 4.17,
-          "12": -0.56
+          "12": -0.76
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -3520,7 +3530,7 @@ window.__QUANT_DATA__ = {
           "9": 1.3,
           "10": -1.21,
           "11": -5.82,
-          "12": -0.71
+          "12": 0.02
         },
         {
           "sector": "銀行",
@@ -3535,7 +3545,7 @@ window.__QUANT_DATA__ = {
           "9": 1.06,
           "10": -2.76,
           "11": 6.01,
-          "12": -2.13
+          "12": -2.46
         },
         {
           "sector": "電力・ガス",
@@ -3550,7 +3560,7 @@ window.__QUANT_DATA__ = {
           "9": -1.57,
           "10": 1.12,
           "11": 2.77,
-          "12": -2.66
+          "12": -2.56
         },
         {
           "sector": "電機・精密",
@@ -3565,7 +3575,7 @@ window.__QUANT_DATA__ = {
           "9": 1.79,
           "10": 2.16,
           "11": -2.64,
-          "12": -0.39
+          "12": 0.4
         },
         {
           "sector": "食品",
@@ -3580,7 +3590,7 @@ window.__QUANT_DATA__ = {
           "9": -0.12,
           "10": 0.51,
           "11": -0.89,
-          "12": -0.91
+          "12": -1.45
         }
       ],
       "robust_pos": [
@@ -3836,9 +3846,9 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 19.21,
-          "Vol(%)": 13.17,
-          "Sharpe": 1.46,
+          "CAGR(%)": 19.14,
+          "Vol(%)": 13.19,
+          "Sharpe": 1.45,
           "Sortino": 2.03,
           "MaxDD(%)": -10.09,
           "WinRate(%)": 67.6,
@@ -3852,14 +3862,14 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 22.29,
-          "Vol(%)": 21.78,
-          "Sharpe": 1.02,
+          "CAGR(%)": 22.98,
+          "Vol(%)": 21.69,
+          "Sharpe": 1.06,
           "Sortino": 1.94,
-          "MaxDD(%)": -15.09,
+          "MaxDD(%)": -13.59,
           "WinRate(%)": 59.5,
           "N": 37,
-          "Beta_TOPIX": 1.41,
+          "Beta_TOPIX": 1.4,
           "Corr_TOPIX": 0.85
         },
         {
@@ -3868,12 +3878,12 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 1.84,
-          "Vol(%)": 10.07,
-          "Sharpe": 0.18,
+          "CAGR(%)": 1.87,
+          "Vol(%)": 10.08,
+          "Sharpe": 0.19,
           "Sortino": 0.26,
           "MaxDD(%)": -15.97,
-          "WinRate(%)": 54.1,
+          "WinRate(%)": 56.8,
           "N": 37,
           "Beta_TOPIX": 0.24,
           "Corr_TOPIX": 0.31
@@ -3884,14 +3894,14 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 24.92,
-          "Vol(%)": 14.54,
-          "Sharpe": 1.71,
-          "Sortino": 3.1,
+          "CAGR(%)": 23.91,
+          "Vol(%)": 14.81,
+          "Sharpe": 1.61,
+          "Sortino": 2.9,
           "MaxDD(%)": -8.62,
           "WinRate(%)": 67.6,
           "N": 37,
-          "Beta_TOPIX": 0.86,
+          "Beta_TOPIX": 0.87,
           "Corr_TOPIX": 0.78
         },
         {
@@ -3900,15 +3910,15 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 12.03,
-          "Vol(%)": 11.79,
-          "Sharpe": 1.02,
-          "Sortino": 1.92,
+          "CAGR(%)": 11.19,
+          "Vol(%)": 11.74,
+          "Sharpe": 0.95,
+          "Sortino": 1.79,
           "MaxDD(%)": -8.57,
           "WinRate(%)": 70.3,
           "N": 37,
-          "Beta_TOPIX": 0.49,
-          "Corr_TOPIX": 0.55
+          "Beta_TOPIX": 0.5,
+          "Corr_TOPIX": 0.56
         },
         {
           "ticker": "1618",
@@ -3916,14 +3926,14 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 21.4,
-          "Vol(%)": 24.89,
-          "Sharpe": 0.86,
-          "Sortino": 1.29,
-          "MaxDD(%)": -23.67,
+          "CAGR(%)": 20.45,
+          "Vol(%)": 25.1,
+          "Sharpe": 0.81,
+          "Sortino": 1.24,
+          "MaxDD(%)": -25.5,
           "WinRate(%)": 64.9,
           "N": 37,
-          "Beta_TOPIX": 0.56,
+          "Beta_TOPIX": 0.58,
           "Corr_TOPIX": 0.3
         },
         {
@@ -3932,7 +3942,7 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 20.13,
+          "CAGR(%)": 20.1,
           "Vol(%)": 17.69,
           "Sharpe": 1.14,
           "Sortino": 1.38,
@@ -3948,15 +3958,15 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 11.42,
+          "CAGR(%)": 11.51,
           "Vol(%)": 14.49,
           "Sharpe": 0.79,
-          "Sortino": 1.44,
+          "Sortino": 1.45,
           "MaxDD(%)": -16.06,
           "WinRate(%)": 56.8,
           "N": 37,
           "Beta_TOPIX": 0.86,
-          "Corr_TOPIX": 0.79
+          "Corr_TOPIX": 0.78
         },
         {
           "ticker": "1621",
@@ -3964,15 +3974,15 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 11.99,
-          "Vol(%)": 16.37,
-          "Sharpe": 0.73,
-          "Sortino": 1.34,
+          "CAGR(%)": 10.19,
+          "Vol(%)": 16.75,
+          "Sharpe": 0.61,
+          "Sortino": 1.14,
           "MaxDD(%)": -18.02,
           "WinRate(%)": 54.1,
           "N": 37,
-          "Beta_TOPIX": 0.36,
-          "Corr_TOPIX": 0.29
+          "Beta_TOPIX": 0.39,
+          "Corr_TOPIX": 0.3
         },
         {
           "ticker": "1622",
@@ -3980,15 +3990,15 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 9.19,
-          "Vol(%)": 23.34,
-          "Sharpe": 0.39,
-          "Sortino": 0.81,
+          "CAGR(%)": 7.77,
+          "Vol(%)": 23.47,
+          "Sharpe": 0.33,
+          "Sortino": 0.7,
           "MaxDD(%)": -26.55,
-          "WinRate(%)": 56.8,
+          "WinRate(%)": 54.1,
           "N": 37,
-          "Beta_TOPIX": 1.17,
-          "Corr_TOPIX": 0.66
+          "Beta_TOPIX": 1.2,
+          "Corr_TOPIX": 0.67
         },
         {
           "ticker": "1623",
@@ -3996,14 +4006,14 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 23.29,
-          "Vol(%)": 36.06,
-          "Sharpe": 0.65,
-          "Sortino": 1.03,
-          "MaxDD(%)": -40.88,
+          "CAGR(%)": 24.44,
+          "Vol(%)": 35.92,
+          "Sharpe": 0.68,
+          "Sortino": 1.07,
+          "MaxDD(%)": -39.17,
           "WinRate(%)": 59.5,
           "N": 37,
-          "Beta_TOPIX": 2.17,
+          "Beta_TOPIX": 2.15,
           "Corr_TOPIX": 0.79
         },
         {
@@ -4012,15 +4022,15 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 17.07,
-          "Vol(%)": 23.67,
-          "Sharpe": 0.72,
-          "Sortino": 1.13,
+          "CAGR(%)": 17.78,
+          "Vol(%)": 23.71,
+          "Sharpe": 0.75,
+          "Sortino": 1.17,
           "MaxDD(%)": -26.24,
           "WinRate(%)": 59.5,
           "N": 37,
-          "Beta_TOPIX": 1.5,
-          "Corr_TOPIX": 0.83
+          "Beta_TOPIX": 1.48,
+          "Corr_TOPIX": 0.82
         },
         {
           "ticker": "1625",
@@ -4028,14 +4038,14 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 19.77,
-          "Vol(%)": 23.45,
-          "Sharpe": 0.84,
-          "Sortino": 1.49,
-          "MaxDD(%)": -20.32,
+          "CAGR(%)": 20.97,
+          "Vol(%)": 23.21,
+          "Sharpe": 0.9,
+          "Sortino": 1.56,
+          "MaxDD(%)": -17.82,
           "WinRate(%)": 62.2,
           "N": 37,
-          "Beta_TOPIX": 1.42,
+          "Beta_TOPIX": 1.4,
           "Corr_TOPIX": 0.8
         },
         {
@@ -4044,14 +4054,14 @@ window.__QUANT_DATA__ = {
           "category": "内需・グロース",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 16.36,
+          "CAGR(%)": 16.72,
           "Vol(%)": 14.48,
-          "Sharpe": 1.13,
-          "Sortino": 2.63,
+          "Sharpe": 1.15,
+          "Sortino": 2.69,
           "MaxDD(%)": -16.95,
           "WinRate(%)": 62.2,
           "N": 37,
-          "Beta_TOPIX": 0.5,
+          "Beta_TOPIX": 0.49,
           "Corr_TOPIX": 0.45
         },
         {
@@ -4060,14 +4070,14 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 16.99,
-          "Vol(%)": 20.1,
+          "CAGR(%)": 17.07,
+          "Vol(%)": 20.09,
           "Sharpe": 0.85,
-          "Sortino": 2.31,
+          "Sortino": 2.3,
           "MaxDD(%)": -24.14,
           "WinRate(%)": 56.8,
           "N": 37,
-          "Beta_TOPIX": 0.62,
+          "Beta_TOPIX": 0.61,
           "Corr_TOPIX": 0.4
         },
         {
@@ -4076,15 +4086,15 @@ window.__QUANT_DATA__ = {
           "category": "内需・物流",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 11.67,
-          "Vol(%)": 9.91,
-          "Sharpe": 1.18,
-          "Sortino": 2.7,
+          "CAGR(%)": 10.9,
+          "Vol(%)": 9.86,
+          "Sharpe": 1.11,
+          "Sortino": 2.52,
           "MaxDD(%)": -8.69,
           "WinRate(%)": 56.8,
           "N": 37,
-          "Beta_TOPIX": 0.19,
-          "Corr_TOPIX": 0.26
+          "Beta_TOPIX": 0.2,
+          "Corr_TOPIX": 0.27
         },
         {
           "ticker": "1629",
@@ -4092,14 +4102,14 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 23.21,
-          "Vol(%)": 19.51,
-          "Sharpe": 1.19,
-          "Sortino": 2.37,
+          "CAGR(%)": 22.05,
+          "Vol(%)": 19.77,
+          "Sharpe": 1.12,
+          "Sortino": 2.22,
           "MaxDD(%)": -20.53,
           "WinRate(%)": 54.1,
           "N": 37,
-          "Beta_TOPIX": 0.93,
+          "Beta_TOPIX": 0.95,
           "Corr_TOPIX": 0.63
         },
         {
@@ -4108,14 +4118,14 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 15.37,
-          "Vol(%)": 13.33,
-          "Sharpe": 1.15,
-          "Sortino": 1.91,
+          "CAGR(%)": 14.13,
+          "Vol(%)": 13.79,
+          "Sharpe": 1.02,
+          "Sortino": 1.62,
           "MaxDD(%)": -9.33,
           "WinRate(%)": 56.8,
           "N": 37,
-          "Beta_TOPIX": 0.46,
+          "Beta_TOPIX": 0.48,
           "Corr_TOPIX": 0.46
         },
         {
@@ -4124,14 +4134,14 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 36.64,
-          "Vol(%)": 23.4,
-          "Sharpe": 1.57,
-          "Sortino": 2.39,
-          "MaxDD(%)": -19.64,
+          "CAGR(%)": 35.92,
+          "Vol(%)": 23.63,
+          "Sharpe": 1.52,
+          "Sortino": 2.31,
+          "MaxDD(%)": -20.94,
           "WinRate(%)": 70.3,
           "N": 37,
-          "Beta_TOPIX": 1.23,
+          "Beta_TOPIX": 1.24,
           "Corr_TOPIX": 0.69
         },
         {
@@ -4140,10 +4150,10 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 30.07,
-          "Vol(%)": 16.81,
-          "Sharpe": 1.79,
-          "Sortino": 3.07,
+          "CAGR(%)": 29.64,
+          "Vol(%)": 17.0,
+          "Sharpe": 1.74,
+          "Sortino": 2.9,
           "MaxDD(%)": -12.86,
           "WinRate(%)": 64.9,
           "N": 37,
@@ -4156,15 +4166,15 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2023-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 16.41,
-          "Vol(%)": 22.59,
-          "Sharpe": 0.73,
-          "Sortino": 1.13,
+          "CAGR(%)": 15.55,
+          "Vol(%)": 22.56,
+          "Sharpe": 0.69,
+          "Sortino": 1.07,
           "MaxDD(%)": -25.26,
           "WinRate(%)": 62.2,
           "N": 37,
-          "Beta_TOPIX": 0.94,
-          "Corr_TOPIX": 0.55
+          "Beta_TOPIX": 0.95,
+          "Corr_TOPIX": 0.56
         }
       ],
       "sell_in_may": [
@@ -4172,334 +4182,334 @@ window.__QUANT_DATA__ = {
           "ticker": "1633",
           "sector": "不動産",
           "category": "内需・金利/建設",
-          "winter_avg_m(%)": 3.07,
+          "winter_avg_m(%)": 2.95,
           "summer_avg_m(%)": -0.21,
-          "diff_w_minus_s(%)": 3.29,
-          "winter_sharpe": 1.38,
+          "diff_w_minus_s(%)": 3.17,
+          "winter_sharpe": 1.33,
           "summer_sharpe": -0.16,
-          "p_val": 0.1239
+          "p_val": 0.1383
         },
         {
           "ticker": "1619",
           "sector": "建設・資材",
           "category": "内需・金利/建設",
-          "winter_avg_m(%)": 2.64,
+          "winter_avg_m(%)": 2.63,
           "summer_avg_m(%)": 0.64,
           "diff_w_minus_s(%)": 1.99,
           "winter_sharpe": 1.51,
           "summer_sharpe": 0.59,
-          "p_val": 0.2363
+          "p_val": 0.2375
         },
         {
           "ticker": "1629",
           "sector": "商社・卸売",
           "category": "資源・素材",
-          "winter_avg_m(%)": 2.64,
+          "winter_avg_m(%)": 2.49,
           "summer_avg_m(%)": 1.13,
-          "diff_w_minus_s(%)": 1.5,
-          "winter_sharpe": 1.42,
+          "diff_w_minus_s(%)": 1.36,
+          "winter_sharpe": 1.31,
           "summer_sharpe": 0.83,
-          "p_val": 0.4214
+          "p_val": 0.4745
         },
         {
           "ticker": "1622",
           "sector": "自動車・輸送機",
           "category": "外需・製造",
-          "winter_avg_m(%)": 1.68,
+          "winter_avg_m(%)": 1.47,
           "summer_avg_m(%)": 0.19,
-          "diff_w_minus_s(%)": 1.49,
-          "winter_sharpe": 0.74,
+          "diff_w_minus_s(%)": 1.28,
+          "winter_sharpe": 0.64,
           "summer_sharpe": 0.12,
-          "p_val": 0.5049
-        },
-        {
-          "ticker": "1632",
-          "sector": "金融(除く銀行)",
-          "category": "金融",
-          "winter_avg_m(%)": 2.72,
-          "summer_avg_m(%)": 1.92,
-          "diff_w_minus_s(%)": 0.8,
-          "winter_sharpe": 1.82,
-          "summer_sharpe": 1.44,
-          "p_val": 0.6206
+          "p_val": 0.5692
         },
         {
           "ticker": "1623",
           "sector": "鉄鋼・非鉄",
           "category": "資源・素材",
-          "winter_avg_m(%)": 2.64,
+          "winter_avg_m(%)": 2.78,
           "summer_avg_m(%)": 1.88,
-          "diff_w_minus_s(%)": 0.76,
-          "winter_sharpe": 0.78,
+          "diff_w_minus_s(%)": 0.9,
+          "winter_sharpe": 0.83,
           "summer_sharpe": 0.7,
-          "p_val": 0.827
+          "p_val": 0.7939
         },
         {
           "ticker": "1624",
           "sector": "機械",
           "category": "外需・製造",
-          "winter_avg_m(%)": 1.92,
+          "winter_avg_m(%)": 2.02,
           "summer_avg_m(%)": 1.16,
-          "diff_w_minus_s(%)": 0.76,
-          "winter_sharpe": 0.81,
+          "diff_w_minus_s(%)": 0.86,
+          "winter_sharpe": 0.85,
           "summer_sharpe": 0.76,
-          "p_val": 0.7382
+          "p_val": 0.7053
+        },
+        {
+          "ticker": "1632",
+          "sector": "金融(除く銀行)",
+          "category": "金融",
+          "winter_avg_m(%)": 2.67,
+          "summer_avg_m(%)": 1.92,
+          "diff_w_minus_s(%)": 0.75,
+          "winter_sharpe": 1.75,
+          "summer_sharpe": 1.44,
+          "p_val": 0.6463
         },
         {
           "ticker": "1627",
           "sector": "電力・ガス",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.54,
+          "winter_avg_m(%)": 1.56,
           "summer_avg_m(%)": 1.4,
-          "diff_w_minus_s(%)": 0.14,
+          "diff_w_minus_s(%)": 0.15,
           "winter_sharpe": 0.84,
           "summer_sharpe": 0.91,
-          "p_val": 0.9411
+          "p_val": 0.9367
         },
         {
           "ticker": "1631",
           "sector": "銀行",
           "category": "金融",
-          "winter_avg_m(%)": 2.91,
+          "winter_avg_m(%)": 2.83,
           "summer_avg_m(%)": 2.8,
-          "diff_w_minus_s(%)": 0.11,
-          "winter_sharpe": 1.36,
+          "diff_w_minus_s(%)": 0.03,
+          "winter_sharpe": 1.3,
           "summer_sharpe": 1.56,
-          "p_val": 0.9624
-        },
-        {
-          "ticker": "1621",
-          "sector": "医薬品",
-          "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.0,
-          "summer_avg_m(%)": 1.12,
-          "diff_w_minus_s(%)": -0.12,
-          "winter_sharpe": 0.63,
-          "summer_sharpe": 1.0,
-          "p_val": 0.9385
+          "p_val": 0.9903
         },
         {
           "ticker": "1620",
           "sector": "素材・化学",
           "category": "資源・素材",
-          "winter_avg_m(%)": 0.92,
+          "winter_avg_m(%)": 0.94,
           "summer_avg_m(%)": 1.06,
-          "diff_w_minus_s(%)": -0.13,
-          "winter_sharpe": 0.64,
+          "diff_w_minus_s(%)": -0.12,
+          "winter_sharpe": 0.65,
           "summer_sharpe": 1.11,
-          "p_val": 0.9228
+          "p_val": 0.9302
         },
         {
           "ticker": "1306",
           "sector": "TOPIX",
           "category": "ベンチマーク",
-          "winter_avg_m(%)": 1.39,
+          "winter_avg_m(%)": 1.38,
           "summer_avg_m(%)": 1.71,
-          "diff_w_minus_s(%)": -0.32,
-          "winter_sharpe": 1.05,
+          "diff_w_minus_s(%)": -0.33,
+          "winter_sharpe": 1.04,
           "summer_sharpe": 2.06,
-          "p_val": 0.7989
+          "p_val": 0.7936
         },
         {
-          "ticker": "1630",
-          "sector": "小売",
+          "ticker": "1621",
+          "sector": "医薬品",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.08,
-          "summer_avg_m(%)": 1.47,
-          "diff_w_minus_s(%)": -0.39,
-          "winter_sharpe": 0.77,
-          "summer_sharpe": 2.04,
-          "p_val": 0.7601
+          "winter_avg_m(%)": 0.74,
+          "summer_avg_m(%)": 1.12,
+          "diff_w_minus_s(%)": -0.38,
+          "winter_sharpe": 0.45,
+          "summer_sharpe": 1.0,
+          "p_val": 0.815
         },
         {
           "ticker": "1617",
           "sector": "食品",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 0.79,
+          "winter_avg_m(%)": 0.67,
           "summer_avg_m(%)": 1.23,
-          "diff_w_minus_s(%)": -0.44,
-          "winter_sharpe": 0.66,
+          "diff_w_minus_s(%)": -0.56,
+          "winter_sharpe": 0.56,
           "summer_sharpe": 1.75,
-          "p_val": 0.6965
+          "p_val": 0.616
+        },
+        {
+          "ticker": "1630",
+          "sector": "小売",
+          "category": "ディフェンシブ",
+          "winter_avg_m(%)": 0.91,
+          "summer_avg_m(%)": 1.47,
+          "diff_w_minus_s(%)": -0.56,
+          "winter_sharpe": 0.63,
+          "summer_sharpe": 2.04,
+          "p_val": 0.6727
         },
         {
           "ticker": "1618",
           "sector": "エネルギー資源",
           "category": "資源・素材",
-          "winter_avg_m(%)": 1.56,
+          "winter_avg_m(%)": 1.44,
           "summer_avg_m(%)": 2.22,
-          "diff_w_minus_s(%)": -0.66,
-          "winter_sharpe": 0.63,
+          "diff_w_minus_s(%)": -0.78,
+          "winter_sharpe": 0.57,
           "summer_sharpe": 1.38,
-          "p_val": 0.7826
+          "p_val": 0.7458
         },
         {
           "ticker": "1628",
           "sector": "運輸・物流",
           "category": "内需・物流",
-          "winter_avg_m(%)": 0.57,
+          "winter_avg_m(%)": 0.46,
           "summer_avg_m(%)": 1.38,
-          "diff_w_minus_s(%)": -0.81,
-          "winter_sharpe": 0.67,
+          "diff_w_minus_s(%)": -0.92,
+          "winter_sharpe": 0.55,
           "summer_sharpe": 1.7,
-          "p_val": 0.3989
+          "p_val": 0.3322
         },
         {
           "ticker": "1625",
           "sector": "電機・精密",
           "category": "外需・製造",
-          "winter_avg_m(%)": 0.88,
+          "winter_avg_m(%)": 1.03,
           "summer_avg_m(%)": 2.63,
-          "diff_w_minus_s(%)": -1.76,
-          "winter_sharpe": 0.45,
+          "diff_w_minus_s(%)": -1.6,
+          "winter_sharpe": 0.54,
           "summer_sharpe": 1.33,
-          "p_val": 0.4384
+          "p_val": 0.4763
         },
         {
           "ticker": "1626",
           "sector": "情報通信・サービス",
           "category": "内需・グロース",
-          "winter_avg_m(%)": -0.24,
+          "winter_avg_m(%)": -0.19,
           "summer_avg_m(%)": 3.04,
-          "diff_w_minus_s(%)": -3.28,
-          "winter_sharpe": -0.23,
+          "diff_w_minus_s(%)": -3.23,
+          "winter_sharpe": -0.18,
           "summer_sharpe": 2.56,
-          "p_val": 0.0152
+          "p_val": 0.017
         }
       ],
       "turn_of_month": [
         {
           "sector": "鉄鋼・非鉄",
-          "TOM_daily_bps": 23.44,
-          "Other_daily_bps": 7.26,
-          "Diff_bps": 16.18,
-          "p_val": 0.458
+          "TOM_daily_bps": 25.67,
+          "Other_daily_bps": 6.54,
+          "Diff_bps": 19.14,
+          "p_val": 0.3782
         },
         {
           "sector": "機械",
-          "TOM_daily_bps": 11.49,
-          "Other_daily_bps": 6.22,
-          "Diff_bps": 5.27,
-          "p_val": 0.7574
+          "TOM_daily_bps": 12.39,
+          "Other_daily_bps": 5.88,
+          "Diff_bps": 6.51,
+          "p_val": 0.702
         },
         {
           "sector": "建設・資材",
-          "TOM_daily_bps": 8.13,
-          "Other_daily_bps": 8.23,
-          "Diff_bps": -0.1,
-          "p_val": 0.9933
-        },
-        {
-          "sector": "素材・化学",
-          "TOM_daily_bps": 3.21,
-          "Other_daily_bps": 6.26,
-          "Diff_bps": -3.06,
-          "p_val": 0.7924
-        },
-        {
-          "sector": "電力・ガス",
-          "TOM_daily_bps": 5.37,
-          "Other_daily_bps": 8.58,
-          "Diff_bps": -3.21,
-          "p_val": 0.8279
+          "TOM_daily_bps": 7.57,
+          "Other_daily_bps": 8.24,
+          "Diff_bps": -0.68,
+          "p_val": 0.9542
         },
         {
           "sector": "電機・精密",
-          "TOM_daily_bps": 6.71,
-          "Other_daily_bps": 10.45,
-          "Diff_bps": -3.74,
-          "p_val": 0.8411
+          "TOM_daily_bps": 7.46,
+          "Other_daily_bps": 10.03,
+          "Diff_bps": -2.57,
+          "p_val": 0.8898
         },
         {
-          "sector": "医薬品",
-          "TOM_daily_bps": 0.75,
-          "Other_daily_bps": 7.56,
-          "Diff_bps": -6.81,
-          "p_val": 0.5597
+          "sector": "素材・化学",
+          "TOM_daily_bps": 2.74,
+          "Other_daily_bps": 5.94,
+          "Diff_bps": -3.2,
+          "p_val": 0.7788
         },
         {
-          "sector": "食品",
-          "TOM_daily_bps": -2.41,
-          "Other_daily_bps": 7.45,
-          "Diff_bps": -9.86,
-          "p_val": 0.2796
-        },
-        {
-          "sector": "TOPIX",
-          "TOM_daily_bps": 0.95,
-          "Other_daily_bps": 10.85,
-          "Diff_bps": -9.9,
-          "p_val": 0.431
+          "sector": "電力・ガス",
+          "TOM_daily_bps": 3.96,
+          "Other_daily_bps": 9.02,
+          "Diff_bps": -5.06,
+          "p_val": 0.7309
         },
         {
           "sector": "銀行",
-          "TOM_daily_bps": 6.76,
-          "Other_daily_bps": 17.52,
-          "Diff_bps": -10.75,
-          "p_val": 0.5916
+          "TOM_daily_bps": 9.65,
+          "Other_daily_bps": 16.26,
+          "Diff_bps": -6.61,
+          "p_val": 0.7405
+        },
+        {
+          "sector": "医薬品",
+          "TOM_daily_bps": -0.26,
+          "Other_daily_bps": 6.98,
+          "Diff_bps": -7.24,
+          "p_val": 0.5323
+        },
+        {
+          "sector": "TOPIX",
+          "TOM_daily_bps": 1.05,
+          "Other_daily_bps": 10.45,
+          "Diff_bps": -9.4,
+          "p_val": 0.4512
         },
         {
           "sector": "日経225",
-          "TOM_daily_bps": 1.24,
-          "Other_daily_bps": 12.18,
-          "Diff_bps": -10.95,
-          "p_val": 0.4623
+          "TOM_daily_bps": 1.99,
+          "Other_daily_bps": 11.79,
+          "Diff_bps": -9.81,
+          "p_val": 0.5066
         },
         {
-          "sector": "運輸・物流",
-          "TOM_daily_bps": -3.28,
-          "Other_daily_bps": 8.16,
-          "Diff_bps": -11.45,
-          "p_val": 0.2902
-        },
-        {
-          "sector": "不動産",
-          "TOM_daily_bps": -2.39,
-          "Other_daily_bps": 12.03,
-          "Diff_bps": -14.42,
-          "p_val": 0.4068
-        },
-        {
-          "sector": "商社・卸売",
-          "TOM_daily_bps": -1.11,
-          "Other_daily_bps": 13.39,
-          "Diff_bps": -14.49,
-          "p_val": 0.374
-        },
-        {
-          "sector": "小売",
-          "TOM_daily_bps": -4.45,
-          "Other_daily_bps": 10.47,
-          "Diff_bps": -14.92,
-          "p_val": 0.1632
-        },
-        {
-          "sector": "情報通信・サービス",
-          "TOM_daily_bps": -4.94,
-          "Other_daily_bps": 11.08,
-          "Diff_bps": -16.02,
-          "p_val": 0.1792
+          "sector": "食品",
+          "TOM_daily_bps": -3.14,
+          "Other_daily_bps": 7.43,
+          "Diff_bps": -10.57,
+          "p_val": 0.2478
         },
         {
           "sector": "金融(除く銀行)",
-          "TOM_daily_bps": 0.35,
-          "Other_daily_bps": 16.87,
-          "Diff_bps": -16.52,
-          "p_val": 0.3638
+          "TOM_daily_bps": 4.16,
+          "Other_daily_bps": 15.54,
+          "Diff_bps": -11.38,
+          "p_val": 0.5301
         },
         {
-          "sector": "自動車・輸送機",
-          "TOM_daily_bps": -12.0,
-          "Other_daily_bps": 10.38,
-          "Diff_bps": -22.39,
-          "p_val": 0.1991
+          "sector": "運輸・物流",
+          "TOM_daily_bps": -5.28,
+          "Other_daily_bps": 8.25,
+          "Diff_bps": -13.53,
+          "p_val": 0.2121
+        },
+        {
+          "sector": "情報通信・サービス",
+          "TOM_daily_bps": -3.84,
+          "Other_daily_bps": 10.47,
+          "Diff_bps": -14.31,
+          "p_val": 0.2257
+        },
+        {
+          "sector": "小売",
+          "TOM_daily_bps": -4.46,
+          "Other_daily_bps": 9.86,
+          "Diff_bps": -14.32,
+          "p_val": 0.1777
+        },
+        {
+          "sector": "商社・卸売",
+          "TOM_daily_bps": -3.48,
+          "Other_daily_bps": 13.43,
+          "Diff_bps": -16.91,
+          "p_val": 0.3003
+        },
+        {
+          "sector": "不動産",
+          "TOM_daily_bps": -4.72,
+          "Other_daily_bps": 12.24,
+          "Diff_bps": -16.95,
+          "p_val": 0.3289
         },
         {
           "sector": "エネルギー資源",
-          "TOM_daily_bps": -6.69,
-          "Other_daily_bps": 15.74,
-          "Diff_bps": -22.43,
-          "p_val": 0.2069
+          "TOM_daily_bps": -7.54,
+          "Other_daily_bps": 14.82,
+          "Diff_bps": -22.36,
+          "p_val": 0.2056
+        },
+        {
+          "sector": "自動車・輸送機",
+          "TOM_daily_bps": -17.72,
+          "Other_daily_bps": 11.32,
+          "Diff_bps": -29.04,
+          "p_val": 0.0977
         }
       ],
       "day_of_week": [
@@ -4512,31 +4522,31 @@ window.__QUANT_DATA__ = {
         },
         {
           "day": "火曜",
-          "mean_bps": 20.94,
-          "win_rate(%)": 54.7,
-          "n_days": 150,
-          "p_val": 0.0456
+          "mean_bps": 20.3,
+          "win_rate(%)": 54.3,
+          "n_days": 151,
+          "p_val": 0.0514
         },
         {
           "day": "水曜",
-          "mean_bps": 13.41,
-          "win_rate(%)": 52.9,
+          "mean_bps": 11.88,
+          "win_rate(%)": 52.3,
           "n_days": 153,
-          "p_val": 0.1909
+          "p_val": 0.2466
         },
         {
           "day": "木曜",
-          "mean_bps": 17.68,
-          "win_rate(%)": 60.5,
+          "mean_bps": 18.96,
+          "win_rate(%)": 61.1,
           "n_days": 157,
-          "p_val": 0.0817
+          "p_val": 0.0633
         },
         {
           "day": "金曜",
-          "mean_bps": -5.77,
-          "win_rate(%)": 56.4,
-          "n_days": 156,
-          "p_val": 0.5873
+          "mean_bps": -6.43,
+          "win_rate(%)": 56.1,
+          "n_days": 155,
+          "p_val": 0.5469
         }
       ],
       "mar_sep_dividend": [
@@ -4642,7 +4652,7 @@ window.__QUANT_DATA__ = {
       "key": "1y",
       "label": "直近1年",
       "start": "2025-12-31",
-      "end": "2026-12-14",
+      "end": "2026-12-17",
       "fdr_sig_count": 0,
       "total_pairs": 204,
       "topix_monthly": {
@@ -4657,7 +4667,7 @@ window.__QUANT_DATA__ = {
         "9": -0.46,
         "10": -3.5,
         "11": -2.04,
-        "12": -0.27
+        "12": -0.36
       },
       "monthly_matrix": [
         {
@@ -4673,7 +4683,7 @@ window.__QUANT_DATA__ = {
           "9": -0.25,
           "10": 4.62,
           "11": -16.1,
-          "12": -0.89
+          "12": -2.04
         },
         {
           "sector": "不動産",
@@ -4688,7 +4698,7 @@ window.__QUANT_DATA__ = {
           "9": -3.38,
           "10": 3.31,
           "11": 0.68,
-          "12": 2.19
+          "12": 1.03
         },
         {
           "sector": "医薬品",
@@ -4703,7 +4713,7 @@ window.__QUANT_DATA__ = {
           "9": -1.4,
           "10": 6.74,
           "11": 8.61,
-          "12": 0.01
+          "12": -2.42
         },
         {
           "sector": "商社・卸売",
@@ -4718,7 +4728,7 @@ window.__QUANT_DATA__ = {
           "9": 1.66,
           "10": 0.44,
           "11": -0.69,
-          "12": 1.4
+          "12": 0.0
         },
         {
           "sector": "小売",
@@ -4733,7 +4743,7 @@ window.__QUANT_DATA__ = {
           "9": -3.88,
           "10": 5.65,
           "11": 6.23,
-          "12": -2.58
+          "12": -4.17
         },
         {
           "sector": "建設・資材",
@@ -4748,7 +4758,7 @@ window.__QUANT_DATA__ = {
           "9": -0.6,
           "10": -5.28,
           "11": 0.4,
-          "12": 1.04
+          "12": 0.99
         },
         {
           "sector": "情報通信・サービス",
@@ -4763,7 +4773,7 @@ window.__QUANT_DATA__ = {
           "9": -0.06,
           "10": -0.26,
           "11": -4.2,
-          "12": -0.22
+          "12": 0.26
         },
         {
           "sector": "機械",
@@ -4778,7 +4788,7 @@ window.__QUANT_DATA__ = {
           "9": -1.11,
           "10": -8.15,
           "11": -7.11,
-          "12": 0.48
+          "12": 1.44
         },
         {
           "sector": "素材・化学",
@@ -4793,7 +4803,7 @@ window.__QUANT_DATA__ = {
           "9": -0.8,
           "10": -0.67,
           "11": -1.27,
-          "12": 1.23
+          "12": 1.36
         },
         {
           "sector": "自動車・輸送機",
@@ -4808,7 +4818,7 @@ window.__QUANT_DATA__ = {
           "9": -5.01,
           "10": 3.25,
           "11": 5.68,
-          "12": 2.14
+          "12": 0.14
         },
         {
           "sector": "運輸・物流",
@@ -4823,7 +4833,7 @@ window.__QUANT_DATA__ = {
           "9": -0.95,
           "10": 3.42,
           "11": 0.13,
-          "12": 2.41
+          "12": 1.32
         },
         {
           "sector": "金融(除く銀行)",
@@ -4838,7 +4848,7 @@ window.__QUANT_DATA__ = {
           "9": 0.53,
           "10": 0.34,
           "11": 2.59,
-          "12": -0.57
+          "12": -1.05
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -4853,7 +4863,7 @@ window.__QUANT_DATA__ = {
           "9": -3.28,
           "10": -17.25,
           "11": -17.08,
-          "12": -0.44
+          "12": 0.94
         },
         {
           "sector": "銀行",
@@ -4868,7 +4878,7 @@ window.__QUANT_DATA__ = {
           "9": 2.81,
           "10": -10.36,
           "11": -3.36,
-          "12": -1.46
+          "12": -2.21
         },
         {
           "sector": "電力・ガス",
@@ -4883,7 +4893,7 @@ window.__QUANT_DATA__ = {
           "9": 0.49,
           "10": -2.71,
           "11": 2.7,
-          "12": -3.11
+          "12": -3.01
         },
         {
           "sector": "電機・精密",
@@ -4898,7 +4908,7 @@ window.__QUANT_DATA__ = {
           "9": 0.81,
           "10": -8.87,
           "11": -1.58,
-          "12": -2.62
+          "12": -1.14
         },
         {
           "sector": "食品",
@@ -4913,7 +4923,7 @@ window.__QUANT_DATA__ = {
           "9": -2.99,
           "10": 4.29,
           "11": -6.49,
-          "12": 0.2
+          "12": -0.97
         }
       ],
       "monthly_excess_matrix": [
@@ -4930,7 +4940,7 @@ window.__QUANT_DATA__ = {
           "9": 0.21,
           "10": 8.11,
           "11": -14.05,
-          "12": -0.61
+          "12": -1.68
         },
         {
           "sector": "不動産",
@@ -4945,7 +4955,7 @@ window.__QUANT_DATA__ = {
           "9": -2.92,
           "10": 6.81,
           "11": 2.72,
-          "12": 2.47
+          "12": 1.39
         },
         {
           "sector": "医薬品",
@@ -4960,7 +4970,7 @@ window.__QUANT_DATA__ = {
           "9": -0.94,
           "10": 10.24,
           "11": 10.65,
-          "12": 0.28
+          "12": -2.06
         },
         {
           "sector": "商社・卸売",
@@ -4975,7 +4985,7 @@ window.__QUANT_DATA__ = {
           "9": 2.12,
           "10": 3.94,
           "11": 1.35,
-          "12": 1.68
+          "12": 0.36
         },
         {
           "sector": "小売",
@@ -4990,7 +5000,7 @@ window.__QUANT_DATA__ = {
           "9": -3.42,
           "10": 9.15,
           "11": 8.28,
-          "12": -2.31
+          "12": -3.81
         },
         {
           "sector": "建設・資材",
@@ -5005,7 +5015,7 @@ window.__QUANT_DATA__ = {
           "9": -0.13,
           "10": -1.78,
           "11": 2.44,
-          "12": 1.32
+          "12": 1.35
         },
         {
           "sector": "情報通信・サービス",
@@ -5020,7 +5030,7 @@ window.__QUANT_DATA__ = {
           "9": 0.4,
           "10": 3.24,
           "11": -2.15,
-          "12": 0.05
+          "12": 0.62
         },
         {
           "sector": "機械",
@@ -5035,7 +5045,7 @@ window.__QUANT_DATA__ = {
           "9": -0.65,
           "10": -4.65,
           "11": -5.07,
-          "12": 0.76
+          "12": 1.8
         },
         {
           "sector": "素材・化学",
@@ -5050,7 +5060,7 @@ window.__QUANT_DATA__ = {
           "9": -0.34,
           "10": 2.83,
           "11": 0.77,
-          "12": 1.51
+          "12": 1.72
         },
         {
           "sector": "自動車・輸送機",
@@ -5065,7 +5075,7 @@ window.__QUANT_DATA__ = {
           "9": -4.55,
           "10": 6.75,
           "11": 7.72,
-          "12": 2.42
+          "12": 0.5
         },
         {
           "sector": "運輸・物流",
@@ -5080,7 +5090,7 @@ window.__QUANT_DATA__ = {
           "9": -0.49,
           "10": 6.92,
           "11": 2.17,
-          "12": 2.69
+          "12": 1.68
         },
         {
           "sector": "金融(除く銀行)",
@@ -5095,7 +5105,7 @@ window.__QUANT_DATA__ = {
           "9": 0.99,
           "10": 3.84,
           "11": 4.63,
-          "12": -0.3
+          "12": -0.69
         },
         {
           "sector": "鉄鋼・非鉄",
@@ -5110,7 +5120,7 @@ window.__QUANT_DATA__ = {
           "9": -2.82,
           "10": -13.75,
           "11": -15.04,
-          "12": -0.16
+          "12": 1.3
         },
         {
           "sector": "銀行",
@@ -5125,7 +5135,7 @@ window.__QUANT_DATA__ = {
           "9": 3.27,
           "10": -6.86,
           "11": -1.32,
-          "12": -1.19
+          "12": -1.85
         },
         {
           "sector": "電力・ガス",
@@ -5140,7 +5150,7 @@ window.__QUANT_DATA__ = {
           "9": 0.95,
           "10": 0.79,
           "11": 4.74,
-          "12": -2.83
+          "12": -2.64
         },
         {
           "sector": "電機・精密",
@@ -5155,7 +5165,7 @@ window.__QUANT_DATA__ = {
           "9": 1.27,
           "10": -5.37,
           "11": 0.46,
-          "12": -2.35
+          "12": -0.78
         },
         {
           "sector": "食品",
@@ -5170,7 +5180,7 @@ window.__QUANT_DATA__ = {
           "9": -2.53,
           "10": 7.79,
           "11": -4.45,
-          "12": 0.47
+          "12": -0.61
         }
       ],
       "robust_pos": [
@@ -5426,10 +5436,10 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 14.18,
-          "Vol(%)": 17.93,
-          "Sharpe": 0.79,
-          "Sortino": 1.07,
+          "CAGR(%)": 13.99,
+          "Vol(%)": 17.96,
+          "Sharpe": 0.78,
+          "Sortino": 1.06,
           "MaxDD(%)": -10.09,
           "WinRate(%)": 61.5,
           "N": 13,
@@ -5442,14 +5452,14 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 18.11,
-          "Vol(%)": 28.68,
-          "Sharpe": 0.63,
-          "Sortino": 1.31,
-          "MaxDD(%)": -15.09,
+          "CAGR(%)": 20.03,
+          "Vol(%)": 28.49,
+          "Sharpe": 0.7,
+          "Sortino": 1.28,
+          "MaxDD(%)": -13.59,
           "WinRate(%)": 61.5,
           "N": 13,
-          "Beta_TOPIX": 1.39,
+          "Beta_TOPIX": 1.38,
           "Corr_TOPIX": 0.87
         },
         {
@@ -5458,14 +5468,14 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": -11.59,
-          "Vol(%)": 11.08,
-          "Sharpe": -1.05,
+          "CAGR(%)": -11.53,
+          "Vol(%)": 11.12,
+          "Sharpe": -1.04,
           "Sortino": -1.51,
           "MaxDD(%)": -15.97,
-          "WinRate(%)": 38.5,
+          "WinRate(%)": 46.2,
           "N": 13,
-          "Beta_TOPIX": 0.3,
+          "Beta_TOPIX": 0.29,
           "Corr_TOPIX": 0.48
         },
         {
@@ -5474,15 +5484,15 @@ window.__QUANT_DATA__ = {
           "category": "ベンチマーク",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 26.26,
-          "Vol(%)": 18.29,
-          "Sharpe": 1.44,
-          "Sortino": 2.12,
+          "CAGR(%)": 23.4,
+          "Vol(%)": 18.94,
+          "Sharpe": 1.24,
+          "Sortino": 1.96,
           "MaxDD(%)": -8.62,
           "WinRate(%)": 69.2,
           "N": 13,
-          "Beta_TOPIX": 0.83,
-          "Corr_TOPIX": 0.81
+          "Beta_TOPIX": 0.85,
+          "Corr_TOPIX": 0.8
         },
         {
           "ticker": "1617",
@@ -5490,15 +5500,15 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 14.23,
-          "Vol(%)": 16.43,
-          "Sharpe": 0.87,
-          "Sortino": 2.23,
+          "CAGR(%)": 11.83,
+          "Vol(%)": 16.35,
+          "Sharpe": 0.72,
+          "Sortino": 1.85,
           "MaxDD(%)": -6.49,
           "WinRate(%)": 69.2,
           "N": 13,
-          "Beta_TOPIX": 0.56,
-          "Corr_TOPIX": 0.61
+          "Beta_TOPIX": 0.58,
+          "Corr_TOPIX": 0.64
         },
         {
           "ticker": "1618",
@@ -5506,15 +5516,15 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 5.75,
-          "Vol(%)": 32.6,
-          "Sharpe": 0.18,
-          "Sortino": 0.3,
-          "MaxDD(%)": -23.67,
+          "CAGR(%)": 3.4,
+          "Vol(%)": 33.01,
+          "Sharpe": 0.1,
+          "Sortino": 0.18,
+          "MaxDD(%)": -25.5,
           "WinRate(%)": 53.8,
           "N": 13,
-          "Beta_TOPIX": 0.18,
-          "Corr_TOPIX": 0.1
+          "Beta_TOPIX": 0.2,
+          "Corr_TOPIX": 0.11
         },
         {
           "ticker": "1619",
@@ -5522,7 +5532,7 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 2.55,
+          "CAGR(%)": 2.46,
           "Vol(%)": 25.47,
           "Sharpe": 0.1,
           "Sortino": 0.13,
@@ -5538,15 +5548,15 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 19.67,
+          "CAGR(%)": 19.94,
           "Vol(%)": 21.36,
-          "Sharpe": 0.92,
-          "Sortino": 1.65,
+          "Sharpe": 0.93,
+          "Sortino": 1.68,
           "MaxDD(%)": -9.34,
           "WinRate(%)": 53.8,
           "N": 13,
-          "Beta_TOPIX": 1.08,
-          "Corr_TOPIX": 0.91
+          "Beta_TOPIX": 1.07,
+          "Corr_TOPIX": 0.9
         },
         {
           "ticker": "1621",
@@ -5554,15 +5564,15 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 19.68,
-          "Vol(%)": 18.93,
-          "Sharpe": 1.04,
-          "Sortino": 2.31,
+          "CAGR(%)": 14.3,
+          "Vol(%)": 20.01,
+          "Sharpe": 0.71,
+          "Sortino": 1.74,
           "MaxDD(%)": -13.48,
           "WinRate(%)": 53.8,
           "N": 13,
-          "Beta_TOPIX": 0.29,
-          "Corr_TOPIX": 0.27
+          "Beta_TOPIX": 0.33,
+          "Corr_TOPIX": 0.3
         },
         {
           "ticker": "1622",
@@ -5570,15 +5580,15 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 8.73,
-          "Vol(%)": 23.61,
-          "Sharpe": 0.37,
-          "Sortino": 0.46,
+          "CAGR(%)": 4.74,
+          "Vol(%)": 23.95,
+          "Sharpe": 0.2,
+          "Sortino": 0.27,
           "MaxDD(%)": -19.86,
-          "WinRate(%)": 69.2,
+          "WinRate(%)": 61.5,
           "N": 13,
-          "Beta_TOPIX": 0.72,
-          "Corr_TOPIX": 0.55
+          "Beta_TOPIX": 0.76,
+          "Corr_TOPIX": 0.57
         },
         {
           "ticker": "1623",
@@ -5586,14 +5596,14 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": -0.42,
-          "Vol(%)": 55.51,
-          "Sharpe": -0.01,
-          "Sortino": -0.02,
-          "MaxDD(%)": -40.88,
+          "CAGR(%)": 2.24,
+          "Vol(%)": 55.28,
+          "Sharpe": 0.04,
+          "Sortino": 0.09,
+          "MaxDD(%)": -39.17,
           "WinRate(%)": 53.8,
           "N": 13,
-          "Beta_TOPIX": 2.6,
+          "Beta_TOPIX": 2.57,
           "Corr_TOPIX": 0.84
         },
         {
@@ -5602,15 +5612,15 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": -1.12,
-          "Vol(%)": 32.95,
-          "Sharpe": -0.03,
-          "Sortino": -0.06,
+          "CAGR(%)": 0.6,
+          "Vol(%)": 33.09,
+          "Sharpe": 0.02,
+          "Sortino": 0.03,
           "MaxDD(%)": -26.24,
           "WinRate(%)": 38.5,
           "N": 13,
-          "Beta_TOPIX": 1.55,
-          "Corr_TOPIX": 0.84
+          "Beta_TOPIX": 1.52,
+          "Corr_TOPIX": 0.83
         },
         {
           "ticker": "1625",
@@ -5618,14 +5628,14 @@ window.__QUANT_DATA__ = {
           "category": "外需・製造",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 13.61,
-          "Vol(%)": 33.54,
-          "Sharpe": 0.41,
-          "Sortino": 0.85,
-          "MaxDD(%)": -20.32,
+          "CAGR(%)": 16.88,
+          "Vol(%)": 33.06,
+          "Sharpe": 0.51,
+          "Sortino": 0.94,
+          "MaxDD(%)": -17.82,
           "WinRate(%)": 61.5,
           "N": 13,
-          "Beta_TOPIX": 1.53,
+          "Beta_TOPIX": 1.5,
           "Corr_TOPIX": 0.82
         },
         {
@@ -5634,15 +5644,15 @@ window.__QUANT_DATA__ = {
           "category": "内需・グロース",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 11.06,
-          "Vol(%)": 19.56,
-          "Sharpe": 0.57,
-          "Sortino": 1.8,
+          "CAGR(%)": 12.03,
+          "Vol(%)": 19.6,
+          "Sharpe": 0.61,
+          "Sortino": 1.96,
           "MaxDD(%)": -10.55,
           "WinRate(%)": 38.5,
           "N": 13,
-          "Beta_TOPIX": 0.41,
-          "Corr_TOPIX": 0.38
+          "Beta_TOPIX": 0.4,
+          "Corr_TOPIX": 0.37
         },
         {
           "ticker": "1627",
@@ -5650,10 +5660,10 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 3.14,
-          "Vol(%)": 18.72,
-          "Sharpe": 0.17,
-          "Sortino": 0.49,
+          "CAGR(%)": 3.34,
+          "Vol(%)": 18.71,
+          "Sharpe": 0.18,
+          "Sortino": 0.5,
           "MaxDD(%)": -13.62,
           "WinRate(%)": 46.2,
           "N": 13,
@@ -5666,15 +5676,15 @@ window.__QUANT_DATA__ = {
           "category": "内需・物流",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 14.58,
-          "Vol(%)": 13.49,
-          "Sharpe": 1.08,
-          "Sortino": 2.39,
+          "CAGR(%)": 12.34,
+          "Vol(%)": 13.41,
+          "Sharpe": 0.92,
+          "Sortino": 2.03,
           "MaxDD(%)": -8.69,
           "WinRate(%)": 53.8,
           "N": 13,
-          "Beta_TOPIX": 0.19,
-          "Corr_TOPIX": 0.26
+          "Beta_TOPIX": 0.21,
+          "Corr_TOPIX": 0.28
         },
         {
           "ticker": "1629",
@@ -5682,15 +5692,15 @@ window.__QUANT_DATA__ = {
           "category": "資源・素材",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 16.94,
-          "Vol(%)": 25.57,
-          "Sharpe": 0.66,
-          "Sortino": 1.3,
+          "CAGR(%)": 13.84,
+          "Vol(%)": 26.12,
+          "Sharpe": 0.53,
+          "Sortino": 1.1,
           "MaxDD(%)": -20.53,
           "WinRate(%)": 53.8,
           "N": 13,
-          "Beta_TOPIX": 0.74,
-          "Corr_TOPIX": 0.52
+          "Beta_TOPIX": 0.77,
+          "Corr_TOPIX": 0.53
         },
         {
           "ticker": "1630",
@@ -5698,14 +5708,14 @@ window.__QUANT_DATA__ = {
           "category": "ディフェンシブ",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 5.48,
-          "Vol(%)": 16.65,
-          "Sharpe": 0.33,
-          "Sortino": 0.77,
+          "CAGR(%)": 2.28,
+          "Vol(%)": 17.6,
+          "Sharpe": 0.13,
+          "Sortino": 0.28,
           "MaxDD(%)": -9.33,
           "WinRate(%)": 46.2,
           "N": 13,
-          "Beta_TOPIX": 0.41,
+          "Beta_TOPIX": 0.44,
           "Corr_TOPIX": 0.45
         },
         {
@@ -5714,15 +5724,15 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 27.64,
-          "Vol(%)": 27.48,
-          "Sharpe": 1.01,
-          "Sortino": 2.13,
-          "MaxDD(%)": -19.64,
+          "CAGR(%)": 25.74,
+          "Vol(%)": 28.04,
+          "Sharpe": 0.92,
+          "Sortino": 2.01,
+          "MaxDD(%)": -20.94,
           "WinRate(%)": 69.2,
           "N": 13,
-          "Beta_TOPIX": 1.27,
-          "Corr_TOPIX": 0.83
+          "Beta_TOPIX": 1.29,
+          "Corr_TOPIX": 0.82
         },
         {
           "ticker": "1632",
@@ -5730,14 +5740,14 @@ window.__QUANT_DATA__ = {
           "category": "金融",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 30.13,
-          "Vol(%)": 17.18,
-          "Sharpe": 1.75,
-          "Sortino": 2.68,
-          "MaxDD(%)": -7.03,
+          "CAGR(%)": 28.89,
+          "Vol(%)": 17.72,
+          "Sharpe": 1.63,
+          "Sortino": 2.23,
+          "MaxDD(%)": -7.99,
           "WinRate(%)": 76.9,
           "N": 13,
-          "Beta_TOPIX": 0.56,
+          "Beta_TOPIX": 0.57,
           "Corr_TOPIX": 0.58
         },
         {
@@ -5746,15 +5756,15 @@ window.__QUANT_DATA__ = {
           "category": "内需・金利/建設",
           "start": "2025-12-31",
           "end": "2026-12-31",
-          "CAGR(%)": 0.67,
-          "Vol(%)": 27.89,
-          "Sharpe": 0.02,
-          "Sortino": 0.03,
+          "CAGR(%)": -1.43,
+          "Vol(%)": 27.71,
+          "Sharpe": -0.05,
+          "Sortino": -0.07,
           "MaxDD(%)": -25.26,
           "WinRate(%)": 61.5,
           "N": 13,
-          "Beta_TOPIX": 0.97,
-          "Corr_TOPIX": 0.63
+          "Beta_TOPIX": 0.99,
+          "Corr_TOPIX": 0.64
         }
       ],
       "sell_in_may": [
@@ -5762,364 +5772,364 @@ window.__QUANT_DATA__ = {
           "ticker": "1623",
           "sector": "鉄鋼・非鉄",
           "category": "資源・素材",
-          "winter_avg_m(%)": 5.38,
+          "winter_avg_m(%)": 5.77,
           "summer_avg_m(%)": -3.91,
-          "diff_w_minus_s(%)": 9.28,
-          "winter_sharpe": 0.97,
+          "diff_w_minus_s(%)": 9.68,
+          "winter_sharpe": 1.06,
           "summer_sharpe": -1.23,
-          "p_val": 0.3017
+          "p_val": 0.2789
         },
         {
           "ticker": "1624",
           "sector": "機械",
           "category": "外需・製造",
-          "winter_avg_m(%)": 2.85,
+          "winter_avg_m(%)": 3.13,
           "summer_avg_m(%)": -2.63,
-          "diff_w_minus_s(%)": 5.49,
-          "winter_sharpe": 0.8,
+          "diff_w_minus_s(%)": 5.76,
+          "winter_sharpe": 0.87,
           "summer_sharpe": -2.59,
-          "p_val": 0.3004
+          "p_val": 0.2786
         },
         {
           "ticker": "1619",
           "sector": "建設・資材",
           "category": "内需・金利/建設",
-          "winter_avg_m(%)": 2.41,
+          "winter_avg_m(%)": 2.4,
           "summer_avg_m(%)": -1.82,
-          "diff_w_minus_s(%)": 4.24,
-          "winter_sharpe": 0.9,
+          "diff_w_minus_s(%)": 4.22,
+          "winter_sharpe": 0.89,
           "summer_sharpe": -1.68,
-          "p_val": 0.3013
+          "p_val": 0.3028
         },
         {
           "ticker": "1633",
           "sector": "不動産",
           "category": "内需・金利/建設",
-          "winter_avg_m(%)": 2.13,
+          "winter_avg_m(%)": 1.8,
           "summer_avg_m(%)": -1.73,
-          "diff_w_minus_s(%)": 3.86,
-          "winter_sharpe": 0.71,
+          "diff_w_minus_s(%)": 3.53,
+          "winter_sharpe": 0.6,
           "summer_sharpe": -1.52,
-          "p_val": 0.3913
-        },
-        {
-          "ticker": "1629",
-          "sector": "商社・卸売",
-          "category": "資源・素材",
-          "winter_avg_m(%)": 2.36,
-          "summer_avg_m(%)": 0.61,
-          "diff_w_minus_s(%)": 1.75,
-          "winter_sharpe": 0.92,
-          "summer_sharpe": 0.36,
-          "p_val": 0.6799
+          "p_val": 0.431
         },
         {
           "ticker": "1620",
           "sector": "素材・化学",
           "category": "資源・素材",
-          "winter_avg_m(%)": 2.41,
+          "winter_avg_m(%)": 2.45,
           "summer_avg_m(%)": 0.82,
-          "diff_w_minus_s(%)": 1.59,
-          "winter_sharpe": 1.13,
+          "diff_w_minus_s(%)": 1.62,
+          "winter_sharpe": 1.15,
           "summer_sharpe": 0.58,
-          "p_val": 0.6536
+          "p_val": 0.6464
         },
         {
-          "ticker": "1621",
-          "sector": "医薬品",
-          "category": "ディフェンシブ",
-          "winter_avg_m(%)": 1.79,
-          "summer_avg_m(%)": 1.47,
-          "diff_w_minus_s(%)": 0.31,
-          "winter_sharpe": 0.89,
-          "summer_sharpe": 1.38,
-          "p_val": 0.9198
-        },
-        {
-          "ticker": "1627",
-          "sector": "電力・ガス",
-          "category": "ディフェンシブ",
-          "winter_avg_m(%)": 0.38,
-          "summer_avg_m(%)": 0.39,
-          "diff_w_minus_s(%)": -0.01,
-          "winter_sharpe": 0.19,
-          "summer_sharpe": 0.38,
-          "p_val": 0.9965
+          "ticker": "1629",
+          "sector": "商社・卸売",
+          "category": "資源・素材",
+          "winter_avg_m(%)": 1.96,
+          "summer_avg_m(%)": 0.61,
+          "diff_w_minus_s(%)": 1.35,
+          "winter_sharpe": 0.74,
+          "summer_sharpe": 0.36,
+          "p_val": 0.7555
         },
         {
           "ticker": "1625",
           "sector": "電機・精密",
           "category": "外需・製造",
-          "winter_avg_m(%)": 1.46,
+          "winter_avg_m(%)": 1.88,
           "summer_avg_m(%)": 1.53,
-          "diff_w_minus_s(%)": -0.07,
-          "winter_sharpe": 0.49,
+          "diff_w_minus_s(%)": 0.36,
+          "winter_sharpe": 0.65,
           "summer_sharpe": 0.53,
-          "p_val": 0.9905
+          "p_val": 0.9501
+        },
+        {
+          "ticker": "1627",
+          "sector": "電力・ガス",
+          "category": "ディフェンシブ",
+          "winter_avg_m(%)": 0.41,
+          "summer_avg_m(%)": 0.39,
+          "diff_w_minus_s(%)": 0.02,
+          "winter_sharpe": 0.21,
+          "summer_sharpe": 0.38,
+          "p_val": 0.996
         },
         {
           "ticker": "1306",
           "sector": "TOPIX",
           "category": "ベンチマーク",
-          "winter_avg_m(%)": 1.2,
+          "winter_avg_m(%)": 1.17,
           "summer_avg_m(%)": 1.28,
-          "diff_w_minus_s(%)": -0.08,
-          "winter_sharpe": 0.62,
+          "diff_w_minus_s(%)": -0.11,
+          "winter_sharpe": 0.61,
           "summer_sharpe": 1.32,
-          "p_val": 0.9772
+          "p_val": 0.9706
+        },
+        {
+          "ticker": "1621",
+          "sector": "医薬品",
+          "category": "ディフェンシブ",
+          "winter_avg_m(%)": 1.09,
+          "summer_avg_m(%)": 1.47,
+          "diff_w_minus_s(%)": -0.38,
+          "winter_sharpe": 0.51,
+          "summer_sharpe": 1.38,
+          "p_val": 0.9081
         },
         {
           "ticker": "1618",
           "sector": "エネルギー資源",
           "category": "資源・素材",
-          "winter_avg_m(%)": 0.61,
+          "winter_avg_m(%)": 0.28,
           "summer_avg_m(%)": 1.2,
-          "diff_w_minus_s(%)": -0.59,
-          "winter_sharpe": 0.18,
+          "diff_w_minus_s(%)": -0.92,
+          "winter_sharpe": 0.08,
           "summer_sharpe": 0.56,
-          "p_val": 0.9135
-        },
-        {
-          "ticker": "1622",
-          "sector": "自動車・輸送機",
-          "category": "外需・製造",
-          "winter_avg_m(%)": 0.49,
-          "summer_avg_m(%)": 1.43,
-          "diff_w_minus_s(%)": -0.94,
-          "winter_sharpe": 0.22,
-          "summer_sharpe": 0.79,
-          "p_val": 0.8123
+          "p_val": 0.8668
         },
         {
           "ticker": "1632",
           "sector": "金融(除く銀行)",
           "category": "金融",
-          "winter_avg_m(%)": 1.77,
+          "winter_avg_m(%)": 1.63,
           "summer_avg_m(%)": 2.99,
-          "diff_w_minus_s(%)": -1.22,
-          "winter_sharpe": 1.01,
+          "diff_w_minus_s(%)": -1.36,
+          "winter_sharpe": 0.89,
           "summer_sharpe": 2.8,
-          "p_val": 0.6658
+          "p_val": 0.6406
+        },
+        {
+          "ticker": "1622",
+          "sector": "自動車・輸送機",
+          "category": "外需・製造",
+          "winter_avg_m(%)": -0.08,
+          "summer_avg_m(%)": 1.43,
+          "diff_w_minus_s(%)": -1.52,
+          "winter_sharpe": -0.04,
+          "summer_sharpe": 0.79,
+          "p_val": 0.7062
         },
         {
           "ticker": "1631",
           "sector": "銀行",
           "category": "金融",
-          "winter_avg_m(%)": 1.7,
+          "winter_avg_m(%)": 1.49,
           "summer_avg_m(%)": 3.11,
-          "diff_w_minus_s(%)": -1.4,
-          "winter_sharpe": 0.64,
+          "diff_w_minus_s(%)": -1.62,
+          "winter_sharpe": 0.54,
           "summer_sharpe": 1.58,
-          "p_val": 0.7597
-        },
-        {
-          "ticker": "1630",
-          "sector": "小売",
-          "category": "ディフェンシブ",
-          "winter_avg_m(%)": -0.22,
-          "summer_avg_m(%)": 1.45,
-          "diff_w_minus_s(%)": -1.66,
-          "winter_sharpe": -0.13,
-          "summer_sharpe": 1.46,
-          "p_val": 0.5425
+          "p_val": 0.7291
         },
         {
           "ticker": "1628",
           "sector": "運輸・物流",
           "category": "内需・物流",
-          "winter_avg_m(%)": 0.43,
+          "winter_avg_m(%)": 0.12,
           "summer_avg_m(%)": 2.12,
-          "diff_w_minus_s(%)": -1.69,
-          "winter_sharpe": 0.36,
+          "diff_w_minus_s(%)": -2.0,
+          "winter_sharpe": 0.1,
           "summer_sharpe": 1.94,
-          "p_val": 0.4577
+          "p_val": 0.3748
         },
         {
           "ticker": "1617",
           "sector": "食品",
           "category": "ディフェンシブ",
-          "winter_avg_m(%)": 0.39,
+          "winter_avg_m(%)": 0.06,
           "summer_avg_m(%)": 2.18,
-          "diff_w_minus_s(%)": -1.78,
-          "winter_sharpe": 0.23,
+          "diff_w_minus_s(%)": -2.12,
+          "winter_sharpe": 0.04,
           "summer_sharpe": 2.58,
-          "p_val": 0.5053
+          "p_val": 0.4254
+        },
+        {
+          "ticker": "1630",
+          "sector": "小売",
+          "category": "ディフェンシブ",
+          "winter_avg_m(%)": -0.67,
+          "summer_avg_m(%)": 1.45,
+          "diff_w_minus_s(%)": -2.12,
+          "winter_sharpe": -0.37,
+          "summer_sharpe": 1.46,
+          "p_val": 0.4608
         },
         {
           "ticker": "1626",
           "sector": "情報通信・サービス",
           "category": "内需・グロース",
-          "winter_avg_m(%)": -1.53,
+          "winter_avg_m(%)": -1.39,
           "summer_avg_m(%)": 3.99,
-          "diff_w_minus_s(%)": -5.51,
-          "winter_sharpe": -1.53,
+          "diff_w_minus_s(%)": -5.38,
+          "winter_sharpe": -1.34,
           "summer_sharpe": 2.12,
-          "p_val": 0.1036
+          "p_val": 0.1124
         }
       ],
       "turn_of_month": [
         {
           "sector": "鉄鋼・非鉄",
-          "TOM_daily_bps": 36.4,
-          "Other_daily_bps": -5.93,
-          "Diff_bps": 42.33,
-          "p_val": 0.395
+          "TOM_daily_bps": 53.77,
+          "Other_daily_bps": -11.24,
+          "Diff_bps": 65.01,
+          "p_val": 0.1919
         },
         {
           "sector": "機械",
-          "TOM_daily_bps": 27.26,
-          "Other_daily_bps": -8.6,
-          "Diff_bps": 35.86,
-          "p_val": 0.2494
-        },
-        {
-          "sector": "銀行",
-          "TOM_daily_bps": 38.8,
-          "Other_daily_bps": 4.72,
-          "Diff_bps": 34.08,
-          "p_val": 0.2743
+          "TOM_daily_bps": 37.44,
+          "Other_daily_bps": -11.17,
+          "Diff_bps": 48.61,
+          "p_val": 0.1192
         },
         {
           "sector": "電機・精密",
-          "TOM_daily_bps": 25.43,
-          "Other_daily_bps": -0.01,
-          "Diff_bps": 25.44,
-          "p_val": 0.474
+          "TOM_daily_bps": 41.91,
+          "Other_daily_bps": -3.04,
+          "Diff_bps": 44.95,
+          "p_val": 0.206
         },
         {
-          "sector": "素材・化学",
-          "TOM_daily_bps": 24.88,
-          "Other_daily_bps": 3.18,
-          "Diff_bps": 21.71,
-          "p_val": 0.3066
+          "sector": "銀行",
+          "TOM_daily_bps": 45.37,
+          "Other_daily_bps": 0.91,
+          "Diff_bps": 44.46,
+          "p_val": 0.1471
         },
         {
           "sector": "日経225",
-          "TOM_daily_bps": 22.07,
-          "Other_daily_bps": 3.55,
-          "Diff_bps": 18.52,
-          "p_val": 0.4932
+          "TOM_daily_bps": 31.78,
+          "Other_daily_bps": 0.93,
+          "Diff_bps": 30.85,
+          "p_val": 0.2495
         },
         {
-          "sector": "建設・資材",
-          "TOM_daily_bps": 16.16,
-          "Other_daily_bps": -0.22,
-          "Diff_bps": 16.38,
-          "p_val": 0.4979
+          "sector": "素材・化学",
+          "TOM_daily_bps": 30.47,
+          "Other_daily_bps": 1.59,
+          "Diff_bps": 28.89,
+          "p_val": 0.1608
         },
         {
           "sector": "TOPIX",
-          "TOM_daily_bps": 15.48,
-          "Other_daily_bps": 3.52,
-          "Diff_bps": 11.96,
-          "p_val": 0.5566
+          "TOM_daily_bps": 22.08,
+          "Other_daily_bps": 1.23,
+          "Diff_bps": 20.86,
+          "p_val": 0.2986
         },
         {
-          "sector": "電力・ガス",
-          "TOM_daily_bps": 6.95,
-          "Other_daily_bps": 3.78,
-          "Diff_bps": 3.17,
-          "p_val": 0.9029
-        },
-        {
-          "sector": "商社・卸売",
-          "TOM_daily_bps": 8.55,
-          "Other_daily_bps": 7.75,
-          "Diff_bps": 0.8,
-          "p_val": 0.9735
+          "sector": "建設・資材",
+          "TOM_daily_bps": 19.31,
+          "Other_daily_bps": -1.31,
+          "Diff_bps": 20.62,
+          "p_val": 0.3909
         },
         {
           "sector": "金融(除く銀行)",
-          "TOM_daily_bps": 11.88,
-          "Other_daily_bps": 13.18,
-          "Diff_bps": -1.3,
-          "p_val": 0.9551
+          "TOM_daily_bps": 19.06,
+          "Other_daily_bps": 9.93,
+          "Diff_bps": 9.14,
+          "p_val": 0.6871
         },
         {
-          "sector": "食品",
-          "TOM_daily_bps": 4.27,
-          "Other_daily_bps": 8.05,
-          "Diff_bps": -3.77,
-          "p_val": 0.8201
-        },
-        {
-          "sector": "自動車・輸送機",
-          "TOM_daily_bps": -0.24,
-          "Other_daily_bps": 6.98,
-          "Diff_bps": -7.22,
-          "p_val": 0.8132
-        },
-        {
-          "sector": "不動産",
-          "TOM_daily_bps": -2.05,
-          "Other_daily_bps": 5.88,
-          "Diff_bps": -7.92,
-          "p_val": 0.7697
+          "sector": "商社・卸売",
+          "TOM_daily_bps": 10.58,
+          "Other_daily_bps": 5.96,
+          "Diff_bps": 4.62,
+          "p_val": 0.8478
         },
         {
           "sector": "情報通信・サービス",
-          "TOM_daily_bps": -1.63,
-          "Other_daily_bps": 6.94,
-          "Diff_bps": -8.57,
-          "p_val": 0.7077
+          "TOM_daily_bps": 5.61,
+          "Other_daily_bps": 4.93,
+          "Diff_bps": 0.68,
+          "p_val": 0.9757
+        },
+        {
+          "sector": "電力・ガス",
+          "TOM_daily_bps": 2.47,
+          "Other_daily_bps": 4.59,
+          "Diff_bps": -2.12,
+          "p_val": 0.9345
+        },
+        {
+          "sector": "食品",
+          "TOM_daily_bps": 1.54,
+          "Other_daily_bps": 7.43,
+          "Diff_bps": -5.89,
+          "p_val": 0.7227
         },
         {
           "sector": "小売",
-          "TOM_daily_bps": -2.26,
-          "Other_daily_bps": 7.17,
-          "Diff_bps": -9.43,
-          "p_val": 0.6631
-        },
-        {
-          "sector": "運輸・物流",
-          "TOM_daily_bps": 0.03,
-          "Other_daily_bps": 9.49,
-          "Diff_bps": -9.46,
-          "p_val": 0.5543
-        },
-        {
-          "sector": "医薬品",
-          "TOM_daily_bps": -1.75,
-          "Other_daily_bps": 14.74,
-          "Diff_bps": -16.49,
-          "p_val": 0.4586
+          "TOM_daily_bps": -1.15,
+          "Other_daily_bps": 6.05,
+          "Diff_bps": -7.2,
+          "p_val": 0.7352
         },
         {
           "sector": "エネルギー資源",
-          "TOM_daily_bps": -11.4,
-          "Other_daily_bps": 10.05,
-          "Diff_bps": -21.44,
-          "p_val": 0.496
+          "TOM_daily_bps": -2.67,
+          "Other_daily_bps": 6.51,
+          "Diff_bps": -9.17,
+          "p_val": 0.7693
+        },
+        {
+          "sector": "不動産",
+          "TOM_daily_bps": -4.29,
+          "Other_daily_bps": 6.2,
+          "Diff_bps": -10.49,
+          "p_val": 0.697
+        },
+        {
+          "sector": "自動車・輸送機",
+          "TOM_daily_bps": -4.04,
+          "Other_daily_bps": 6.97,
+          "Diff_bps": -11.01,
+          "p_val": 0.7192
+        },
+        {
+          "sector": "運輸・物流",
+          "TOM_daily_bps": -1.65,
+          "Other_daily_bps": 9.53,
+          "Diff_bps": -11.19,
+          "p_val": 0.4874
+        },
+        {
+          "sector": "医薬品",
+          "TOM_daily_bps": -3.67,
+          "Other_daily_bps": 12.56,
+          "Diff_bps": -16.23,
+          "p_val": 0.4635
         }
       ],
       "day_of_week": [
         {
           "day": "月曜",
-          "mean_bps": 1.53,
-          "win_rate(%)": 53.1,
-          "n_days": 49,
-          "p_val": 0.94
+          "mean_bps": 2.45,
+          "win_rate(%)": 54.2,
+          "n_days": 48,
+          "p_val": 0.906
         },
         {
           "day": "火曜",
-          "mean_bps": 11.37,
-          "win_rate(%)": 53.8,
-          "n_days": 52,
-          "p_val": 0.5754
+          "mean_bps": 9.74,
+          "win_rate(%)": 52.8,
+          "n_days": 53,
+          "p_val": 0.6255
         },
         {
           "day": "水曜",
-          "mean_bps": 24.59,
-          "win_rate(%)": 54.9,
-          "n_days": 51,
-          "p_val": 0.2407
+          "mean_bps": 21.94,
+          "win_rate(%)": 53.8,
+          "n_days": 52,
+          "p_val": 0.2889
         },
         {
           "day": "木曜",
-          "mean_bps": 9.28,
-          "win_rate(%)": 58.2,
-          "n_days": 55,
-          "p_val": 0.5683
+          "mean_bps": 12.2,
+          "win_rate(%)": 58.9,
+          "n_days": 56,
+          "p_val": 0.453
         },
         {
           "day": "金曜",
@@ -6241,7 +6251,7 @@ window.__QUANT_DATA__ = {
     "9": 1.28,
     "10": 0.98,
     "11": 2.13,
-    "12": 1.41
+    "12": 1.4
   },
   "monthly_matrix": [
     {
@@ -6257,7 +6267,7 @@ window.__QUANT_DATA__ = {
       "9": 1.31,
       "10": -0.89,
       "11": 0.05,
-      "12": 2.7
+      "12": 2.58
     },
     {
       "sector": "不動産",
@@ -6272,7 +6282,7 @@ window.__QUANT_DATA__ = {
       "9": 0.57,
       "10": 0.38,
       "11": 0.75,
-      "12": 1.52
+      "12": 1.39
     },
     {
       "sector": "医薬品",
@@ -6287,7 +6297,7 @@ window.__QUANT_DATA__ = {
       "9": 0.4,
       "10": -0.67,
       "11": 2.2,
-      "12": 0.38
+      "12": 0.12
     },
     {
       "sector": "商社・卸売",
@@ -6302,7 +6312,7 @@ window.__QUANT_DATA__ = {
       "9": 1.9,
       "10": 0.73,
       "11": 2.33,
-      "12": 2.35
+      "12": 2.19
     },
     {
       "sector": "小売",
@@ -6317,7 +6327,7 @@ window.__QUANT_DATA__ = {
       "9": 1.2,
       "10": -0.63,
       "11": 2.53,
-      "12": 1.29
+      "12": 1.13
     },
     {
       "sector": "建設・資材",
@@ -6347,7 +6357,7 @@ window.__QUANT_DATA__ = {
       "9": 0.52,
       "10": -0.49,
       "11": 1.42,
-      "12": 0.8
+      "12": 0.85
     },
     {
       "sector": "機械",
@@ -6362,7 +6372,7 @@ window.__QUANT_DATA__ = {
       "9": 0.84,
       "10": -0.57,
       "11": 2.81,
-      "12": 1.75
+      "12": 1.85
     },
     {
       "sector": "素材・化学",
@@ -6377,7 +6387,7 @@ window.__QUANT_DATA__ = {
       "9": 0.51,
       "10": -0.53,
       "11": 2.07,
-      "12": 1.97
+      "12": 1.98
     },
     {
       "sector": "自動車・輸送機",
@@ -6392,7 +6402,7 @@ window.__QUANT_DATA__ = {
       "9": 0.12,
       "10": 0.77,
       "11": 1.73,
-      "12": 2.24
+      "12": 2.03
     },
     {
       "sector": "運輸・物流",
@@ -6407,7 +6417,7 @@ window.__QUANT_DATA__ = {
       "9": 0.52,
       "10": -1.14,
       "11": 1.06,
-      "12": 1.42
+      "12": 1.3
     },
     {
       "sector": "金融(除く銀行)",
@@ -6422,7 +6432,7 @@ window.__QUANT_DATA__ = {
       "9": 0.5,
       "10": 0.55,
       "11": 2.1,
-      "12": 2.53
+      "12": 2.48
     },
     {
       "sector": "鉄鋼・非鉄",
@@ -6437,7 +6447,7 @@ window.__QUANT_DATA__ = {
       "9": -0.88,
       "10": -0.94,
       "11": 1.14,
-      "12": 2.96
+      "12": 3.1
     },
     {
       "sector": "銀行",
@@ -6452,7 +6462,7 @@ window.__QUANT_DATA__ = {
       "9": 1.67,
       "10": -1.55,
       "11": 2.51,
-      "12": 2.05
+      "12": 1.97
     },
     {
       "sector": "電力・ガス",
@@ -6467,7 +6477,7 @@ window.__QUANT_DATA__ = {
       "9": 0.17,
       "10": -0.81,
       "11": 1.53,
-      "12": 0.66
+      "12": 0.67
     },
     {
       "sector": "電機・精密",
@@ -6482,7 +6492,7 @@ window.__QUANT_DATA__ = {
       "9": 0.1,
       "10": 1.02,
       "11": 2.58,
-      "12": 1.23
+      "12": 1.39
     },
     {
       "sector": "食品",
@@ -6497,7 +6507,7 @@ window.__QUANT_DATA__ = {
       "9": 0.96,
       "10": -0.82,
       "11": 1.11,
-      "12": 0.76
+      "12": 0.64
     }
   ],
   "monthly_excess_matrix": [
@@ -6514,7 +6524,7 @@ window.__QUANT_DATA__ = {
       "9": 1.33,
       "10": -0.37,
       "11": -2.24,
-      "12": 0.66
+      "12": 0.54
     },
     {
       "sector": "不動産",
@@ -6529,7 +6539,7 @@ window.__QUANT_DATA__ = {
       "9": 0.03,
       "10": 0.44,
       "11": -0.67,
-      "12": 0.07
+      "12": -0.05
     },
     {
       "sector": "医薬品",
@@ -6544,7 +6554,7 @@ window.__QUANT_DATA__ = {
       "9": -0.3,
       "10": -0.88,
       "11": 0.13,
-      "12": -1.22
+      "12": -1.48
     },
     {
       "sector": "商社・卸売",
@@ -6559,7 +6569,7 @@ window.__QUANT_DATA__ = {
       "9": 0.63,
       "10": -0.25,
       "11": 0.2,
-      "12": 0.94
+      "12": 0.8
     },
     {
       "sector": "小売",
@@ -6574,7 +6584,7 @@ window.__QUANT_DATA__ = {
       "9": 0.35,
       "10": -0.95,
       "11": 0.58,
-      "12": -0.48
+      "12": -0.64
     },
     {
       "sector": "建設・資材",
@@ -6589,7 +6599,7 @@ window.__QUANT_DATA__ = {
       "9": 0.89,
       "10": -0.81,
       "11": -0.23,
-      "12": 0.92
+      "12": 0.93
     },
     {
       "sector": "情報通信・サービス",
@@ -6604,7 +6614,7 @@ window.__QUANT_DATA__ = {
       "9": -0.11,
       "10": -0.51,
       "11": -0.85,
-      "12": -0.96
+      "12": -0.9
     },
     {
       "sector": "機械",
@@ -6619,7 +6629,7 @@ window.__QUANT_DATA__ = {
       "9": 0.52,
       "10": 0.02,
       "11": 0.44,
-      "12": 0.32
+      "12": 0.44
     },
     {
       "sector": "素材・化学",
@@ -6634,7 +6644,7 @@ window.__QUANT_DATA__ = {
       "9": 0.01,
       "10": -0.66,
       "11": 0.13,
-      "12": 0.57
+      "12": 0.59
     },
     {
       "sector": "自動車・輸送機",
@@ -6649,7 +6659,7 @@ window.__QUANT_DATA__ = {
       "9": -0.5,
       "10": 0.97,
       "11": 0.55,
-      "12": 1.27
+      "12": 1.05
     },
     {
       "sector": "運輸・物流",
@@ -6664,7 +6674,7 @@ window.__QUANT_DATA__ = {
       "9": -0.17,
       "10": -1.47,
       "11": -1.16,
-      "12": 0.06
+      "12": -0.05
     },
     {
       "sector": "金融(除く銀行)",
@@ -6679,7 +6689,7 @@ window.__QUANT_DATA__ = {
       "9": -0.33,
       "10": 0.98,
       "11": 0.88,
-      "12": 0.79
+      "12": 0.74
     },
     {
       "sector": "鉄鋼・非鉄",
@@ -6694,7 +6704,7 @@ window.__QUANT_DATA__ = {
       "9": -0.89,
       "10": -0.56,
       "11": -0.81,
-      "12": 1.72
+      "12": 1.88
     },
     {
       "sector": "銀行",
@@ -6709,7 +6719,7 @@ window.__QUANT_DATA__ = {
       "9": 0.6,
       "10": -0.94,
       "11": 0.69,
-      "12": 0.41
+      "12": 0.33
     },
     {
       "sector": "電力・ガス",
@@ -6724,7 +6734,7 @@ window.__QUANT_DATA__ = {
       "9": -0.54,
       "10": -1.95,
       "11": -0.68,
-      "12": -0.97
+      "12": -0.95
     },
     {
       "sector": "電機・精密",
@@ -6739,7 +6749,7 @@ window.__QUANT_DATA__ = {
       "9": -0.16,
       "10": 1.49,
       "11": 1.08,
-      "12": -0.17
+      "12": 0.0
     },
     {
       "sector": "食品",
@@ -6754,10 +6764,20 @@ window.__QUANT_DATA__ = {
       "9": 0.35,
       "10": -1.01,
       "11": -1.11,
-      "12": -0.49
+      "12": -0.61
     }
   ],
   "robust_pos": [
+    {
+      "sector": "鉄鋼・非鉄",
+      "month": 12,
+      "n_years": 19,
+      "mean_ret_pct": 3.1,
+      "win_rate_pct": 68.4,
+      "first_half_pct": 5.04,
+      "second_half_pct": 1.36,
+      "p_val": 0.0403
+    },
     {
       "sector": "小売",
       "month": 11,
@@ -6801,6 +6821,16 @@ window.__QUANT_DATA__ = {
   ],
   "robust_ex_pos": [
     {
+      "sector": "鉄鋼・非鉄",
+      "month": 12,
+      "n_years": 19,
+      "excess_pct": 1.88,
+      "ex_win_rate_pct": 66.7,
+      "ex_first_pct": 2.25,
+      "ex_second_pct": 1.59,
+      "ex_p_val": 0.0081
+    },
+    {
       "sector": "商社・卸売",
       "month": 2,
       "n_years": 18,
@@ -6809,16 +6839,6 @@ window.__QUANT_DATA__ = {
       "ex_first_pct": 1.43,
       "ex_second_pct": 1.96,
       "ex_p_val": 0.0257
-    },
-    {
-      "sector": "鉄鋼・非鉄",
-      "month": 12,
-      "n_years": 19,
-      "excess_pct": 1.72,
-      "ex_win_rate_pct": 66.7,
-      "ex_first_pct": 2.25,
-      "ex_second_pct": 1.29,
-      "ex_p_val": 0.0217
     },
     {
       "sector": "情報通信・サービス",
@@ -6834,11 +6854,11 @@ window.__QUANT_DATA__ = {
       "sector": "建設・資材",
       "month": 12,
       "n_years": 19,
-      "excess_pct": 0.92,
+      "excess_pct": 0.93,
       "ex_win_rate_pct": 72.2,
       "ex_first_pct": 1.26,
-      "ex_second_pct": 0.65,
-      "ex_p_val": 0.0218
+      "ex_second_pct": 0.66,
+      "ex_p_val": 0.0216
     }
   ],
   "robust_ex_neg": [
@@ -6870,7 +6890,7 @@ window.__QUANT_DATA__ = {
       "category": "ベンチマーク",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 11.7,
+      "CAGR(%)": 11.69,
       "Vol(%)": 16.03,
       "Sharpe": 0.73,
       "Sortino": 1.1,
@@ -6886,14 +6906,14 @@ window.__QUANT_DATA__ = {
       "category": "ベンチマーク",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 13.08,
-      "Vol(%)": 18.36,
-      "Sharpe": 0.71,
+      "CAGR(%)": 13.19,
+      "Vol(%)": 18.34,
+      "Sharpe": 0.72,
       "Sortino": 1.17,
       "MaxDD(%)": -24.33,
       "WinRate(%)": 60.9,
       "N": 215,
-      "Beta_TOPIX": 1.04,
+      "Beta_TOPIX": 1.03,
       "Corr_TOPIX": 0.9
     },
     {
@@ -6902,12 +6922,12 @@ window.__QUANT_DATA__ = {
       "category": "ベンチマーク",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 6.81,
+      "CAGR(%)": 6.82,
       "Vol(%)": 16.24,
       "Sharpe": 0.42,
       "Sortino": 0.57,
       "MaxDD(%)": -29.18,
-      "WinRate(%)": 57.7,
+      "WinRate(%)": 58.1,
       "N": 215,
       "Beta_TOPIX": 0.48,
       "Corr_TOPIX": 0.47
@@ -6918,10 +6938,10 @@ window.__QUANT_DATA__ = {
       "category": "ベンチマーク",
       "start": "2017-03-31",
       "end": "2026-12-31",
-      "CAGR(%)": 16.97,
-      "Vol(%)": 15.62,
-      "Sharpe": 1.09,
-      "Sortino": 1.81,
+      "CAGR(%)": 16.67,
+      "Vol(%)": 15.69,
+      "Sharpe": 1.06,
+      "Sortino": 1.78,
       "MaxDD(%)": -30.03,
       "WinRate(%)": 61.9,
       "N": 118,
@@ -6934,10 +6954,10 @@ window.__QUANT_DATA__ = {
       "category": "ディフェンシブ",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 9.33,
-      "Vol(%)": 13.86,
-      "Sharpe": 0.67,
-      "Sortino": 1.03,
+      "CAGR(%)": 9.19,
+      "Vol(%)": 13.85,
+      "Sharpe": 0.66,
+      "Sortino": 1.01,
       "MaxDD(%)": -24.97,
       "WinRate(%)": 62.8,
       "N": 215,
@@ -6950,10 +6970,10 @@ window.__QUANT_DATA__ = {
       "category": "資源・素材",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 8.25,
-      "Vol(%)": 23.87,
-      "Sharpe": 0.35,
-      "Sortino": 0.57,
+      "CAGR(%)": 8.1,
+      "Vol(%)": 23.9,
+      "Sharpe": 0.34,
+      "Sortino": 0.56,
       "MaxDD(%)": -57.51,
       "WinRate(%)": 57.2,
       "N": 215,
@@ -6966,7 +6986,7 @@ window.__QUANT_DATA__ = {
       "category": "内需・金利/建設",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 11.37,
+      "CAGR(%)": 11.36,
       "Vol(%)": 17.86,
       "Sharpe": 0.64,
       "Sortino": 0.97,
@@ -6982,7 +7002,7 @@ window.__QUANT_DATA__ = {
       "category": "資源・素材",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 9.52,
+      "CAGR(%)": 9.53,
       "Vol(%)": 16.32,
       "Sharpe": 0.58,
       "Sortino": 0.9,
@@ -6998,10 +7018,10 @@ window.__QUANT_DATA__ = {
       "category": "ディフェンシブ",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 8.37,
-      "Vol(%)": 16.9,
-      "Sharpe": 0.5,
-      "Sortino": 0.74,
+      "CAGR(%)": 8.07,
+      "Vol(%)": 16.96,
+      "Sharpe": 0.48,
+      "Sortino": 0.72,
       "MaxDD(%)": -22.17,
       "WinRate(%)": 57.7,
       "N": 215,
@@ -7014,12 +7034,12 @@ window.__QUANT_DATA__ = {
       "category": "外需・製造",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 10.97,
-      "Vol(%)": 22.18,
-      "Sharpe": 0.49,
-      "Sortino": 0.86,
+      "CAGR(%)": 10.72,
+      "Vol(%)": 22.2,
+      "Sharpe": 0.48,
+      "Sortino": 0.84,
       "MaxDD(%)": -36.59,
-      "WinRate(%)": 58.1,
+      "WinRate(%)": 57.7,
       "N": 215,
       "Beta_TOPIX": 1.12,
       "Corr_TOPIX": 0.81
@@ -7030,10 +7050,10 @@ window.__QUANT_DATA__ = {
       "category": "資源・素材",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 6.95,
-      "Vol(%)": 27.53,
-      "Sharpe": 0.25,
-      "Sortino": 0.44,
+      "CAGR(%)": 7.12,
+      "Vol(%)": 27.5,
+      "Sharpe": 0.26,
+      "Sortino": 0.45,
       "MaxDD(%)": -59.29,
       "WinRate(%)": 54.4,
       "N": 215,
@@ -7046,8 +7066,8 @@ window.__QUANT_DATA__ = {
       "category": "外需・製造",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 12.03,
-      "Vol(%)": 22.05,
+      "CAGR(%)": 12.15,
+      "Vol(%)": 22.06,
       "Sharpe": 0.55,
       "Sortino": 0.9,
       "MaxDD(%)": -32.5,
@@ -7062,14 +7082,14 @@ window.__QUANT_DATA__ = {
       "category": "外需・製造",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 13.12,
-      "Vol(%)": 21.7,
-      "Sharpe": 0.6,
-      "Sortino": 0.91,
+      "CAGR(%)": 13.32,
+      "Vol(%)": 21.66,
+      "Sharpe": 0.61,
+      "Sortino": 0.92,
       "MaxDD(%)": -42.07,
       "WinRate(%)": 60.0,
       "N": 215,
-      "Beta_TOPIX": 1.13,
+      "Beta_TOPIX": 1.12,
       "Corr_TOPIX": 0.83
     },
     {
@@ -7078,10 +7098,10 @@ window.__QUANT_DATA__ = {
       "category": "内需・グロース",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 11.39,
+      "CAGR(%)": 11.45,
       "Vol(%)": 15.21,
       "Sharpe": 0.75,
-      "Sortino": 1.2,
+      "Sortino": 1.21,
       "MaxDD(%)": -23.46,
       "WinRate(%)": 58.6,
       "N": 215,
@@ -7094,7 +7114,7 @@ window.__QUANT_DATA__ = {
       "category": "ディフェンシブ",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 0.63,
+      "CAGR(%)": 0.64,
       "Vol(%)": 20.75,
       "Sharpe": 0.03,
       "Sortino": 0.04,
@@ -7110,12 +7130,12 @@ window.__QUANT_DATA__ = {
       "category": "内需・物流",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 6.11,
-      "Vol(%)": 15.74,
-      "Sharpe": 0.39,
-      "Sortino": 0.6,
+      "CAGR(%)": 5.99,
+      "Vol(%)": 15.73,
+      "Sharpe": 0.38,
+      "Sortino": 0.58,
       "MaxDD(%)": -33.78,
-      "WinRate(%)": 55.3,
+      "WinRate(%)": 55.8,
       "N": 215,
       "Beta_TOPIX": 0.69,
       "Corr_TOPIX": 0.7
@@ -7126,10 +7146,10 @@ window.__QUANT_DATA__ = {
       "category": "資源・素材",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 14.8,
-      "Vol(%)": 18.6,
-      "Sharpe": 0.8,
-      "Sortino": 1.48,
+      "CAGR(%)": 14.61,
+      "Vol(%)": 18.64,
+      "Sharpe": 0.78,
+      "Sortino": 1.46,
       "MaxDD(%)": -28.3,
       "WinRate(%)": 59.5,
       "N": 215,
@@ -7142,14 +7162,14 @@ window.__QUANT_DATA__ = {
       "category": "ディフェンシブ",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 10.22,
-      "Vol(%)": 15.18,
-      "Sharpe": 0.67,
-      "Sortino": 0.97,
+      "CAGR(%)": 10.02,
+      "Vol(%)": 15.25,
+      "Sharpe": 0.66,
+      "Sortino": 0.95,
       "MaxDD(%)": -22.64,
       "WinRate(%)": 59.5,
       "N": 215,
-      "Beta_TOPIX": 0.69,
+      "Beta_TOPIX": 0.7,
       "Corr_TOPIX": 0.73
     },
     {
@@ -7158,15 +7178,15 @@ window.__QUANT_DATA__ = {
       "category": "金融",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 10.19,
-      "Vol(%)": 23.41,
-      "Sharpe": 0.44,
-      "Sortino": 0.71,
+      "CAGR(%)": 10.09,
+      "Vol(%)": 23.45,
+      "Sharpe": 0.43,
+      "Sortino": 0.7,
       "MaxDD(%)": -47.61,
       "WinRate(%)": 57.7,
       "N": 215,
       "Beta_TOPIX": 1.12,
-      "Corr_TOPIX": 0.77
+      "Corr_TOPIX": 0.76
     },
     {
       "ticker": "1632",
@@ -7174,9 +7194,9 @@ window.__QUANT_DATA__ = {
       "category": "金融",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 11.88,
-      "Vol(%)": 23.42,
-      "Sharpe": 0.51,
+      "CAGR(%)": 11.82,
+      "Vol(%)": 23.44,
+      "Sharpe": 0.5,
       "Sortino": 0.76,
       "MaxDD(%)": -48.96,
       "WinRate(%)": 57.7,
@@ -7190,10 +7210,10 @@ window.__QUANT_DATA__ = {
       "category": "内需・金利/建設",
       "start": "2009-02-28",
       "end": "2026-12-31",
-      "CAGR(%)": 9.04,
+      "CAGR(%)": 8.9,
       "Vol(%)": 24.98,
       "Sharpe": 0.36,
-      "Sortino": 0.56,
+      "Sortino": 0.55,
       "MaxDD(%)": -41.2,
       "WinRate(%)": 59.5,
       "N": 215,
@@ -7206,89 +7226,78 @@ window.__QUANT_DATA__ = {
       "ticker": "1623",
       "sector": "鉄鋼・非鉄",
       "category": "資源・素材",
-      "winter_avg_m(%)": 1.77,
+      "winter_avg_m(%)": 1.79,
       "summer_avg_m(%)": -0.56,
-      "diff_w_minus_s(%)": 2.33,
-      "winter_sharpe": 0.73,
+      "diff_w_minus_s(%)": 2.35,
+      "winter_sharpe": 0.74,
       "summer_sharpe": -0.24,
-      "p_val": 0.0342
+      "p_val": 0.0322
     },
     {
       "ticker": "1624",
       "sector": "機械",
       "category": "外需・製造",
-      "winter_avg_m(%)": 1.92,
+      "winter_avg_m(%)": 1.94,
       "summer_avg_m(%)": -0.11,
-      "diff_w_minus_s(%)": 2.03,
-      "winter_sharpe": 0.99,
+      "diff_w_minus_s(%)": 2.05,
+      "winter_sharpe": 1.0,
       "summer_sharpe": -0.06,
-      "p_val": 0.0254
+      "p_val": 0.0242
     },
     {
       "ticker": "1618",
       "sector": "エネルギー資源",
       "category": "資源・素材",
-      "winter_avg_m(%)": 1.66,
+      "winter_avg_m(%)": 1.64,
       "summer_avg_m(%)": -0.17,
-      "diff_w_minus_s(%)": 1.83,
-      "winter_sharpe": 0.81,
+      "diff_w_minus_s(%)": 1.81,
+      "winter_sharpe": 0.8,
       "summer_sharpe": -0.08,
-      "p_val": 0.0608
+      "p_val": 0.0641
     },
     {
       "ticker": "1631",
       "sector": "銀行",
       "category": "金融",
-      "winter_avg_m(%)": 1.74,
+      "winter_avg_m(%)": 1.73,
       "summer_avg_m(%)": -0.0,
-      "diff_w_minus_s(%)": 1.74,
-      "winter_sharpe": 0.79,
+      "diff_w_minus_s(%)": 1.73,
+      "winter_sharpe": 0.78,
       "summer_sharpe": -0.0,
-      "p_val": 0.0738
+      "p_val": 0.0764
     },
     {
       "ticker": "1633",
       "sector": "不動産",
       "category": "内需・金利/建設",
-      "winter_avg_m(%)": 1.57,
+      "winter_avg_m(%)": 1.55,
       "summer_avg_m(%)": -0.15,
-      "diff_w_minus_s(%)": 1.72,
-      "winter_sharpe": 0.63,
+      "diff_w_minus_s(%)": 1.7,
+      "winter_sharpe": 0.62,
       "summer_sharpe": -0.08,
-      "p_val": 0.0939
+      "p_val": 0.0979
     },
     {
       "ticker": "1632",
       "sector": "金融(除く銀行)",
       "category": "金融",
-      "winter_avg_m(%)": 1.75,
+      "winter_avg_m(%)": 1.74,
       "summer_avg_m(%)": 0.1,
-      "diff_w_minus_s(%)": 1.66,
+      "diff_w_minus_s(%)": 1.65,
       "winter_sharpe": 0.8,
       "summer_sharpe": 0.05,
-      "p_val": 0.086
-    },
-    {
-      "ticker": "1622",
-      "sector": "自動車・輸送機",
-      "category": "外需・製造",
-      "winter_avg_m(%)": 1.52,
-      "summer_avg_m(%)": 0.11,
-      "diff_w_minus_s(%)": 1.41,
-      "winter_sharpe": 0.75,
-      "summer_sharpe": 0.06,
-      "p_val": 0.1124
+      "p_val": 0.0879
     },
     {
       "ticker": "1629",
       "sector": "商社・卸売",
       "category": "資源・素材",
-      "winter_avg_m(%)": 2.0,
+      "winter_avg_m(%)": 1.97,
       "summer_avg_m(%)": 0.6,
-      "diff_w_minus_s(%)": 1.4,
-      "winter_sharpe": 1.35,
+      "diff_w_minus_s(%)": 1.37,
+      "winter_sharpe": 1.33,
       "summer_sharpe": 0.38,
-      "p_val": 0.0559
+      "p_val": 0.0612
     },
     {
       "ticker": "1619",
@@ -7299,7 +7308,18 @@ window.__QUANT_DATA__ = {
       "diff_w_minus_s(%)": 1.37,
       "winter_sharpe": 0.98,
       "summer_sharpe": 0.12,
-      "p_val": 0.0564
+      "p_val": 0.0565
+    },
+    {
+      "ticker": "1622",
+      "sector": "自動車・輸送機",
+      "category": "外需・製造",
+      "winter_avg_m(%)": 1.48,
+      "summer_avg_m(%)": 0.11,
+      "diff_w_minus_s(%)": 1.37,
+      "winter_sharpe": 0.73,
+      "summer_sharpe": 0.06,
+      "p_val": 0.1223
     },
     {
       "ticker": "1620",
@@ -7310,40 +7330,29 @@ window.__QUANT_DATA__ = {
       "diff_w_minus_s(%)": 1.33,
       "winter_sharpe": 0.97,
       "summer_sharpe": 0.01,
-      "p_val": 0.0425
+      "p_val": 0.0422
     },
     {
       "ticker": "1625",
       "sector": "電機・精密",
       "category": "外需・製造",
-      "winter_avg_m(%)": 1.56,
+      "winter_avg_m(%)": 1.58,
       "summer_avg_m(%)": 0.34,
-      "diff_w_minus_s(%)": 1.22,
-      "winter_sharpe": 0.82,
+      "diff_w_minus_s(%)": 1.24,
+      "winter_sharpe": 0.83,
       "summer_sharpe": 0.18,
-      "p_val": 0.1712
+      "p_val": 0.1613
     },
     {
       "ticker": "1630",
       "sector": "小売",
       "category": "ディフェンシブ",
-      "winter_avg_m(%)": 1.2,
+      "winter_avg_m(%)": 1.17,
       "summer_avg_m(%)": 0.38,
-      "diff_w_minus_s(%)": 0.82,
-      "winter_sharpe": 0.78,
+      "diff_w_minus_s(%)": 0.79,
+      "winter_sharpe": 0.76,
       "summer_sharpe": 0.35,
-      "p_val": 0.1863
-    },
-    {
-      "ticker": "1628",
-      "sector": "運輸・物流",
-      "category": "内需・物流",
-      "winter_avg_m(%)": 0.75,
-      "summer_avg_m(%)": 0.15,
-      "diff_w_minus_s(%)": 0.61,
-      "winter_sharpe": 0.58,
-      "summer_sharpe": 0.11,
-      "p_val": 0.3286
+      "p_val": 0.2039
     },
     {
       "ticker": "1306",
@@ -7352,20 +7361,31 @@ window.__QUANT_DATA__ = {
       "winter_avg_m(%)": 1.34,
       "summer_avg_m(%)": 0.73,
       "diff_w_minus_s(%)": 0.61,
-      "winter_sharpe": 0.98,
+      "winter_sharpe": 0.97,
       "summer_sharpe": 0.56,
-      "p_val": 0.3313
+      "p_val": 0.3326
+    },
+    {
+      "ticker": "1628",
+      "sector": "運輸・物流",
+      "category": "内需・物流",
+      "winter_avg_m(%)": 0.73,
+      "summer_avg_m(%)": 0.15,
+      "diff_w_minus_s(%)": 0.59,
+      "winter_sharpe": 0.57,
+      "summer_sharpe": 0.11,
+      "p_val": 0.3443
     },
     {
       "ticker": "1621",
       "sector": "医薬品",
       "category": "ディフェンシブ",
-      "winter_avg_m(%)": 1.01,
+      "winter_avg_m(%)": 0.97,
       "summer_avg_m(%)": 0.45,
-      "diff_w_minus_s(%)": 0.56,
-      "winter_sharpe": 0.69,
+      "diff_w_minus_s(%)": 0.52,
+      "winter_sharpe": 0.65,
       "summer_sharpe": 0.31,
-      "p_val": 0.4027
+      "p_val": 0.4416
     },
     {
       "ticker": "1627",
@@ -7374,166 +7394,166 @@ window.__QUANT_DATA__ = {
       "winter_avg_m(%)": 0.48,
       "summer_avg_m(%)": 0.01,
       "diff_w_minus_s(%)": 0.46,
-      "winter_sharpe": 0.27,
+      "winter_sharpe": 0.28,
       "summer_sharpe": 0.01,
-      "p_val": 0.5609
+      "p_val": 0.5593
     },
     {
       "ticker": "1617",
       "sector": "食品",
       "category": "ディフェンシブ",
-      "winter_avg_m(%)": 0.85,
+      "winter_avg_m(%)": 0.82,
       "summer_avg_m(%)": 0.46,
-      "diff_w_minus_s(%)": 0.39,
-      "winter_sharpe": 0.69,
+      "diff_w_minus_s(%)": 0.37,
+      "winter_sharpe": 0.68,
       "summer_sharpe": 0.37,
-      "p_val": 0.4923
+      "p_val": 0.516
     },
     {
       "ticker": "1626",
       "sector": "情報通信・サービス",
       "category": "内需・グロース",
-      "winter_avg_m(%)": 0.99,
+      "winter_avg_m(%)": 1.0,
       "summer_avg_m(%)": 0.69,
-      "diff_w_minus_s(%)": 0.3,
+      "diff_w_minus_s(%)": 0.31,
       "winter_sharpe": 0.75,
       "summer_sharpe": 0.51,
-      "p_val": 0.6311
+      "p_val": 0.6214
     }
   ],
   "turn_of_month": [
     {
       "sector": "鉄鋼・非鉄",
-      "TOM_daily_bps": 4.8,
-      "Other_daily_bps": 2.88,
-      "Diff_bps": 1.92,
-      "p_val": 0.788
+      "TOM_daily_bps": 5.5,
+      "Other_daily_bps": 2.75,
+      "Diff_bps": 2.76,
+      "p_val": 0.6993
     },
     {
       "sector": "自動車・輸送機",
-      "TOM_daily_bps": 2.86,
-      "Other_daily_bps": 4.84,
-      "Diff_bps": -1.97,
-      "p_val": 0.7506
+      "TOM_daily_bps": 2.42,
+      "Other_daily_bps": 4.86,
+      "Diff_bps": -2.44,
+      "p_val": 0.6943
     },
     {
       "sector": "電機・精密",
-      "TOM_daily_bps": 2.52,
-      "Other_daily_bps": 5.67,
-      "Diff_bps": -3.15,
-      "p_val": 0.6077
+      "TOM_daily_bps": 3.0,
+      "Other_daily_bps": 5.6,
+      "Diff_bps": -2.6,
+      "p_val": 0.6713
     },
     {
       "sector": "機械",
-      "TOM_daily_bps": 2.14,
-      "Other_daily_bps": 5.43,
-      "Diff_bps": -3.29,
-      "p_val": 0.5876
-    },
-    {
-      "sector": "医薬品",
-      "TOM_daily_bps": 1.25,
-      "Other_daily_bps": 4.63,
-      "Diff_bps": -3.38,
-      "p_val": 0.4549
-    },
-    {
-      "sector": "素材・化学",
-      "TOM_daily_bps": 1.12,
-      "Other_daily_bps": 4.54,
-      "Diff_bps": -3.42,
-      "p_val": 0.4774
-    },
-    {
-      "sector": "商社・卸売",
-      "TOM_daily_bps": 3.85,
-      "Other_daily_bps": 7.53,
-      "Diff_bps": -3.68,
-      "p_val": 0.5092
-    },
-    {
-      "sector": "不動産",
-      "TOM_daily_bps": 1.28,
-      "Other_daily_bps": 4.98,
-      "Diff_bps": -3.7,
-      "p_val": 0.59
+      "TOM_daily_bps": 2.46,
+      "Other_daily_bps": 5.38,
+      "Diff_bps": -2.91,
+      "p_val": 0.6308
     },
     {
       "sector": "金融(除く銀行)",
-      "TOM_daily_bps": 2.12,
-      "Other_daily_bps": 5.9,
-      "Diff_bps": -3.78,
-      "p_val": 0.5655
+      "TOM_daily_bps": 2.6,
+      "Other_daily_bps": 5.72,
+      "Diff_bps": -3.12,
+      "p_val": 0.6351
     },
     {
-      "sector": "小売",
-      "TOM_daily_bps": 1.28,
-      "Other_daily_bps": 5.25,
-      "Diff_bps": -3.97,
-      "p_val": 0.3469
+      "sector": "素材・化学",
+      "TOM_daily_bps": 1.31,
+      "Other_daily_bps": 4.48,
+      "Diff_bps": -3.17,
+      "p_val": 0.5088
     },
     {
-      "sector": "建設・資材",
-      "TOM_daily_bps": 1.44,
-      "Other_daily_bps": 5.53,
-      "Diff_bps": -4.09,
-      "p_val": 0.3929
+      "sector": "医薬品",
+      "TOM_daily_bps": 1.01,
+      "Other_daily_bps": 4.56,
+      "Diff_bps": -3.55,
+      "p_val": 0.4322
     },
     {
       "sector": "銀行",
-      "TOM_daily_bps": 1.34,
-      "Other_daily_bps": 5.63,
-      "Diff_bps": -4.29,
-      "p_val": 0.5141
+      "TOM_daily_bps": 1.82,
+      "Other_daily_bps": 5.43,
+      "Diff_bps": -3.61,
+      "p_val": 0.5829
+    },
+    {
+      "sector": "商社・卸売",
+      "TOM_daily_bps": 3.82,
+      "Other_daily_bps": 7.45,
+      "Diff_bps": -3.63,
+      "p_val": 0.5156
+    },
+    {
+      "sector": "小売",
+      "TOM_daily_bps": 1.22,
+      "Other_daily_bps": 5.17,
+      "Diff_bps": -3.94,
+      "p_val": 0.3495
+    },
+    {
+      "sector": "建設・資材",
+      "TOM_daily_bps": 1.51,
+      "Other_daily_bps": 5.5,
+      "Diff_bps": -3.99,
+      "p_val": 0.4045
     },
     {
       "sector": "情報通信・サービス",
-      "TOM_daily_bps": 1.02,
-      "Other_daily_bps": 5.44,
-      "Diff_bps": -4.42,
-      "p_val": 0.3193
+      "TOM_daily_bps": 1.36,
+      "Other_daily_bps": 5.36,
+      "Diff_bps": -4.0,
+      "p_val": 0.3666
+    },
+    {
+      "sector": "不動産",
+      "TOM_daily_bps": 0.95,
+      "Other_daily_bps": 5.02,
+      "Diff_bps": -4.07,
+      "p_val": 0.5537
     },
     {
       "sector": "エネルギー資源",
-      "TOM_daily_bps": -0.89,
-      "Other_daily_bps": 5.57,
-      "Diff_bps": -6.46,
-      "p_val": 0.314
-    },
-    {
-      "sector": "食品",
-      "TOM_daily_bps": -1.98,
-      "Other_daily_bps": 5.12,
-      "Diff_bps": -7.1,
-      "p_val": 0.083
+      "TOM_daily_bps": -0.61,
+      "Other_daily_bps": 5.41,
+      "Diff_bps": -6.02,
+      "p_val": 0.3478
     },
     {
       "sector": "TOPIX",
-      "TOM_daily_bps": -0.4,
-      "Other_daily_bps": 6.89,
-      "Diff_bps": -7.29,
-      "p_val": 0.1145
+      "TOM_daily_bps": -0.16,
+      "Other_daily_bps": 6.8,
+      "Diff_bps": -6.96,
+      "p_val": 0.1314
     },
     {
       "sector": "日経225",
-      "TOM_daily_bps": -0.17,
-      "Other_daily_bps": 7.44,
-      "Diff_bps": -7.6,
-      "p_val": 0.1243
+      "TOM_daily_bps": 0.24,
+      "Other_daily_bps": 7.35,
+      "Diff_bps": -7.12,
+      "p_val": 0.1495
+    },
+    {
+      "sector": "食品",
+      "TOM_daily_bps": -2.12,
+      "Other_daily_bps": 5.09,
+      "Diff_bps": -7.21,
+      "p_val": 0.0785
     },
     {
       "sector": "電力・ガス",
-      "TOM_daily_bps": -5.92,
-      "Other_daily_bps": 3.78,
-      "Diff_bps": -9.7,
-      "p_val": 0.065
+      "TOM_daily_bps": -6.0,
+      "Other_daily_bps": 3.81,
+      "Diff_bps": -9.81,
+      "p_val": 0.0616
     },
     {
       "sector": "運輸・物流",
-      "TOM_daily_bps": -4.93,
-      "Other_daily_bps": 4.85,
-      "Diff_bps": -9.78,
-      "p_val": 0.0391
+      "TOM_daily_bps": -5.26,
+      "Other_daily_bps": 4.88,
+      "Diff_bps": -10.14,
+      "p_val": 0.0324
     }
   ],
   "day_of_week": [
@@ -7546,24 +7566,24 @@ window.__QUANT_DATA__ = {
     },
     {
       "day": "火曜",
-      "mean_bps": 6.63,
-      "win_rate(%)": 52.5,
-      "n_days": 890,
-      "p_val": 0.1136
+      "mean_bps": 6.54,
+      "win_rate(%)": 52.4,
+      "n_days": 891,
+      "p_val": 0.1183
     },
     {
       "day": "水曜",
-      "mean_bps": 8.15,
+      "mean_bps": 8.01,
       "win_rate(%)": 51.6,
-      "n_days": 895,
-      "p_val": 0.0428
+      "n_days": 896,
+      "p_val": 0.0462
     },
     {
       "day": "木曜",
-      "mean_bps": 5.2,
+      "mean_bps": 5.39,
       "win_rate(%)": 51.8,
-      "n_days": 898,
-      "p_val": 0.198
+      "n_days": 899,
+      "p_val": 0.1824
     },
     {
       "day": "金曜",
@@ -7674,9 +7694,9 @@ window.__QUANT_DATA__ = {
   "backtests": [
     {
       "Strategy": "Benchmark: TOPIX (1306)",
-      "CAGR(%)": 11.77,
+      "CAGR(%)": 11.75,
       "Excess_CAGR(%)": 0.0,
-      "Vol(%)": 16.02,
+      "Vol(%)": 16.03,
       "Sharpe": 0.73,
       "Sortino": 1.08,
       "MaxDD(%)": -27.16,
@@ -7685,10 +7705,10 @@ window.__QUANT_DATA__ = {
     },
     {
       "Strategy": "Benchmark: 日経225 (1321)",
-      "CAGR(%)": 12.43,
-      "Excess_CAGR(%)": 0.66,
-      "Vol(%)": 18.24,
-      "Sharpe": 0.68,
+      "CAGR(%)": 12.55,
+      "Excess_CAGR(%)": 0.8,
+      "Vol(%)": 18.22,
+      "Sharpe": 0.69,
       "Sortino": 1.09,
       "MaxDD(%)": -24.33,
       "WinRate(%)": 61.4,
@@ -7696,10 +7716,10 @@ window.__QUANT_DATA__ = {
     },
     {
       "Strategy": "17セクター均等(毎月リバランス)",
-      "CAGR(%)": 10.62,
-      "Excess_CAGR(%)": -1.15,
-      "Vol(%)": 15.46,
-      "Sharpe": 0.69,
+      "CAGR(%)": 10.55,
+      "Excess_CAGR(%)": -1.2,
+      "Vol(%)": 15.47,
+      "Sharpe": 0.68,
       "Sortino": 1.01,
       "MaxDD(%)": -25.63,
       "WinRate(%)": 61.4,
@@ -7707,54 +7727,54 @@ window.__QUANT_DATA__ = {
     },
     {
       "Strategy": "モメンタム 1M Top3",
-      "CAGR(%)": 6.67,
-      "Excess_CAGR(%)": -5.1,
-      "Vol(%)": 17.91,
-      "Sharpe": 0.37,
-      "Sortino": 0.58,
+      "CAGR(%)": 6.4,
+      "Excess_CAGR(%)": -5.35,
+      "Vol(%)": 17.95,
+      "Sharpe": 0.36,
+      "Sortino": 0.56,
       "MaxDD(%)": -38.89,
       "WinRate(%)": 56.9,
       "Avg_Turnover(%)": 81.9
     },
     {
       "Strategy": "モメンタム 3M Top3",
-      "CAGR(%)": 10.23,
-      "Excess_CAGR(%)": -1.54,
-      "Vol(%)": 17.83,
-      "Sharpe": 0.57,
-      "Sortino": 0.91,
+      "CAGR(%)": 9.96,
+      "Excess_CAGR(%)": -1.79,
+      "Vol(%)": 17.89,
+      "Sharpe": 0.56,
+      "Sortino": 0.89,
       "MaxDD(%)": -32.25,
       "WinRate(%)": 57.9,
       "Avg_Turnover(%)": 46.3
     },
     {
       "Strategy": "モメンタム 6M Top3",
-      "CAGR(%)": 8.29,
-      "Excess_CAGR(%)": -3.48,
-      "Vol(%)": 17.49,
-      "Sharpe": 0.47,
-      "Sortino": 0.78,
+      "CAGR(%)": 8.12,
+      "Excess_CAGR(%)": -3.63,
+      "Vol(%)": 17.52,
+      "Sharpe": 0.46,
+      "Sortino": 0.76,
       "MaxDD(%)": -36.82,
       "WinRate(%)": 57.4,
       "Avg_Turnover(%)": 36.2
     },
     {
       "Strategy": "クラシックモメンタム (12M-1M) Top3",
-      "CAGR(%)": 9.42,
-      "Excess_CAGR(%)": -2.35,
-      "Vol(%)": 17.98,
+      "CAGR(%)": 9.31,
+      "Excess_CAGR(%)": -2.44,
+      "Vol(%)": 18.02,
       "Sharpe": 0.52,
-      "Sortino": 0.8,
+      "Sortino": 0.79,
       "MaxDD(%)": -34.1,
       "WinRate(%)": 62.4,
       "Avg_Turnover(%)": 28.6
     },
     {
       "Strategy": "短期リバーサル (前月Worst3買い)",
-      "CAGR(%)": 9.92,
-      "Excess_CAGR(%)": -1.85,
-      "Vol(%)": 18.24,
-      "Sharpe": 0.54,
+      "CAGR(%)": 9.98,
+      "Excess_CAGR(%)": -1.77,
+      "Vol(%)": 18.23,
+      "Sharpe": 0.55,
       "Sortino": 0.88,
       "MaxDD(%)": -27.51,
       "WinRate(%)": 59.9,
@@ -7762,7 +7782,7 @@ window.__QUANT_DATA__ = {
     },
     {
       "Strategy": "低ボラティリティ (60日Vol下位3)",
-      "CAGR(%)": 10.86,
+      "CAGR(%)": 10.84,
       "Excess_CAGR(%)": -0.91,
       "Vol(%)": 13.85,
       "Sharpe": 0.78,
@@ -7773,11 +7793,11 @@ window.__QUANT_DATA__ = {
     },
     {
       "Strategy": "季節ローテーション(冬シクリカル/夏ディフェンシブ)",
-      "CAGR(%)": 11.75,
-      "Excess_CAGR(%)": -0.02,
+      "CAGR(%)": 11.69,
+      "Excess_CAGR(%)": -0.06,
       "Vol(%)": 16.49,
       "Sharpe": 0.71,
-      "Sortino": 1.22,
+      "Sortino": 1.21,
       "MaxDD(%)": -28.97,
       "WinRate(%)": 63.4,
       "Avg_Turnover(%)": 28.8
@@ -8191,7 +8211,7 @@ window.__QUANT_DATA__ = {
         699.2,
         674.8,
         661.0,
-        650.5
+        649.3
       ],
       "Benchmark: 日経225 (1321)": [
         110.3,
@@ -8395,7 +8415,7 @@ window.__QUANT_DATA__ = {
         811.1,
         774.0,
         735.1,
-        718.8
+        731.5
       ],
       "17セクター均等(毎月リバランス)": [
         109.5,
@@ -8599,7 +8619,7 @@ window.__QUANT_DATA__ = {
         570.2,
         563.0,
         552.8,
-        546.5
+        540.8
       ],
       "季節ローテーション(冬シクリカル/夏ディフェンシブ)": [
         112.6,
@@ -8803,7 +8823,7 @@ window.__QUANT_DATA__ = {
         656.7,
         679.6,
         657.3,
-        648.6
+        642.7
       ],
       "低ボラティリティ (60日Vol下位3)": [
         104.7,
@@ -9007,7 +9027,7 @@ window.__QUANT_DATA__ = {
         534.5,
         557.9,
         557.7,
-        567.2
+        565.4
       ],
       "モメンタム 3M Top3": [
         112.4,
@@ -9211,7 +9231,7 @@ window.__QUANT_DATA__ = {
         553.9,
         542.4,
         521.0,
-        515.5
+        494.6
       ],
       "クラシックモメンタム (12M-1M) Top3": [
         112.7,
@@ -9415,7 +9435,7 @@ window.__QUANT_DATA__ = {
         587.5,
         516.1,
         485.0,
-        455.4
+        447.7
       ],
       "モメンタム 1M Top3": [
         106.6,
@@ -9619,7 +9639,7 @@ window.__QUANT_DATA__ = {
         321.9,
         301.1,
         299.2,
-        296.3
+        284.3
       ]
     }
   },
@@ -9627,33 +9647,33 @@ window.__QUANT_DATA__ = {
     "oos_start": "2021-02-28",
     "oos_end": "2026-12-31",
     "n_months": 71,
-    "IC_mean": 0.0084,
-    "ICIR": 0.025,
-    "RankIC_mean": 0.0081,
-    "RankICIR": 0.026,
+    "IC_mean": 0.009,
+    "ICIR": 0.027,
+    "RankIC_mean": 0.0087,
+    "RankICIR": 0.028,
     "LGBM_Top3_Net": {
-      "CAGR(%)": 13.05,
-      "Vol(%)": 16.53,
-      "Sharpe": 0.79,
-      "Sortino": 1.3,
-      "MaxDD(%)": -27.48,
+      "CAGR(%)": 12.98,
+      "Vol(%)": 16.55,
+      "Sharpe": 0.78,
+      "Sortino": 1.29,
+      "MaxDD(%)": -27.75,
       "WinRate(%)": 54.9,
       "N": 71
     },
     "LGBM_Bottom3_Gross": {
-      "CAGR(%)": 16.6,
-      "Vol(%)": 12.78,
-      "Sharpe": 1.3,
-      "Sortino": 2.19,
+      "CAGR(%)": 16.25,
+      "Vol(%)": 12.81,
+      "Sharpe": 1.27,
+      "Sortino": 2.18,
       "MaxDD(%)": -14.28,
-      "WinRate(%)": 67.6,
+      "WinRate(%)": 66.2,
       "N": 71
     },
     "TOPIX_SamePeriod": {
-      "CAGR(%)": 16.13,
-      "Vol(%)": 12.46,
+      "CAGR(%)": 16.09,
+      "Vol(%)": 12.47,
       "Sharpe": 1.29,
-      "Sortino": 2.05,
+      "Sortino": 2.04,
       "MaxDD(%)": -10.09,
       "WinRate(%)": 67.6,
       "N": 71
@@ -9670,92 +9690,92 @@ window.__QUANT_DATA__ = {
       "month_sin": 0.05,
       "mom_12m_1m": 0.05
     },
-    "Latest_Date": "2026-12-14",
+    "Latest_Date": "2026-12-17",
     "Latest_Signals": [
-      {
-        "ticker": "1631.T",
-        "sector": "銀行",
-        "pred_excess_pct": 0.52
-      },
-      {
-        "ticker": "1627.T",
-        "sector": "電力・ガス",
-        "pred_excess_pct": 0.44
-      },
-      {
-        "ticker": "1630.T",
-        "sector": "小売",
-        "pred_excess_pct": 0.43
-      },
-      {
-        "ticker": "1629.T",
-        "sector": "商社・卸売",
-        "pred_excess_pct": 0.34
-      },
       {
         "ticker": "1617.T",
         "sector": "食品",
-        "pred_excess_pct": 0.27
+        "pred_excess_pct": 0.5
       },
       {
-        "ticker": "1621.T",
-        "sector": "医薬品",
-        "pred_excess_pct": 0.27
-      },
-      {
-        "ticker": "1620.T",
-        "sector": "素材・化学",
-        "pred_excess_pct": 0.26
-      },
-      {
-        "ticker": "1618.T",
-        "sector": "エネルギー資源",
-        "pred_excess_pct": 0.21
-      },
-      {
-        "ticker": "1632.T",
-        "sector": "金融(除く銀行)",
-        "pred_excess_pct": 0.19
-      },
-      {
-        "ticker": "1626.T",
-        "sector": "情報通信・サービス",
-        "pred_excess_pct": 0.18
-      },
-      {
-        "ticker": "1623.T",
-        "sector": "鉄鋼・非鉄",
-        "pred_excess_pct": 0.1
-      },
-      {
-        "ticker": "1625.T",
-        "sector": "電機・精密",
-        "pred_excess_pct": 0.07
+        "ticker": "1631.T",
+        "sector": "銀行",
+        "pred_excess_pct": 0.42
       },
       {
         "ticker": "1633.T",
         "sector": "不動産",
-        "pred_excess_pct": 0.06
+        "pred_excess_pct": 0.29
       },
       {
-        "ticker": "1622.T",
-        "sector": "自動車・輸送機",
-        "pred_excess_pct": -0.08
+        "ticker": "1623.T",
+        "sector": "鉄鋼・非鉄",
+        "pred_excess_pct": 0.12
       },
       {
-        "ticker": "1624.T",
-        "sector": "機械",
-        "pred_excess_pct": -0.26
+        "ticker": "1621.T",
+        "sector": "医薬品",
+        "pred_excess_pct": 0.11
+      },
+      {
+        "ticker": "1620.T",
+        "sector": "素材・化学",
+        "pred_excess_pct": 0.1
+      },
+      {
+        "ticker": "1627.T",
+        "sector": "電力・ガス",
+        "pred_excess_pct": 0.09
+      },
+      {
+        "ticker": "1632.T",
+        "sector": "金融(除く銀行)",
+        "pred_excess_pct": 0.09
+      },
+      {
+        "ticker": "1618.T",
+        "sector": "エネルギー資源",
+        "pred_excess_pct": -0.03
+      },
+      {
+        "ticker": "1626.T",
+        "sector": "情報通信・サービス",
+        "pred_excess_pct": -0.03
+      },
+      {
+        "ticker": "1630.T",
+        "sector": "小売",
+        "pred_excess_pct": -0.03
+      },
+      {
+        "ticker": "1629.T",
+        "sector": "商社・卸売",
+        "pred_excess_pct": -0.06
       },
       {
         "ticker": "1628.T",
         "sector": "運輸・物流",
-        "pred_excess_pct": -0.36
+        "pred_excess_pct": -0.06
+      },
+      {
+        "ticker": "1622.T",
+        "sector": "自動車・輸送機",
+        "pred_excess_pct": -0.15
+      },
+      {
+        "ticker": "1625.T",
+        "sector": "電機・精密",
+        "pred_excess_pct": -0.75
       },
       {
         "ticker": "1619.T",
         "sector": "建設・資材",
-        "pred_excess_pct": -0.88
+        "pred_excess_pct": -0.91
+      },
+      {
+        "ticker": "1624.T",
+        "sector": "機械",
+        "pred_excess_pct": -1.18
       }
     ]
   },
@@ -9905,7 +9925,7 @@ window.__QUANT_DATA__ = {
         267.4,
         247.4,
         218.4,
-        206.6
+        205.9
       ],
       "TOPIX (1306)": [
         103.2,
@@ -9978,7 +9998,7 @@ window.__QUANT_DATA__ = {
         260.4,
         251.3,
         246.1,
-        242.2
+        241.8
       ],
       "LightGBM Bottom3 (参考/グロス)": [
         111.5,
@@ -10051,41 +10071,41 @@ window.__QUANT_DATA__ = {
         255.7,
         247.1,
         246.3,
-        248.1
+        243.8
       ]
     }
   },
   "nisa_watch": {
     "fx": {
-      "latest_usdjpy": 161.76,
-      "usdjpy_1y_chg_pct": 3.8,
-      "usdjpy_3y_chg_pct": 13.7,
-      "usdjpy_5y_chg_pct": 42.2
+      "latest_usdjpy": 161.69,
+      "usdjpy_1y_chg_pct": 4.0,
+      "usdjpy_3y_chg_pct": 13.6,
+      "usdjpy_5y_chg_pct": 42.4
     },
     "topix_ref": {
       "1y": {
-        "CAGR(%)": 14.18,
-        "Vol(%)": 17.93,
-        "Sharpe": 0.79,
-        "Sortino": 1.07,
+        "CAGR(%)": 13.99,
+        "Vol(%)": 17.96,
+        "Sharpe": 0.78,
+        "Sortino": 1.06,
         "MaxDD(%)": -10.09,
         "WinRate(%)": 61.5,
         "N": 13
       },
       "3y": {
-        "CAGR(%)": 19.21,
-        "Vol(%)": 13.17,
-        "Sharpe": 1.46,
+        "CAGR(%)": 19.14,
+        "Vol(%)": 13.19,
+        "Sharpe": 1.45,
         "Sortino": 2.03,
         "MaxDD(%)": -10.09,
         "WinRate(%)": 67.6,
         "N": 37
       },
       "5y": {
-        "CAGR(%)": 17.03,
-        "Vol(%)": 12.7,
+        "CAGR(%)": 16.99,
+        "Vol(%)": 12.71,
         "Sharpe": 1.34,
-        "Sortino": 1.98,
+        "Sortino": 1.97,
         "MaxDD(%)": -10.09,
         "WinRate(%)": 68.9,
         "N": 61
@@ -10102,7 +10122,7 @@ window.__QUANT_DATA__ = {
         "9": -1.01,
         "10": 1.36,
         "11": 1.44,
-        "12": 0.34
+        "12": 0.31
       },
       "monthly_3y": {
         "1": 4.24,
@@ -10116,7 +10136,7 @@ window.__QUANT_DATA__ = {
         "9": 0.23,
         "10": 1.57,
         "11": -0.36,
-        "12": 0.81
+        "12": 0.77
       },
       "monthly_1y": {
         "1": 4.61,
@@ -10130,7 +10150,7 @@ window.__QUANT_DATA__ = {
         "9": -0.46,
         "10": -3.5,
         "11": -2.04,
-        "12": -0.27
+        "12": -0.36
       }
     },
     "items": [
@@ -10149,9 +10169,9 @@ window.__QUANT_DATA__ = {
         "note": "Tracersは奇数月分配＆超低コスト。1489は同一指数の東証ETFで長期実測プロキシ。",
         "color": "#10b981",
         "start": "2017-02-09",
-        "end": "2026-12-14",
-        "latest_price": 3468.0,
-        "ttm_yield_pct": 3.0,
+        "end": "2026-12-17",
+        "latest_price": 3383.0,
+        "ttm_yield_pct": 3.07,
         "div_cagr_3y_pct": -21.53,
         "annual_divs": {
           "2020": 38.6,
@@ -10162,23 +10182,23 @@ window.__QUANT_DATA__ = {
           "2025": 89.0,
           "2026": 104.0
         },
-        "cagr_1y": 26.26,
-        "vol_1y": 18.29,
-        "sharpe_1y": 1.44,
+        "cagr_1y": 23.4,
+        "vol_1y": 18.94,
+        "sharpe_1y": 1.24,
         "mdd_1y": -8.62,
         "win_1y": 69.2,
-        "cagr_3y": 24.92,
-        "vol_3y": 14.54,
-        "sharpe_3y": 1.71,
+        "cagr_3y": 23.91,
+        "vol_3y": 14.81,
+        "sharpe_3y": 1.61,
         "mdd_3y": -8.62,
         "win_3y": 67.6,
-        "cagr_5y": 31.43,
-        "vol_5y": 14.62,
-        "sharpe_5y": 2.15,
+        "cagr_5y": 30.79,
+        "vol_5y": 14.8,
+        "sharpe_5y": 2.08,
         "mdd_5y": -8.62,
         "win_5y": 72.1,
-        "cagr_all": 16.97,
-        "sharpe_all": 1.09,
+        "cagr_all": 16.67,
+        "sharpe_all": 1.06,
         "mdd_all": -30.03,
         "usd_cagr_1y": null,
         "usd_cagr_3y": null,
@@ -10207,9 +10227,9 @@ window.__QUANT_DATA__ = {
         "note": "財務健全＋10年連続配当フィルタ。分配金に米国現地課税10%あり。",
         "color": "#3b82f6",
         "start": "2011-10-20",
-        "end": "2026-12-15",
-        "latest_price": 33.22,
-        "ttm_yield_pct": 3.18,
+        "end": "2026-12-18",
+        "latest_price": 34.25,
+        "ttm_yield_pct": 3.09,
         "div_cagr_3y_pct": 6.05,
         "annual_divs": {
           "2020": 0.68,
@@ -10220,27 +10240,27 @@ window.__QUANT_DATA__ = {
           "2025": 1.05,
           "2026": 1.06
         },
-        "cagr_1y": 27.41,
-        "vol_1y": 17.15,
-        "sharpe_1y": 1.6,
+        "cagr_1y": 31.0,
+        "vol_1y": 16.27,
+        "sharpe_1y": 1.91,
         "mdd_1y": -7.61,
         "win_1y": 69.2,
-        "cagr_3y": 18.87,
-        "vol_3y": 14.66,
-        "sharpe_3y": 1.29,
+        "cagr_3y": 20.04,
+        "vol_3y": 14.36,
+        "sharpe_3y": 1.4,
         "mdd_3y": -16.18,
         "win_3y": 64.9,
-        "cagr_5y": 17.29,
-        "vol_5y": 15.41,
-        "sharpe_5y": 1.12,
+        "cagr_5y": 17.99,
+        "vol_5y": 15.24,
+        "sharpe_5y": 1.18,
         "mdd_5y": -16.18,
         "win_5y": 63.9,
-        "cagr_all": 18.74,
-        "sharpe_all": 1.18,
+        "cagr_all": 18.98,
+        "sharpe_all": 1.2,
         "mdd_all": -22.14,
-        "usd_cagr_1y": 23.42,
-        "usd_cagr_3y": 15.25,
-        "usd_cagr_5y": 9.45,
+        "usd_cagr_1y": 26.95,
+        "usd_cagr_3y": 16.4,
+        "usd_cagr_5y": 10.11,
         "dip_months_5y": [
           9,
           4
@@ -10265,10 +10285,10 @@ window.__QUANT_DATA__ = {
         "note": "約500〜600銘柄の超分散高配当。大型バリュー中心で値動き安定。",
         "color": "#06b6d4",
         "start": "2008-01-02",
-        "end": "2026-12-15",
-        "latest_price": 153.63,
-        "ttm_yield_pct": 2.39,
-        "div_cagr_3y_pct": 3.1,
+        "end": "2026-12-18",
+        "latest_price": 158.1,
+        "ttm_yield_pct": 2.33,
+        "div_cagr_3y_pct": 1.85,
         "annual_divs": {
           "2020": 2.91,
           "2021": 3.1,
@@ -10278,27 +10298,27 @@ window.__QUANT_DATA__ = {
           "2025": 3.5,
           "2026": 2.73
         },
-        "cagr_1y": 11.04,
-        "vol_1y": 12.38,
-        "sharpe_1y": 0.89,
+        "cagr_1y": 13.98,
+        "vol_1y": 11.81,
+        "sharpe_1y": 1.18,
         "mdd_1y": -6.38,
         "win_1y": 61.5,
-        "cagr_3y": 19.19,
-        "vol_3y": 12.22,
-        "sharpe_3y": 1.57,
+        "cagr_3y": 20.29,
+        "vol_3y": 11.99,
+        "sharpe_3y": 1.69,
         "mdd_3y": -12.64,
         "win_3y": 64.9,
-        "cagr_5y": 18.6,
-        "vol_5y": 14.01,
-        "sharpe_5y": 1.33,
+        "cagr_5y": 19.26,
+        "vol_5y": 13.89,
+        "sharpe_5y": 1.39,
         "mdd_5y": -12.64,
         "win_5y": 62.3,
-        "cagr_all": 11.93,
-        "sharpe_all": 0.69,
+        "cagr_all": 12.09,
+        "sharpe_all": 0.7,
         "mdd_all": -50.14,
-        "usd_cagr_1y": 7.57,
-        "usd_cagr_3y": 15.56,
-        "usd_cagr_5y": 10.67,
+        "usd_cagr_1y": 10.45,
+        "usd_cagr_3y": 16.64,
+        "usd_cagr_5y": 11.3,
         "dip_months_5y": [
           9,
           12
@@ -10323,10 +10343,10 @@ window.__QUANT_DATA__ = {
         "note": "5年以上連続増配＋配当性向75%未満。利回りより増配と株価成長重視。",
         "color": "#a855f7",
         "start": "2014-06-12",
-        "end": "2026-12-15",
-        "latest_price": 75.88,
-        "ttm_yield_pct": 1.97,
-        "div_cagr_3y_pct": 16.45,
+        "end": "2026-12-18",
+        "latest_price": 78.07,
+        "ttm_yield_pct": 2.02,
+        "div_cagr_3y_pct": 18.55,
         "annual_divs": {
           "2020": 1.03,
           "2021": 1.07,
@@ -10334,29 +10354,29 @@ window.__QUANT_DATA__ = {
           "2023": 1.32,
           "2024": 1.39,
           "2025": 1.45,
-          "2026": 1.05
+          "2026": 1.58
         },
-        "cagr_1y": 13.43,
-        "vol_1y": 12.78,
-        "sharpe_1y": 1.05,
+        "cagr_1y": 17.16,
+        "vol_1y": 11.87,
+        "sharpe_1y": 1.45,
         "mdd_1y": -5.75,
         "win_1y": 61.5,
-        "cagr_3y": 19.37,
-        "vol_3y": 11.82,
-        "sharpe_3y": 1.64,
+        "cagr_3y": 20.74,
+        "vol_3y": 11.46,
+        "sharpe_3y": 1.81,
         "mdd_3y": -12.06,
         "win_3y": 67.6,
-        "cagr_5y": 17.9,
-        "vol_5y": 13.65,
-        "sharpe_5y": 1.31,
+        "cagr_5y": 18.71,
+        "vol_5y": 13.47,
+        "sharpe_5y": 1.39,
         "mdd_5y": -12.06,
         "win_5y": 63.9,
-        "cagr_all": 16.0,
-        "sharpe_all": 1.04,
+        "cagr_all": 16.32,
+        "sharpe_all": 1.06,
         "mdd_all": -22.52,
-        "usd_cagr_1y": 9.88,
-        "usd_cagr_3y": 15.73,
-        "usd_cagr_5y": 10.02,
+        "usd_cagr_1y": 13.54,
+        "usd_cagr_3y": 17.07,
+        "usd_cagr_5y": 10.79,
         "dip_months_5y": [
           9,
           12
@@ -10381,9 +10401,9 @@ window.__QUANT_DATA__ = {
         "note": "ROE・財務健全性・配当持続性で厳選。減配リスクと暴落耐性を重視。",
         "color": "#f59e0b",
         "start": "2015-10-16",
-        "end": "2026-12-14",
-        "latest_price": 5570.0,
-        "ttm_yield_pct": 2.62,
+        "end": "2026-12-17",
+        "latest_price": 5440.0,
+        "ttm_yield_pct": 2.68,
         "div_cagr_3y_pct": 28.38,
         "annual_divs": {
           "2020": 57.0,
@@ -10394,30 +10414,30 @@ window.__QUANT_DATA__ = {
           "2025": 104.0,
           "2026": 146.0
         },
-        "cagr_1y": 24.43,
-        "vol_1y": 15.76,
-        "sharpe_1y": 1.55,
+        "cagr_1y": 21.75,
+        "vol_1y": 16.26,
+        "sharpe_1y": 1.34,
         "mdd_1y": -7.0,
         "win_1y": 69.2,
-        "cagr_3y": 23.25,
-        "vol_3y": 12.42,
-        "sharpe_3y": 1.87,
+        "cagr_3y": 22.31,
+        "vol_3y": 12.64,
+        "sharpe_3y": 1.77,
         "mdd_3y": -7.0,
         "win_3y": 64.9,
-        "cagr_5y": 24.67,
-        "vol_5y": 11.84,
-        "sharpe_5y": 2.08,
+        "cagr_5y": 24.09,
+        "vol_5y": 11.97,
+        "sharpe_5y": 2.01,
         "mdd_5y": -7.0,
         "win_5y": 72.1,
-        "cagr_all": 12.91,
-        "sharpe_all": 0.96,
+        "cagr_all": 12.67,
+        "sharpe_all": 0.94,
         "mdd_all": -24.78,
         "usd_cagr_1y": null,
         "usd_cagr_3y": null,
         "usd_cagr_5y": null,
         "dip_months_5y": [
           9,
-          3
+          12
         ],
         "strong_months_5y": [
           1,
@@ -10439,9 +10459,9 @@ window.__QUANT_DATA__ = {
         "note": "TOPIX100（超大型株）から予想配当利回り上位40銘柄を厳選。",
         "color": "#ec4899",
         "start": "2017-09-22",
-        "end": "2026-12-14",
-        "latest_price": 3254.0,
-        "ttm_yield_pct": 2.49,
+        "end": "2026-12-17",
+        "latest_price": 3175.0,
+        "ttm_yield_pct": 2.55,
         "div_cagr_3y_pct": 32.4,
         "annual_divs": {
           "2020": 31.5,
@@ -10452,30 +10472,30 @@ window.__QUANT_DATA__ = {
           "2025": 65.0,
           "2026": 81.0
         },
-        "cagr_1y": 28.49,
-        "vol_1y": 16.78,
-        "sharpe_1y": 1.7,
+        "cagr_1y": 25.61,
+        "vol_1y": 17.59,
+        "sharpe_1y": 1.46,
         "mdd_1y": -6.68,
         "win_1y": 69.2,
-        "cagr_3y": 27.38,
-        "vol_3y": 14.2,
-        "sharpe_3y": 1.93,
+        "cagr_3y": 26.37,
+        "vol_3y": 14.52,
+        "sharpe_3y": 1.82,
         "mdd_3y": -8.03,
         "win_3y": 70.3,
-        "cagr_5y": 27.6,
-        "vol_5y": 12.99,
-        "sharpe_5y": 2.12,
+        "cagr_5y": 26.99,
+        "vol_5y": 13.2,
+        "sharpe_5y": 2.04,
         "mdd_5y": -8.03,
         "win_5y": 73.8,
-        "cagr_all": 16.24,
-        "sharpe_all": 1.08,
+        "cagr_all": 15.93,
+        "sharpe_all": 1.05,
         "mdd_all": -26.82,
         "usd_cagr_1y": null,
         "usd_cagr_3y": null,
         "usd_cagr_5y": null,
         "dip_months_5y": [
           9,
-          4
+          12
         ],
         "strong_months_5y": [
           1,
@@ -10497,9 +10517,9 @@ window.__QUANT_DATA__ = {
         "note": "日本株＋J-REITから予想利回り上位25銘柄を均等組入。利回り重視型。",
         "color": "#f97316",
         "start": "2020-08-24",
-        "end": "2026-12-14",
-        "latest_price": 3529.0,
-        "ttm_yield_pct": 4.56,
+        "end": "2026-12-17",
+        "latest_price": 3479.0,
+        "ttm_yield_pct": 4.63,
         "div_cagr_3y_pct": 15.31,
         "annual_divs": {
           "2020": 18.0,
@@ -10510,23 +10530,23 @@ window.__QUANT_DATA__ = {
           "2025": 73.0,
           "2026": 161.0
         },
-        "cagr_1y": 10.85,
-        "vol_1y": 14.11,
-        "sharpe_1y": 0.77,
+        "cagr_1y": 9.4,
+        "vol_1y": 14.23,
+        "sharpe_1y": 0.66,
         "mdd_1y": -9.12,
-        "win_1y": 46.2,
-        "cagr_3y": 15.3,
-        "vol_3y": 11.51,
-        "sharpe_3y": 1.33,
+        "win_1y": 38.5,
+        "cagr_3y": 14.77,
+        "vol_3y": 11.58,
+        "sharpe_3y": 1.28,
         "mdd_3y": -9.12,
-        "win_3y": 59.5,
-        "cagr_5y": 18.94,
-        "vol_5y": 10.68,
-        "sharpe_5y": 1.77,
+        "win_3y": 56.8,
+        "cagr_5y": 18.61,
+        "vol_5y": 10.73,
+        "sharpe_5y": 1.73,
         "mdd_5y": -9.12,
-        "win_5y": 67.2,
-        "cagr_all": 18.57,
-        "sharpe_all": 1.63,
+        "win_5y": 65.6,
+        "cagr_all": 18.31,
+        "sharpe_all": 1.6,
         "mdd_all": -9.12,
         "usd_cagr_1y": null,
         "usd_cagr_3y": null,
@@ -10667,7 +10687,7 @@ window.__QUANT_DATA__ = {
           231.6,
           223.5,
           218.9,
-          215.4
+          215.0
         ],
         "1489_tracers": [
           100.0,
@@ -10730,7 +10750,7 @@ window.__QUANT_DATA__ = {
           384.1,
           387.3,
           387.7,
-          380.4
+          371.1
         ],
         "schd_jpy": [
           100.0,
@@ -10793,7 +10813,7 @@ window.__QUANT_DATA__ = {
           196.0,
           216.1,
           216.4,
-          207.3
+          213.6
         ],
         "vym_jpy": [
           100.0,
@@ -10856,7 +10876,7 @@ window.__QUANT_DATA__ = {
           216.8,
           229.3,
           227.0,
-          220.5
+          226.9
         ],
         "dgro_jpy": [
           100.0,
@@ -10919,7 +10939,7 @@ window.__QUANT_DATA__ = {
           206.9,
           222.9,
           222.3,
-          214.0
+          221.6
         ],
         "1478_jpy": [
           100.0,
@@ -10982,7 +11002,7 @@ window.__QUANT_DATA__ = {
           281.8,
           286.8,
           294.3,
-          292.9
+          286.0
         ],
         "1651_jpy": [
           100.0,
@@ -11045,7 +11065,7 @@ window.__QUANT_DATA__ = {
           338.4,
           340.4,
           345.5,
-          336.6
+          328.5
         ],
         "2564_jpy": [
           100.0,
@@ -11108,7 +11128,7 @@ window.__QUANT_DATA__ = {
           237.0,
           232.7,
           231.0,
-          231.8
+          228.5
         ]
       }
     },
@@ -11190,7 +11210,7 @@ window.__QUANT_DATA__ = {
           185.4,
           178.9,
           175.2,
-          172.4
+          172.1
         ],
         "1489_tracers": [
           100.0,
@@ -11229,7 +11249,7 @@ window.__QUANT_DATA__ = {
           201.9,
           203.6,
           203.7,
-          199.9
+          195.0
         ],
         "schd_jpy": [
           100.0,
@@ -11268,7 +11288,7 @@ window.__QUANT_DATA__ = {
           157.6,
           173.7,
           174.0,
-          166.7
+          171.8
         ],
         "vym_jpy": [
           100.0,
@@ -11307,7 +11327,7 @@ window.__QUANT_DATA__ = {
           166.3,
           175.9,
           174.1,
-          169.1
+          174.0
         ],
         "dgro_jpy": [
           100.0,
@@ -11346,7 +11366,7 @@ window.__QUANT_DATA__ = {
           165.4,
           178.2,
           177.8,
-          171.1
+          177.2
         ],
         "1478_jpy": [
           100.0,
@@ -11385,7 +11405,7 @@ window.__QUANT_DATA__ = {
           184.5,
           187.8,
           192.6,
-          191.7
+          187.2
         ],
         "1651_jpy": [
           100.0,
@@ -11424,7 +11444,7 @@ window.__QUANT_DATA__ = {
           216.2,
           217.4,
           220.7,
-          215.0
+          209.8
         ],
         "2564_jpy": [
           100.0,
@@ -11463,7 +11483,7 @@ window.__QUANT_DATA__ = {
           157.8,
           154.9,
           153.8,
-          154.3
+          152.1
         ]
       }
     },
@@ -11497,7 +11517,7 @@ window.__QUANT_DATA__ = {
           122.8,
           118.5,
           116.1,
-          114.3
+          114.1
         ],
         "1489_tracers": [
           100.0,
@@ -11512,7 +11532,7 @@ window.__QUANT_DATA__ = {
           126.4,
           127.4,
           127.6,
-          125.2
+          122.1
         ],
         "schd_jpy": [
           100.0,
@@ -11527,7 +11547,7 @@ window.__QUANT_DATA__ = {
           122.3,
           134.8,
           135.0,
-          129.3
+          133.3
         ],
         "vym_jpy": [
           100.0,
@@ -11542,7 +11562,7 @@ window.__QUANT_DATA__ = {
           110.8,
           117.2,
           116.0,
-          112.7
+          115.9
         ],
         "dgro_jpy": [
           100.0,
@@ -11557,7 +11577,7 @@ window.__QUANT_DATA__ = {
           110.8,
           119.4,
           119.1,
-          114.6
+          118.7
         ],
         "1478_jpy": [
           100.0,
@@ -11572,7 +11592,7 @@ window.__QUANT_DATA__ = {
           118.9,
           121.1,
           124.2,
-          123.6
+          120.7
         ],
         "1651_jpy": [
           100.0,
@@ -11587,7 +11607,7 @@ window.__QUANT_DATA__ = {
           126.9,
           127.6,
           129.6,
-          126.2
+          123.2
         ],
         "2564_jpy": [
           100.0,
@@ -11602,7 +11622,7 @@ window.__QUANT_DATA__ = {
           111.3,
           109.3,
           108.5,
-          108.9
+          107.3
         ]
       }
     },
@@ -11622,7 +11642,7 @@ window.__QUANT_DATA__ = {
         "9": 0.6,
         "10": 0.67,
         "11": 3.25,
-        "12": 1.87
+        "12": 1.47
       },
       {
         "id": "schd_jpy",
@@ -11639,7 +11659,7 @@ window.__QUANT_DATA__ = {
         "9": -2.78,
         "10": 5.82,
         "11": 2.64,
-        "12": -0.57
+        "12": -0.09
       },
       {
         "id": "vym_jpy",
@@ -11656,7 +11676,7 @@ window.__QUANT_DATA__ = {
         "9": -1.74,
         "10": 5.59,
         "11": 2.52,
-        "12": -0.39
+        "12": 0.07
       },
       {
         "id": "dgro_jpy",
@@ -11673,7 +11693,7 @@ window.__QUANT_DATA__ = {
         "9": -1.69,
         "10": 5.48,
         "11": 2.66,
-        "12": -0.69
+        "12": -0.12
       },
       {
         "id": "1478_jpy",
@@ -11690,7 +11710,7 @@ window.__QUANT_DATA__ = {
         "9": -0.4,
         "10": 1.78,
         "11": 3.36,
-        "12": 1.1
+        "12": 0.71
       },
       {
         "id": "1651_jpy",
@@ -11707,7 +11727,7 @@ window.__QUANT_DATA__ = {
         "9": 0.43,
         "10": 1.23,
         "11": 3.04,
-        "12": 1.03
+        "12": 0.64
       },
       {
         "id": "2564_jpy",
@@ -11724,7 +11744,7 @@ window.__QUANT_DATA__ = {
         "9": -1.36,
         "10": -0.39,
         "11": 2.07,
-        "12": 1.93
+        "12": 1.7
       }
     ],
     "monthly_3y": [
@@ -11743,7 +11763,7 @@ window.__QUANT_DATA__ = {
         "9": 0.03,
         "10": 1.46,
         "11": 2.06,
-        "12": 1.18
+        "12": 0.58
       },
       {
         "id": "schd_jpy",
@@ -11760,7 +11780,7 @@ window.__QUANT_DATA__ = {
         "9": -2.75,
         "10": 6.42,
         "11": 2.7,
-        "12": -1.12
+        "12": -0.39
       },
       {
         "id": "vym_jpy",
@@ -11777,7 +11797,7 @@ window.__QUANT_DATA__ = {
         "9": -1.13,
         "10": 5.34,
         "11": 2.7,
-        "12": -0.69
+        "12": 0.01
       },
       {
         "id": "dgro_jpy",
@@ -11794,7 +11814,7 @@ window.__QUANT_DATA__ = {
         "9": -0.72,
         "10": 5.79,
         "11": 2.49,
-        "12": -1.04
+        "12": -0.18
       },
       {
         "id": "1478_jpy",
@@ -11811,7 +11831,7 @@ window.__QUANT_DATA__ = {
         "9": -0.47,
         "10": 2.66,
         "11": 2.33,
-        "12": 1.68
+        "12": 1.09
       },
       {
         "id": "1651_jpy",
@@ -11828,7 +11848,7 @@ window.__QUANT_DATA__ = {
         "9": -0.25,
         "10": 1.98,
         "11": 2.55,
-        "12": 1.06
+        "12": 0.47
       },
       {
         "id": "2564_jpy",
@@ -11845,7 +11865,7 @@ window.__QUANT_DATA__ = {
         "9": -1.25,
         "10": -1.16,
         "11": 1.27,
-        "12": 1.38
+        "12": 1.03
       }
     ],
     "monthly_1y": [
@@ -11864,7 +11884,7 @@ window.__QUANT_DATA__ = {
         "9": -0.7,
         "10": 0.84,
         "11": 0.08,
-        "12": 0.49
+        "12": -0.72
       },
       {
         "id": "schd_jpy",
@@ -11881,7 +11901,7 @@ window.__QUANT_DATA__ = {
         "9": -7.61,
         "10": 10.27,
         "11": 0.15,
-        "12": -1.86
+        "12": -0.39
       },
       {
         "id": "vym_jpy",
@@ -11898,7 +11918,7 @@ window.__QUANT_DATA__ = {
         "9": -6.38,
         "10": 5.77,
         "11": -1.02,
-        "12": -1.71
+        "12": -0.32
       },
       {
         "id": "dgro_jpy",
@@ -11915,7 +11935,7 @@ window.__QUANT_DATA__ = {
         "9": -5.75,
         "10": 7.75,
         "11": -0.26,
-        "12": -1.88
+        "12": -0.16
       },
       {
         "id": "1478_jpy",
@@ -11932,7 +11952,7 @@ window.__QUANT_DATA__ = {
         "9": -0.89,
         "10": 1.79,
         "11": 2.6,
-        "12": 1.01
+        "12": -0.15
       },
       {
         "id": "1651_jpy",
@@ -11949,7 +11969,7 @@ window.__QUANT_DATA__ = {
         "9": -0.3,
         "10": 0.57,
         "11": 1.51,
-        "12": 0.68
+        "12": -0.51
       },
       {
         "id": "2564_jpy",
@@ -11966,12 +11986,12 @@ window.__QUANT_DATA__ = {
         "9": -2.57,
         "10": -1.83,
         "11": -0.71,
-        "12": 1.5
+        "12": 0.79
       }
     ]
   },
   "forecast": {
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-17",
     "n_sims": 5000,
     "method": "過去15〜18年の同月リターン分布＋直近5年トレンド縮小ブレンド（5,000回モンテカルロ）",
     "future_dates": [
@@ -11996,15 +12016,15 @@ window.__QUANT_DATA__ = {
         "category": "高配当",
         "n_years": 9.8,
         "m6_med_pct": 9.2,
-        "m6_p25_pct": 1.0,
+        "m6_p25_pct": 0.9,
         "m6_p75_pct": 18.1,
-        "m6_prob_up": 77.6,
-        "m12_med_pct": 20.5,
-        "m12_p25_pct": 8.4,
-        "m12_p75_pct": 33.1,
-        "m12_p10_pct": -0.7,
-        "m12_p90_pct": 45.1,
-        "m12_prob_up": 88.9
+        "m6_prob_up": 77.5,
+        "m12_med_pct": 20.1,
+        "m12_p25_pct": 8.1,
+        "m12_p75_pct": 32.7,
+        "m12_p10_pct": -1.3,
+        "m12_p90_pct": 44.7,
+        "m12_prob_up": 88.3
       },
       {
         "key": "SCHD_JPY",
@@ -12014,13 +12034,13 @@ window.__QUANT_DATA__ = {
         "m6_med_pct": 7.0,
         "m6_p25_pct": -1.3,
         "m6_p75_pct": 15.4,
-        "m6_prob_up": 71.5,
-        "m12_med_pct": 18.4,
-        "m12_p25_pct": 6.8,
-        "m12_p75_pct": 30.6,
-        "m12_p10_pct": -3.0,
-        "m12_p90_pct": 43.2,
-        "m12_prob_up": 86.0
+        "m6_prob_up": 71.6,
+        "m12_med_pct": 18.7,
+        "m12_p25_pct": 7.0,
+        "m12_p75_pct": 30.9,
+        "m12_p10_pct": -2.7,
+        "m12_p90_pct": 43.6,
+        "m12_prob_up": 86.5
       },
       {
         "key": "1629.T",
@@ -12029,14 +12049,14 @@ window.__QUANT_DATA__ = {
         "n_years": 17.9,
         "m6_med_pct": 8.4,
         "m6_p25_pct": -0.7,
-        "m6_p75_pct": 18.6,
-        "m6_prob_up": 73.4,
-        "m12_med_pct": 17.4,
-        "m12_p25_pct": 4.6,
-        "m12_p75_pct": 33.2,
-        "m12_p10_pct": -6.1,
-        "m12_p90_pct": 47.7,
-        "m12_prob_up": 81.9
+        "m6_p75_pct": 18.5,
+        "m6_prob_up": 73.3,
+        "m12_med_pct": 17.1,
+        "m12_p25_pct": 4.3,
+        "m12_p75_pct": 32.9,
+        "m12_p10_pct": -6.5,
+        "m12_p90_pct": 47.3,
+        "m12_prob_up": 81.5
       },
       {
         "key": "1321.T",
@@ -12047,44 +12067,28 @@ window.__QUANT_DATA__ = {
         "m6_p25_pct": -2.0,
         "m6_p75_pct": 18.0,
         "m6_prob_up": 70.3,
-        "m12_med_pct": 14.7,
-        "m12_p25_pct": 0.9,
-        "m12_p75_pct": 29.2,
-        "m12_p10_pct": -9.5,
-        "m12_p90_pct": 43.3,
-        "m12_prob_up": 76.6
+        "m12_med_pct": 14.9,
+        "m12_p25_pct": 1.1,
+        "m12_p75_pct": 29.4,
+        "m12_p10_pct": -9.3,
+        "m12_p90_pct": 43.5,
+        "m12_prob_up": 77.1
       },
       {
         "key": "1631.T",
         "label": "銀行 (1631)",
         "category": "金融",
         "n_years": 18.8,
-        "m6_med_pct": 8.3,
+        "m6_med_pct": 8.2,
         "m6_p25_pct": -4.8,
         "m6_p75_pct": 22.1,
         "m6_prob_up": 66.2,
-        "m12_med_pct": 14.5,
-        "m12_p25_pct": -3.8,
-        "m12_p75_pct": 35.1,
-        "m12_p10_pct": -18.1,
-        "m12_p90_pct": 55.8,
-        "m12_prob_up": 70.5
-      },
-      {
-        "key": "1632.T",
-        "label": "金融(除く銀行) (1632)",
-        "category": "金融",
-        "n_years": 18.8,
-        "m6_med_pct": 6.7,
-        "m6_p25_pct": -5.9,
-        "m6_p75_pct": 20.5,
-        "m6_prob_up": 63.7,
-        "m12_med_pct": 13.2,
-        "m12_p25_pct": -4.6,
-        "m12_p75_pct": 33.0,
-        "m12_p10_pct": -18.6,
-        "m12_p90_pct": 52.4,
-        "m12_prob_up": 69.0
+        "m12_med_pct": 14.4,
+        "m12_p25_pct": -3.9,
+        "m12_p75_pct": 34.9,
+        "m12_p10_pct": -18.2,
+        "m12_p90_pct": 55.7,
+        "m12_prob_up": 70.3
       },
       {
         "key": "1306.T",
@@ -12103,20 +12107,36 @@ window.__QUANT_DATA__ = {
         "m12_prob_up": 77.9
       },
       {
+        "key": "1632.T",
+        "label": "金融(除く銀行) (1632)",
+        "category": "金融",
+        "n_years": 18.8,
+        "m6_med_pct": 6.7,
+        "m6_p25_pct": -5.9,
+        "m6_p75_pct": 20.5,
+        "m6_prob_up": 63.7,
+        "m12_med_pct": 13.1,
+        "m12_p25_pct": -4.7,
+        "m12_p75_pct": 32.9,
+        "m12_p10_pct": -18.7,
+        "m12_p90_pct": 52.3,
+        "m12_prob_up": 68.7
+      },
+      {
         "key": "1618.T",
         "label": "エネルギー資源 (1618)",
         "category": "資源・素材",
         "n_years": 18.8,
-        "m6_med_pct": 7.5,
+        "m6_med_pct": 7.4,
         "m6_p25_pct": -3.8,
         "m6_p75_pct": 19.9,
-        "m6_prob_up": 67.5,
-        "m12_med_pct": 11.6,
-        "m12_p25_pct": -6.4,
-        "m12_p75_pct": 32.2,
-        "m12_p10_pct": -20.8,
-        "m12_p90_pct": 51.4,
-        "m12_prob_up": 66.6
+        "m6_prob_up": 67.3,
+        "m12_med_pct": 11.4,
+        "m12_p25_pct": -6.6,
+        "m12_p75_pct": 31.7,
+        "m12_p10_pct": -21.2,
+        "m12_p90_pct": 51.2,
+        "m12_prob_up": 66.3
       },
       {
         "key": "1619.T",
@@ -12129,10 +12149,42 @@ window.__QUANT_DATA__ = {
         "m6_prob_up": 68.9,
         "m12_med_pct": 11.2,
         "m12_p25_pct": -1.4,
-        "m12_p75_pct": 25.4,
+        "m12_p75_pct": 25.3,
         "m12_p10_pct": -12.2,
         "m12_p90_pct": 38.9,
         "m12_prob_up": 72.5
+      },
+      {
+        "key": "1625.T",
+        "label": "電機・精密 (1625)",
+        "category": "外需・製造",
+        "n_years": 18.8,
+        "m6_med_pct": 8.2,
+        "m6_p25_pct": -3.1,
+        "m6_p75_pct": 19.4,
+        "m6_prob_up": 68.5,
+        "m12_med_pct": 10.7,
+        "m12_p25_pct": -4.7,
+        "m12_p75_pct": 28.9,
+        "m12_p10_pct": -17.7,
+        "m12_p90_pct": 47.4,
+        "m12_prob_up": 67.3
+      },
+      {
+        "key": "1624.T",
+        "label": "機械 (1624)",
+        "category": "外需・製造",
+        "n_years": 18.8,
+        "m6_med_pct": 7.9,
+        "m6_p25_pct": -3.2,
+        "m6_p75_pct": 20.3,
+        "m6_prob_up": 68.6,
+        "m12_med_pct": 10.4,
+        "m12_p25_pct": -5.8,
+        "m12_p75_pct": 28.7,
+        "m12_p10_pct": -18.6,
+        "m12_p90_pct": 45.6,
+        "m12_prob_up": 66.2
       },
       {
         "key": "1630.T",
@@ -12142,45 +12194,13 @@ window.__QUANT_DATA__ = {
         "m6_med_pct": 5.6,
         "m6_p25_pct": -3.3,
         "m6_p75_pct": 14.7,
-        "m6_prob_up": 66.3,
-        "m12_med_pct": 10.5,
-        "m12_p25_pct": -1.3,
-        "m12_p75_pct": 22.5,
-        "m12_p10_pct": -10.7,
-        "m12_p90_pct": 33.9,
-        "m12_prob_up": 72.4
-      },
-      {
-        "key": "1625.T",
-        "label": "電機・精密 (1625)",
-        "category": "外需・製造",
-        "n_years": 18.8,
-        "m6_med_pct": 8.1,
-        "m6_p25_pct": -3.1,
-        "m6_p75_pct": 19.4,
-        "m6_prob_up": 68.5,
-        "m12_med_pct": 10.3,
-        "m12_p25_pct": -5.0,
-        "m12_p75_pct": 28.7,
-        "m12_p10_pct": -18.0,
-        "m12_p90_pct": 47.1,
-        "m12_prob_up": 66.7
-      },
-      {
-        "key": "1624.T",
-        "label": "機械 (1624)",
-        "category": "外需・製造",
-        "n_years": 18.8,
-        "m6_med_pct": 7.9,
-        "m6_p25_pct": -3.3,
-        "m6_p75_pct": 20.3,
-        "m6_prob_up": 68.5,
+        "m6_prob_up": 66.2,
         "m12_med_pct": 10.2,
-        "m12_p25_pct": -6.1,
-        "m12_p75_pct": 28.5,
-        "m12_p10_pct": -18.7,
-        "m12_p90_pct": 45.3,
-        "m12_prob_up": 65.8
+        "m12_p25_pct": -1.6,
+        "m12_p75_pct": 22.3,
+        "m12_p10_pct": -10.9,
+        "m12_p90_pct": 33.6,
+        "m12_prob_up": 71.8
       },
       {
         "key": "1626.T",
@@ -12188,47 +12208,15 @@ window.__QUANT_DATA__ = {
         "category": "内需・グロース",
         "n_years": 18.8,
         "m6_med_pct": 5.7,
-        "m6_p25_pct": -2.0,
+        "m6_p25_pct": -1.9,
         "m6_p75_pct": 13.9,
-        "m6_prob_up": 69.4,
-        "m12_med_pct": 9.7,
+        "m6_prob_up": 69.5,
+        "m12_med_pct": 9.8,
         "m12_p25_pct": -1.3,
-        "m12_p75_pct": 21.6,
+        "m12_p75_pct": 21.7,
         "m12_p10_pct": -10.9,
-        "m12_p90_pct": 34.5,
-        "m12_prob_up": 72.0
-      },
-      {
-        "key": "1622.T",
-        "label": "自動車・輸送機 (1622)",
-        "category": "外需・製造",
-        "n_years": 18.8,
-        "m6_med_pct": 4.3,
-        "m6_p25_pct": -6.7,
-        "m6_p75_pct": 16.2,
-        "m6_prob_up": 60.0,
-        "m12_med_pct": 8.9,
-        "m12_p25_pct": -6.6,
-        "m12_p75_pct": 27.1,
-        "m12_p10_pct": -19.2,
-        "m12_p90_pct": 44.4,
-        "m12_prob_up": 64.8
-      },
-      {
-        "key": "1621.T",
-        "label": "医薬品 (1621)",
-        "category": "ディフェンシブ",
-        "n_years": 18.8,
-        "m6_med_pct": 4.9,
-        "m6_p25_pct": -2.9,
-        "m6_p75_pct": 12.9,
-        "m6_prob_up": 66.2,
-        "m12_med_pct": 8.8,
-        "m12_p25_pct": -3.2,
-        "m12_p75_pct": 22.3,
-        "m12_p10_pct": -12.8,
-        "m12_p90_pct": 34.9,
-        "m12_prob_up": 68.6
+        "m12_p90_pct": 34.6,
+        "m12_prob_up": 72.1
       },
       {
         "key": "1623.T",
@@ -12237,14 +12225,30 @@ window.__QUANT_DATA__ = {
         "n_years": 18.8,
         "m6_med_pct": 6.1,
         "m6_p25_pct": -6.5,
-        "m6_p75_pct": 21.2,
-        "m6_prob_up": 62.0,
-        "m12_med_pct": 8.6,
-        "m12_p25_pct": -10.3,
-        "m12_p75_pct": 30.3,
-        "m12_p10_pct": -24.4,
-        "m12_p90_pct": 53.6,
-        "m12_prob_up": 61.8
+        "m6_p75_pct": 21.3,
+        "m6_prob_up": 62.1,
+        "m12_med_pct": 8.9,
+        "m12_p25_pct": -9.9,
+        "m12_p75_pct": 30.6,
+        "m12_p10_pct": -24.3,
+        "m12_p90_pct": 54.1,
+        "m12_prob_up": 62.2
+      },
+      {
+        "key": "1622.T",
+        "label": "自動車・輸送機 (1622)",
+        "category": "外需・製造",
+        "n_years": 18.8,
+        "m6_med_pct": 4.2,
+        "m6_p25_pct": -6.8,
+        "m6_p75_pct": 16.1,
+        "m6_prob_up": 60.0,
+        "m12_med_pct": 8.5,
+        "m12_p25_pct": -7.0,
+        "m12_p75_pct": 26.7,
+        "m12_p10_pct": -19.5,
+        "m12_p90_pct": 44.1,
+        "m12_prob_up": 64.0
       },
       {
         "key": "1617.T",
@@ -12252,31 +12256,31 @@ window.__QUANT_DATA__ = {
         "category": "ディフェンシブ",
         "n_years": 18.8,
         "m6_med_pct": 5.8,
-        "m6_p25_pct": -1.1,
+        "m6_p25_pct": -1.2,
         "m6_p75_pct": 13.3,
-        "m6_prob_up": 71.5,
-        "m12_med_pct": 8.5,
-        "m12_p25_pct": -1.6,
-        "m12_p75_pct": 19.3,
-        "m12_p10_pct": -10.0,
-        "m12_p90_pct": 29.5,
-        "m12_prob_up": 71.5
+        "m6_prob_up": 71.4,
+        "m12_med_pct": 8.3,
+        "m12_p25_pct": -1.8,
+        "m12_p75_pct": 19.2,
+        "m12_p10_pct": -10.1,
+        "m12_p90_pct": 29.3,
+        "m12_prob_up": 70.9
       },
       {
-        "key": "1633.T",
-        "label": "不動産 (1633)",
-        "category": "内需・金利/建設",
+        "key": "1621.T",
+        "label": "医薬品 (1621)",
+        "category": "ディフェンシブ",
         "n_years": 18.8,
-        "m6_med_pct": 4.5,
-        "m6_p25_pct": -9.7,
-        "m6_p75_pct": 20.5,
-        "m6_prob_up": 57.4,
-        "m12_med_pct": 7.3,
-        "m12_p25_pct": -10.4,
-        "m12_p75_pct": 27.9,
-        "m12_p10_pct": -23.7,
-        "m12_p90_pct": 48.4,
-        "m12_prob_up": 59.6
+        "m6_med_pct": 4.9,
+        "m6_p25_pct": -2.9,
+        "m6_p75_pct": 12.8,
+        "m6_prob_up": 65.9,
+        "m12_med_pct": 8.3,
+        "m12_p25_pct": -3.8,
+        "m12_p75_pct": 21.9,
+        "m12_p10_pct": -13.2,
+        "m12_p90_pct": 34.4,
+        "m12_prob_up": 67.7
       },
       {
         "key": "1620.T",
@@ -12292,23 +12296,23 @@ window.__QUANT_DATA__ = {
         "m12_p75_pct": 19.3,
         "m12_p10_pct": -13.5,
         "m12_p90_pct": 31.2,
-        "m12_prob_up": 66.4
+        "m12_prob_up": 66.5
       },
       {
-        "key": "1628.T",
-        "label": "運輸・物流 (1628)",
-        "category": "内需・物流",
+        "key": "1633.T",
+        "label": "不動産 (1633)",
+        "category": "内需・金利/建設",
         "n_years": 18.8,
-        "m6_med_pct": 3.7,
-        "m6_p25_pct": -3.8,
-        "m6_p75_pct": 11.2,
-        "m6_prob_up": 62.9,
-        "m12_med_pct": 5.8,
-        "m12_p25_pct": -4.9,
-        "m12_p75_pct": 18.0,
-        "m12_p10_pct": -13.8,
-        "m12_p90_pct": 29.5,
-        "m12_prob_up": 64.1
+        "m6_med_pct": 4.5,
+        "m6_p25_pct": -9.8,
+        "m6_p75_pct": 20.5,
+        "m6_prob_up": 57.4,
+        "m12_med_pct": 7.0,
+        "m12_p25_pct": -10.7,
+        "m12_p75_pct": 27.5,
+        "m12_p10_pct": -23.8,
+        "m12_p90_pct": 47.9,
+        "m12_prob_up": 59.2
       },
       {
         "key": "1627.T",
@@ -12321,10 +12325,26 @@ window.__QUANT_DATA__ = {
         "m6_prob_up": 60.0,
         "m12_med_pct": 5.8,
         "m12_p25_pct": -8.0,
-        "m12_p75_pct": 20.7,
+        "m12_p75_pct": 20.8,
         "m12_p10_pct": -20.0,
         "m12_p90_pct": 35.6,
-        "m12_prob_up": 60.4
+        "m12_prob_up": 60.5
+      },
+      {
+        "key": "1628.T",
+        "label": "運輸・物流 (1628)",
+        "category": "内需・物流",
+        "n_years": 18.8,
+        "m6_med_pct": 3.7,
+        "m6_p25_pct": -3.8,
+        "m6_p75_pct": 11.2,
+        "m6_prob_up": 62.8,
+        "m12_med_pct": 5.6,
+        "m12_p25_pct": -5.1,
+        "m12_p75_pct": 17.7,
+        "m12_p10_pct": -13.9,
+        "m12_p90_pct": 29.4,
+        "m12_prob_up": 63.8
       },
       {
         "key": "1343.T",
@@ -12335,9 +12355,9 @@ window.__QUANT_DATA__ = {
         "m6_p25_pct": -5.8,
         "m6_p75_pct": 10.7,
         "m6_prob_up": 57.7,
-        "m12_med_pct": 4.5,
+        "m12_med_pct": 4.6,
         "m12_p25_pct": -6.4,
-        "m12_p75_pct": 16.1,
+        "m12_p75_pct": 16.2,
         "m12_p10_pct": -16.7,
         "m12_p90_pct": 28.4,
         "m12_prob_up": 61.3
@@ -12366,18 +12386,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          87.5,
-          91.6,
-          101.0,
-          90.8,
-          96.4,
-          102.2,
-          103.6,
+          87.7,
+          91.7,
+          101.2,
+          91.0,
+          96.5,
+          102.4,
+          103.8,
+          104.1,
+          108.2,
+          107.7,
           103.9,
-          108.0,
-          107.5,
-          103.7,
-          101.6,
+          101.8,
           100.0
         ],
         "future_dates": [
@@ -12458,7 +12478,7 @@ window.__QUANT_DATA__ = {
           121.0,
           123.2,
           125.2,
-          125.9,
+          125.8,
           128.5,
           130.1,
           134.1,
@@ -12521,18 +12541,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          83.8,
-          88.7,
-          97.9,
-          85.7,
-          99.3,
-          111.0,
-          117.8,
-          107.9,
-          111.2,
-          112.8,
-          107.7,
-          102.3,
+          82.4,
+          87.2,
+          96.2,
+          84.2,
+          97.6,
+          109.1,
+          115.7,
+          106.0,
+          109.3,
+          110.9,
+          105.8,
+          100.5,
           100.0
         ],
         "future_dates": [
@@ -12561,35 +12581,35 @@ window.__QUANT_DATA__ = {
           88.9,
           89.4,
           90.4,
-          90.5
+          90.7
         ],
         "p25": [
           98.0,
           95.9,
           95.7,
-          96.8,
+          96.9,
           97.1,
           98.0,
-          97.5,
+          97.6,
           96.7,
           97.6,
-          98.7,
-          100.3,
-          100.9
+          98.8,
+          100.4,
+          101.1
         ],
         "p50": [
           100.9,
           101.4,
-          102.5,
-          104.7,
-          105.9,
+          102.6,
+          104.8,
+          106.0,
           107.6,
           107.4,
-          106.6,
+          106.7,
           108.1,
-          110.2,
-          113.1,
-          114.7
+          110.3,
+          113.2,
+          114.9
         ],
         "p75": [
           104.5,
@@ -12599,25 +12619,25 @@ window.__QUANT_DATA__ = {
           115.7,
           118.0,
           118.1,
-          117.6,
-          119.9,
-          122.7,
+          117.7,
+          120.0,
+          122.8,
           126.4,
-          129.2
+          129.4
         ],
         "p90": [
           106.7,
           111.5,
-          115.2,
+          115.3,
           120.4,
           124.0,
           127.2,
-          127.9,
-          128.1,
-          131.0,
-          136.0,
-          140.3,
-          143.3
+          128.0,
+          128.2,
+          131.1,
+          136.1,
+          140.4,
+          143.5
         ],
         "seasonal_avg": [
           100.6,
@@ -12627,11 +12647,11 @@ window.__QUANT_DATA__ = {
           106.6,
           108.3,
           108.1,
-          107.4,
-          109.1,
-          111.5,
-          114.3,
-          116.0
+          107.5,
+          109.2,
+          111.6,
+          114.4,
+          116.2
         ],
         "summary_6m": {
           "date": "2027-06",
@@ -12645,13 +12665,13 @@ window.__QUANT_DATA__ = {
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 90.5,
-          "p25": 100.9,
-          "p50": 114.7,
-          "p75": 129.2,
-          "p90": 143.3,
-          "med_ret_pct": 14.7,
-          "prob_up_pct": 76.6
+          "p10": 90.7,
+          "p25": 101.1,
+          "p50": 114.9,
+          "p75": 129.4,
+          "p90": 143.5,
+          "med_ret_pct": 14.9,
+          "prob_up_pct": 77.1
         }
       },
       "1489.T": {
@@ -12676,18 +12696,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          79.9,
-          84.6,
-          95.2,
-          87.0,
-          88.1,
-          92.3,
+          81.9,
+          86.8,
+          97.6,
+          89.2,
           90.3,
-          97.7,
-          101.7,
-          101.0,
-          101.8,
-          101.9,
+          94.6,
+          92.6,
+          100.2,
+          104.2,
+          103.5,
+          104.4,
+          104.5,
           100.0
         ],
         "future_dates": [
@@ -12715,8 +12735,8 @@ window.__QUANT_DATA__ = {
           96.3,
           97.9,
           97.4,
-          98.6,
-          99.3
+          98.5,
+          98.7
         ],
         "p25": [
           101.0,
@@ -12724,13 +12744,13 @@ window.__QUANT_DATA__ = {
           99.0,
           99.5,
           100.5,
-          101.0,
+          100.9,
           102.3,
           103.7,
           106.1,
-          106.2,
-          108.2,
-          108.4
+          106.1,
+          108.1,
+          108.1
         ],
         "p50": [
           104.1,
@@ -12739,12 +12759,12 @@ window.__QUANT_DATA__ = {
           106.9,
           108.2,
           109.2,
-          111.2,
+          111.1,
           113.0,
-          116.2,
-          116.9,
-          119.2,
-          120.5
+          116.1,
+          116.8,
+          119.1,
+          120.1
         ],
         "p75": [
           107.4,
@@ -12753,26 +12773,26 @@ window.__QUANT_DATA__ = {
           114.7,
           116.7,
           118.1,
-          120.4,
-          123.0,
+          120.3,
+          122.9,
           126.8,
-          128.1,
-          131.4,
-          133.1
+          128.0,
+          131.3,
+          132.7
         ],
         "p90": [
           113.4,
           117.8,
-          120.2,
+          120.1,
           121.6,
           124.3,
-          125.9,
-          129.0,
+          125.8,
+          128.9,
           131.9,
-          137.3,
-          138.9,
+          137.2,
+          138.8,
           142.5,
-          145.1
+          144.7
         ],
         "seasonal_avg": [
           104.8,
@@ -12786,27 +12806,27 @@ window.__QUANT_DATA__ = {
           117.1,
           118.0,
           120.4,
-          121.8
+          121.5
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 94.1,
-          "p25": 101.0,
+          "p25": 100.9,
           "p50": 109.2,
           "p75": 118.1,
-          "p90": 125.9,
+          "p90": 125.8,
           "med_ret_pct": 9.2,
-          "prob_up_pct": 77.6
+          "prob_up_pct": 77.5
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 99.3,
-          "p25": 108.4,
-          "p50": 120.5,
-          "p75": 133.1,
-          "p90": 145.1,
-          "med_ret_pct": 20.5,
-          "prob_up_pct": 88.9
+          "p10": 98.7,
+          "p25": 108.1,
+          "p50": 120.1,
+          "p75": 132.7,
+          "p90": 144.7,
+          "med_ret_pct": 20.1,
+          "prob_up_pct": 88.3
         }
       },
       "SCHD_JPY": {
@@ -12831,18 +12851,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          77.3,
-          82.3,
-          89.2,
-          89.1,
-          93.3,
-          94.1,
-          94.0,
-          98.2,
-          102.3,
-          94.5,
-          104.2,
-          104.4,
+          75.0,
+          79.9,
+          86.6,
+          86.5,
+          90.6,
+          91.3,
+          91.3,
+          95.3,
+          99.3,
+          91.7,
+          101.1,
+          101.3,
           100.0
         ],
         "future_dates": [
@@ -12860,74 +12880,74 @@ window.__QUANT_DATA__ = {
           "2027-12"
         ],
         "p10": [
-          95.8,
+          95.9,
           93.3,
-          91.9,
-          90.9,
+          92.0,
+          91.0,
           91.0,
           91.4,
-          93.1,
-          92.7,
-          92.0,
+          93.2,
+          92.8,
+          92.1,
           93.9,
-          97.8,
-          97.0
+          97.9,
+          97.3
         ],
         "p25": [
           97.2,
           98.0,
-          97.8,
+          97.9,
           97.7,
           98.4,
           98.7,
-          100.7,
-          101.0,
+          100.8,
+          101.1,
           100.4,
-          103.1,
-          107.2,
-          106.8
+          103.2,
+          107.3,
+          107.0
         ],
         "p50": [
           99.9,
           102.7,
           104.2,
           105.0,
-          106.2,
+          106.3,
           107.0,
-          109.4,
+          109.5,
+          109.8,
           109.7,
-          109.6,
-          113.3,
-          118.0,
-          118.4
+          113.4,
+          118.1,
+          118.7
         ],
         "p75": [
           104.3,
-          106.9,
+          107.0,
           110.3,
           112.1,
           114.0,
           115.4,
-          117.9,
+          118.0,
+          119.0,
           118.9,
-          118.8,
-          123.8,
-          129.7,
-          130.6
+          123.9,
+          129.8,
+          130.9
         ],
         "p90": [
           106.4,
-          111.4,
+          111.5,
           116.2,
           118.9,
-          121.1,
+          121.2,
           122.8,
-          125.6,
-          127.1,
-          128.2,
-          134.7,
-          141.7,
-          143.2
+          125.7,
+          127.2,
+          128.3,
+          134.8,
+          141.8,
+          143.6
         ],
         "seasonal_avg": [
           100.4,
@@ -12941,7 +12961,7 @@ window.__QUANT_DATA__ = {
           109.7,
           113.7,
           118.8,
-          119.2
+          119.4
         ],
         "summary_6m": {
           "date": "2027-06",
@@ -12951,17 +12971,17 @@ window.__QUANT_DATA__ = {
           "p75": 115.4,
           "p90": 122.8,
           "med_ret_pct": 7.0,
-          "prob_up_pct": 71.5
+          "prob_up_pct": 71.6
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 97.0,
-          "p25": 106.8,
-          "p50": 118.4,
-          "p75": 130.6,
-          "p90": 143.2,
-          "med_ret_pct": 18.4,
-          "prob_up_pct": 86.0
+          "p10": 97.3,
+          "p25": 107.0,
+          "p50": 118.7,
+          "p75": 130.9,
+          "p90": 143.6,
+          "med_ret_pct": 18.7,
+          "prob_up_pct": 86.5
         }
       },
       "1343.T": {
@@ -12986,18 +13006,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          114.3,
-          112.8,
-          114.9,
-          106.3,
-          108.4,
-          104.4,
-          105.3,
-          108.0,
-          105.3,
+          114.2,
+          112.7,
+          114.8,
+          106.2,
+          108.3,
+          104.3,
+          105.2,
+          107.9,
+          105.2,
           100.6,
-          97.4,
-          96.6,
+          97.3,
+          96.5,
           100.0
         ],
         "future_dates": [
@@ -13054,7 +13074,7 @@ window.__QUANT_DATA__ = {
           103.3,
           102.1,
           102.2,
-          104.5
+          104.6
         ],
         "p75": [
           103.5,
@@ -13065,10 +13085,10 @@ window.__QUANT_DATA__ = {
           110.7,
           111.8,
           112.2,
-          113.3,
+          113.4,
           112.4,
           113.3,
-          116.1
+          116.2
         ],
         "p90": [
           104.8,
@@ -13112,10 +13132,10 @@ window.__QUANT_DATA__ = {
           "date": "2027-12",
           "p10": 83.3,
           "p25": 93.6,
-          "p50": 104.5,
-          "p75": 116.1,
+          "p50": 104.6,
+          "p75": 116.2,
           "p90": 128.4,
-          "med_ret_pct": 4.5,
+          "med_ret_pct": 4.6,
           "prob_up_pct": 61.3
         }
       },
@@ -13141,18 +13161,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          84.4,
-          86.0,
-          95.9,
-          91.2,
-          91.5,
-          93.0,
-          98.0,
-          99.9,
-          102.7,
-          99.7,
-          103.9,
-          97.2,
+          86.4,
+          88.0,
+          98.2,
+          93.3,
+          93.7,
+          95.1,
+          100.3,
+          102.3,
+          105.1,
+          102.0,
+          106.4,
+          99.5,
           100.0
         ],
         "future_dates": [
@@ -13176,26 +13196,26 @@ window.__QUANT_DATA__ = {
           92.2,
           91.6,
           92.6,
-          93.1,
+          93.0,
           92.0,
-          91.5,
+          91.4,
           89.3,
-          90.0,
-          90.0
+          89.9,
+          89.9
         ],
         "p25": [
           98.0,
-          95.6,
+          95.5,
           96.9,
           97.4,
           97.3,
-          98.9,
-          99.4,
+          98.8,
+          99.3,
           98.2,
-          99.0,
-          97.4,
+          98.9,
+          97.3,
           97.8,
-          98.4
+          98.2
         ],
         "p50": [
           99.8,
@@ -13206,10 +13226,10 @@ window.__QUANT_DATA__ = {
           105.8,
           106.9,
           106.0,
-          107.6,
-          106.6,
-          108.0,
-          108.5
+          107.5,
+          106.5,
+          107.9,
+          108.3
         ],
         "p75": [
           101.3,
@@ -13220,58 +13240,58 @@ window.__QUANT_DATA__ = {
           113.3,
           114.5,
           114.4,
+          116.1,
           116.2,
-          116.3,
-          118.0,
-          119.3
+          117.9,
+          119.2
         ],
         "p90": [
           105.8,
-          109.3,
+          109.2,
           112.8,
           114.9,
           117.4,
           120.5,
-          122.2,
+          122.1,
           122.5,
-          125.0,
-          125.5,
-          127.9,
-          129.5
+          124.9,
+          125.4,
+          127.8,
+          129.3
         ],
         "seasonal_avg": [
           100.1,
-          100.3,
-          102.7,
-          103.7,
-          104.5,
-          106.5,
-          107.4,
-          106.9,
-          108.0,
+          100.2,
+          102.6,
+          103.6,
+          104.4,
+          106.3,
           107.2,
-          108.5,
-          109.4
+          106.7,
+          107.8,
+          107.0,
+          108.3,
+          109.1
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 92.6,
-          "p25": 98.9,
+          "p25": 98.8,
           "p50": 105.8,
           "p75": 113.3,
           "p90": 120.5,
           "med_ret_pct": 5.8,
-          "prob_up_pct": 71.5
+          "prob_up_pct": 71.4
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 90.0,
-          "p25": 98.4,
-          "p50": 108.5,
-          "p75": 119.3,
-          "p90": 129.5,
-          "med_ret_pct": 8.5,
-          "prob_up_pct": 71.5
+          "p10": 89.9,
+          "p25": 98.2,
+          "p50": 108.3,
+          "p75": 119.2,
+          "p90": 129.3,
+          "med_ret_pct": 8.3,
+          "prob_up_pct": 70.9
         }
       },
       "1618.T": {
@@ -13296,18 +13316,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          96.1,
-          109.5,
-          123.2,
-          131.0,
-          117.0,
-          110.2,
-          100.7,
-          111.5,
-          118.8,
-          118.5,
-          123.9,
-          104.0,
+          98.4,
+          112.2,
+          126.2,
+          134.2,
+          119.9,
+          112.9,
+          103.1,
+          114.2,
+          121.7,
+          121.4,
+          127.0,
+          106.5,
           100.0
         ],
         "future_dates": [
@@ -13329,28 +13349,28 @@ window.__QUANT_DATA__ = {
           92.3,
           91.4,
           90.5,
-          87.7,
+          87.6,
           86.4,
           84.5,
-          83.8,
-          82.4,
-          79.6,
-          78.5,
-          79.2
+          83.7,
+          82.3,
+          79.5,
+          78.4,
+          78.8
         ],
         "p25": [
           96.4,
           97.7,
           98.8,
-          99.1,
+          99.0,
           97.4,
           96.2,
           95.1,
           94.3,
-          94.1,
-          92.3,
+          94.0,
+          92.2,
           91.7,
-          93.6
+          93.4
         ],
         "p50": [
           103.1,
@@ -13358,13 +13378,13 @@ window.__QUANT_DATA__ = {
           106.9,
           108.9,
           108.0,
-          107.5,
-          106.9,
-          107.3,
+          107.4,
+          106.8,
+          107.2,
           109.1,
           108.4,
-          108.5,
-          111.6
+          108.4,
+          111.4
         ],
         "p75": [
           107.1,
@@ -13373,26 +13393,26 @@ window.__QUANT_DATA__ = {
           119.1,
           119.5,
           119.9,
-          119.7,
-          121.8,
+          119.6,
+          121.7,
+          125.9,
           126.0,
-          126.1,
-          127.5,
-          132.2
+          127.4,
+          131.7
         ],
         "p90": [
           113.1,
           117.8,
-          122.9,
+          122.8,
           128.6,
-          130.9,
+          130.8,
           131.8,
           133.8,
           136.8,
           142.8,
-          143.6,
-          146.1,
-          151.4
+          143.5,
+          146.0,
+          151.2
         ],
         "seasonal_avg": [
           101.9,
@@ -13405,28 +13425,28 @@ window.__QUANT_DATA__ = {
           109.1,
           110.9,
           110.3,
-          110.8,
-          114.2
+          110.7,
+          113.9
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 86.4,
           "p25": 96.2,
-          "p50": 107.5,
+          "p50": 107.4,
           "p75": 119.9,
           "p90": 131.8,
-          "med_ret_pct": 7.5,
-          "prob_up_pct": 67.5
+          "med_ret_pct": 7.4,
+          "prob_up_pct": 67.3
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 79.2,
-          "p25": 93.6,
-          "p50": 111.6,
-          "p75": 132.2,
-          "p90": 151.4,
-          "med_ret_pct": 11.6,
-          "prob_up_pct": 66.6
+          "p10": 78.8,
+          "p25": 93.4,
+          "p50": 111.4,
+          "p75": 131.7,
+          "p90": 151.2,
+          "med_ret_pct": 11.4,
+          "prob_up_pct": 66.3
         }
       },
       "1619.T": {
@@ -13451,18 +13471,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          98.6,
-          103.6,
-          121.1,
-          103.9,
-          110.8,
-          113.0,
-          115.0,
-          106.6,
-          105.0,
-          104.4,
-          98.9,
-          99.3,
+          98.7,
+          103.7,
+          121.2,
+          104.0,
+          110.9,
+          113.1,
+          115.1,
+          106.7,
+          105.1,
+          104.5,
+          99.0,
+          99.4,
           100.0
         ],
         "future_dates": [
@@ -13517,7 +13537,7 @@ window.__QUANT_DATA__ = {
           106.9,
           105.8,
           107.3,
-          106.9,
+          106.8,
           108.4,
           111.2
         ],
@@ -13533,7 +13553,7 @@ window.__QUANT_DATA__ = {
           119.2,
           119.4,
           121.7,
-          125.4
+          125.3
         ],
         "p90": [
           106.2,
@@ -13578,7 +13598,7 @@ window.__QUANT_DATA__ = {
           "p10": 87.8,
           "p25": 98.6,
           "p50": 111.2,
-          "p75": 125.4,
+          "p75": 125.3,
           "p90": 138.9,
           "med_ret_pct": 11.2,
           "prob_up_pct": 72.5
@@ -13606,18 +13626,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          83.1,
-          86.6,
-          99.6,
-          90.3,
-          95.5,
-          104.5,
-          103.1,
-          98.3,
-          101.2,
-          100.4,
-          99.7,
-          98.5,
+          82.9,
+          86.4,
+          99.4,
+          90.1,
+          95.3,
+          104.3,
+          102.8,
+          98.0,
+          101.0,
+          100.2,
+          99.5,
+          98.2,
           100.0
         ],
         "future_dates": [
@@ -13643,7 +13663,7 @@ window.__QUANT_DATA__ = {
           90.0,
           89.0,
           87.8,
-          87.0,
+          87.1,
           84.6,
           85.6,
           86.5
@@ -13659,7 +13679,7 @@ window.__QUANT_DATA__ = {
           94.8,
           94.5,
           93.1,
-          94.5,
+          94.6,
           95.9
         ],
         "p50": [
@@ -13699,7 +13719,7 @@ window.__QUANT_DATA__ = {
           120.6,
           120.8,
           121.3,
-          123.1,
+          123.2,
           124.6,
           128.3,
           131.2
@@ -13736,7 +13756,7 @@ window.__QUANT_DATA__ = {
           "p75": 119.3,
           "p90": 131.2,
           "med_ret_pct": 7.2,
-          "prob_up_pct": 66.4
+          "prob_up_pct": 66.5
         }
       },
       "1621.T": {
@@ -13761,18 +13781,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          82.7,
-          84.3,
-          95.3,
-          91.2,
-          85.0,
-          84.4,
-          82.4,
-          83.6,
-          87.9,
+          86.9,
+          88.6,
+          100.1,
+          95.9,
+          89.3,
+          88.7,
           86.6,
-          92.5,
-          100.4,
+          87.8,
+          92.4,
+          91.1,
+          97.2,
+          105.6,
           100.0
         ],
         "future_dates": [
@@ -13790,108 +13810,108 @@ window.__QUANT_DATA__ = {
           "2027-12"
         ],
         "p10": [
-          94.3,
+          94.2,
           91.9,
-          92.5,
-          91.4,
-          90.1,
-          91.0,
-          90.4,
-          91.2,
-          89.7,
-          86.7,
-          87.4,
-          87.2
+          92.4,
+          91.3,
+          90.0,
+          90.9,
+          90.3,
+          91.1,
+          89.6,
+          86.6,
+          87.2,
+          86.8
         ],
         "p25": [
           97.9,
           97.0,
           97.8,
-          97.1,
-          96.5,
-          97.1,
           97.0,
-          97.9,
-          97.6,
-          95.5,
+          96.4,
+          97.1,
           96.9,
-          96.8
+          97.8,
+          97.4,
+          95.3,
+          96.7,
+          96.2
         ],
         "p50": [
           100.1,
           102.0,
-          103.3,
+          103.2,
           103.4,
-          103.7,
+          103.6,
           104.9,
-          105.3,
-          106.4,
-          106.9,
-          105.9,
-          108.5,
-          108.8
+          105.2,
+          106.3,
+          106.8,
+          105.7,
+          108.3,
+          108.3
         ],
         "p75": [
           102.0,
-          106.6,
+          106.5,
           109.2,
           110.2,
-          111.3,
-          112.9,
-          113.9,
-          115.8,
-          117.3,
-          118.2,
-          121.3,
-          122.3
+          111.2,
+          112.8,
+          113.8,
+          115.7,
+          117.1,
+          118.1,
+          121.1,
+          121.9
         ],
         "p90": [
           111.5,
           112.7,
-          115.5,
-          117.3,
-          119.5,
-          121.6,
-          123.2,
-          125.4,
-          127.7,
-          129.8,
-          133.8,
-          134.9
+          115.4,
+          117.2,
+          119.4,
+          121.5,
+          123.1,
+          125.3,
+          127.5,
+          129.6,
+          133.6,
+          134.4
         ],
         "seasonal_avg": [
-          100.9,
-          102.2,
-          103.6,
-          103.9,
-          104.2,
-          105.5,
-          105.9,
-          107.3,
-          107.8,
+          100.8,
+          102.1,
+          103.5,
+          103.7,
+          104.0,
+          105.3,
+          105.7,
           107.1,
-          109.5,
-          110.0
+          107.6,
+          106.9,
+          109.3,
+          109.5
         ],
         "summary_6m": {
           "date": "2027-06",
-          "p10": 91.0,
+          "p10": 90.9,
           "p25": 97.1,
           "p50": 104.9,
-          "p75": 112.9,
-          "p90": 121.6,
+          "p75": 112.8,
+          "p90": 121.5,
           "med_ret_pct": 4.9,
-          "prob_up_pct": 66.2
+          "prob_up_pct": 65.9
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 87.2,
-          "p25": 96.8,
-          "p50": 108.8,
-          "p75": 122.3,
-          "p90": 134.9,
-          "med_ret_pct": 8.8,
-          "prob_up_pct": 68.6
+          "p10": 86.8,
+          "p25": 96.2,
+          "p50": 108.3,
+          "p75": 121.9,
+          "p90": 134.4,
+          "med_ret_pct": 8.3,
+          "prob_up_pct": 67.7
         }
       },
       "1622.T": {
@@ -13916,18 +13936,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          94.6,
-          97.4,
-          105.3,
-          89.3,
-          87.1,
-          90.5,
-          84.4,
-          93.1,
-          95.8,
-          91.0,
-          93.9,
-          99.3,
+          98.5,
+          101.4,
+          109.7,
+          93.0,
+          90.7,
+          94.3,
+          87.9,
+          96.9,
+          99.7,
+          94.7,
+          97.8,
+          103.4,
           100.0
         ],
         "future_dates": [
@@ -13948,105 +13968,105 @@ window.__QUANT_DATA__ = {
           93.4,
           90.4,
           87.6,
-          87.7,
+          87.6,
           86.6,
           84.5,
-          84.2,
-          82.3,
-          81.0,
-          80.2,
-          79.9,
-          80.8
+          84.1,
+          82.2,
+          80.9,
+          80.1,
+          79.8,
+          80.5
         ],
         "p25": [
           96.5,
           96.5,
           95.4,
-          95.5,
+          95.4,
           95.1,
-          93.3,
-          94.0,
-          92.4,
-          91.4,
+          93.2,
+          93.9,
+          92.3,
           91.3,
-          92.2,
-          93.4
+          91.2,
+          92.1,
+          93.0
         ],
         "p50": [
           100.7,
           103.0,
           103.9,
-          104.9,
-          105.2,
+          104.8,
+          105.1,
+          104.2,
+          105.1,
+          104.0,
           104.3,
-          105.2,
-          104.1,
-          104.4,
-          104.6,
-          106.4,
-          108.9
+          104.5,
+          106.2,
+          108.5
         ],
         "p75": [
           105.3,
           110.3,
-          112.3,
+          112.2,
           114.5,
           116.1,
-          116.2,
-          118.1,
-          117.5,
-          118.9,
-          120.8,
-          123.6,
-          127.1
+          116.1,
+          118.0,
+          117.4,
+          118.8,
+          120.6,
+          123.4,
+          126.7
         ],
         "p90": [
           111.2,
           116.2,
           120.1,
-          124.2,
+          124.1,
           126.3,
-          127.7,
-          130.5,
+          127.6,
           130.4,
-          132.4,
-          135.5,
-          138.7,
-          144.4
+          130.3,
+          132.3,
+          135.3,
+          138.6,
+          144.1
         ],
         "seasonal_avg": [
           101.4,
-          103.5,
-          103.9,
-          105.6,
-          106.0,
-          105.3,
-          106.5,
-          105.6,
+          103.4,
+          103.8,
+          105.4,
           105.8,
-          106.7,
-          108.6,
-          111.1
+          105.1,
+          106.3,
+          105.4,
+          105.6,
+          106.5,
+          108.4,
+          110.7
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 84.5,
-          "p25": 93.3,
-          "p50": 104.3,
-          "p75": 116.2,
-          "p90": 127.7,
-          "med_ret_pct": 4.3,
+          "p25": 93.2,
+          "p50": 104.2,
+          "p75": 116.1,
+          "p90": 127.6,
+          "med_ret_pct": 4.2,
           "prob_up_pct": 60.0
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 80.8,
-          "p25": 93.4,
-          "p50": 108.9,
-          "p75": 127.1,
-          "p90": 144.4,
-          "med_ret_pct": 8.9,
-          "prob_up_pct": 64.8
+          "p10": 80.5,
+          "p25": 93.0,
+          "p50": 108.5,
+          "p75": 126.7,
+          "p90": 144.1,
+          "med_ret_pct": 8.5,
+          "prob_up_pct": 64.0
         }
       },
       "1623.T": {
@@ -14071,18 +14091,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          104.4,
-          118.8,
-          158.9,
-          135.5,
-          166.4,
-          167.5,
-          169.2,
-          142.1,
-          158.4,
-          153.2,
-          126.7,
-          105.1,
+          101.5,
+          115.4,
+          154.5,
+          131.7,
+          161.8,
+          162.8,
+          164.4,
+          138.1,
+          153.9,
+          148.9,
+          123.2,
+          102.1,
           100.0
         ],
         "future_dates": [
@@ -14105,69 +14125,69 @@ window.__QUANT_DATA__ = {
           86.0,
           86.8,
           85.3,
-          83.5,
-          81.3,
+          83.6,
+          81.4,
           80.0,
           77.6,
-          74.2,
-          73.6,
-          75.6
+          74.3,
+          73.7,
+          75.7
         ],
         "p25": [
           95.0,
           96.0,
-          94.1,
-          94.9,
+          94.2,
+          95.0,
           94.5,
           93.5,
           91.6,
-          90.8,
-          89.6,
-          87.1,
-          87.5,
-          89.7
+          90.9,
+          89.7,
+          87.2,
+          87.6,
+          90.1
         ],
         "p50": [
           100.2,
-          103.6,
-          103.1,
-          105.9,
-          106.6,
+          103.7,
+          103.2,
+          106.0,
+          106.7,
           106.1,
-          105.3,
-          105.3,
-          104.9,
-          104.2,
-          104.9,
-          108.6
+          105.4,
+          105.4,
+          105.0,
+          104.3,
+          105.0,
+          108.9
         ],
         "p75": [
-          107.5,
+          107.6,
           113.1,
-          114.1,
-          118.3,
-          120.9,
-          121.2,
+          114.2,
+          118.4,
           121.0,
-          122.1,
-          122.7,
-          123.3,
-          125.9,
-          130.3
+          121.3,
+          121.1,
+          122.2,
+          122.8,
+          123.4,
+          126.0,
+          130.6
         ],
         "p90": [
           110.4,
-          122.2,
+          122.3,
           124.6,
-          132.4,
+          132.5,
           136.2,
-          136.5,
+          136.6,
           137.6,
-          139.5,
-          141.2,
-          143.6,
-          147.8,
-          153.6
+          139.6,
+          141.3,
+          143.7,
+          147.9,
+          154.1
         ],
         "seasonal_avg": [
           101.5,
@@ -14181,27 +14201,27 @@ window.__QUANT_DATA__ = {
           107.9,
           107.3,
           109.0,
-          112.7
+          112.8
         ],
         "summary_6m": {
           "date": "2027-06",
-          "p10": 83.5,
+          "p10": 83.6,
           "p25": 93.5,
           "p50": 106.1,
-          "p75": 121.2,
-          "p90": 136.5,
+          "p75": 121.3,
+          "p90": 136.6,
           "med_ret_pct": 6.1,
-          "prob_up_pct": 62.0
+          "prob_up_pct": 62.1
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 75.6,
-          "p25": 89.7,
-          "p50": 108.6,
-          "p75": 130.3,
-          "p90": 153.6,
-          "med_ret_pct": 8.6,
-          "prob_up_pct": 61.8
+          "p10": 75.7,
+          "p25": 90.1,
+          "p50": 108.9,
+          "p75": 130.6,
+          "p90": 154.1,
+          "med_ret_pct": 8.9,
+          "prob_up_pct": 62.2
         }
       },
       "1624.T": {
@@ -14226,18 +14246,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          100.4,
-          114.8,
-          133.1,
-          110.2,
-          124.5,
-          120.1,
-          122.6,
-          117.1,
-          116.4,
-          115.1,
-          105.7,
-          98.2,
+          98.5,
+          112.7,
+          130.7,
+          108.1,
+          122.2,
+          117.9,
+          120.3,
+          115.0,
+          114.2,
+          113.0,
+          103.8,
+          96.4,
           100.0
         ],
         "future_dates": [
@@ -14262,39 +14282,39 @@ window.__QUANT_DATA__ = {
           88.1,
           87.5,
           86.4,
-          83.8,
+          83.9,
           82.8,
-          79.2,
+          79.3,
           80.5,
-          81.3
+          81.4
         ],
         "p25": [
-          96.8,
+          96.9,
           95.2,
           95.9,
-          97.4,
+          97.5,
           96.9,
-          96.7,
-          95.9,
-          93.5,
+          96.8,
+          96.0,
           93.6,
-          91.7,
-          93.0,
-          93.9
+          93.6,
+          91.8,
+          93.1,
+          94.2
         ],
         "p50": [
           102.6,
           102.0,
           104.4,
-          107.0,
+          107.1,
           108.1,
           107.9,
           107.2,
           105.1,
-          105.8,
-          105.8,
+          105.9,
+          105.9,
           108.7,
-          110.2
+          110.4
         ],
         "p75": [
           107.9,
@@ -14306,9 +14326,9 @@ window.__QUANT_DATA__ = {
           120.1,
           118.3,
           120.6,
-          121.7,
-          125.5,
-          128.5
+          121.8,
+          125.6,
+          128.7
         ],
         "p90": [
           109.8,
@@ -14317,12 +14337,12 @@ window.__QUANT_DATA__ = {
           125.5,
           129.0,
           131.7,
-          132.1,
-          131.7,
+          132.2,
+          131.8,
           134.8,
-          136.5,
-          142.1,
-          145.3
+          136.6,
+          142.2,
+          145.6
         ],
         "seasonal_avg": [
           101.9,
@@ -14336,27 +14356,27 @@ window.__QUANT_DATA__ = {
           107.9,
           107.4,
           110.5,
-          112.5
+          112.7
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 87.5,
-          "p25": 96.7,
+          "p25": 96.8,
           "p50": 107.9,
           "p75": 120.3,
           "p90": 131.7,
           "med_ret_pct": 7.9,
-          "prob_up_pct": 68.5
+          "prob_up_pct": 68.6
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 81.3,
-          "p25": 93.9,
-          "p50": 110.2,
-          "p75": 128.5,
-          "p90": 145.3,
-          "med_ret_pct": 10.2,
-          "prob_up_pct": 65.8
+          "p10": 81.4,
+          "p25": 94.2,
+          "p50": 110.4,
+          "p75": 128.7,
+          "p90": 145.6,
+          "med_ret_pct": 10.4,
+          "prob_up_pct": 66.2
         }
       },
       "1625.T": {
@@ -14381,18 +14401,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          87.1,
-          91.5,
-          98.4,
-          84.7,
-          100.3,
-          117.6,
-          125.5,
-          114.2,
-          116.7,
-          117.7,
-          107.2,
-          105.5,
+          84.4,
+          88.7,
+          95.4,
+          82.1,
+          97.2,
+          114.0,
+          121.7,
+          110.7,
+          113.2,
+          114.1,
+          104.0,
+          102.3,
           100.0
         ],
         "future_dates": [
@@ -14412,44 +14432,44 @@ window.__QUANT_DATA__ = {
         "p10": [
           85.6,
           88.5,
-          87.7,
+          87.8,
           88.6,
-          88.0,
+          88.1,
           87.2,
-          86.5,
+          86.6,
           84.2,
           82.9,
-          81.1,
-          82.2,
-          82.0
+          81.2,
+          82.3,
+          82.3
         ],
         "p25": [
           98.9,
-          96.6,
-          95.1,
+          96.7,
+          95.2,
           96.5,
           97.0,
           96.9,
-          95.9,
-          93.8,
-          93.2,
+          96.0,
+          93.9,
           93.3,
-          94.6,
-          95.0
+          93.4,
+          94.7,
+          95.3
         ],
         "p50": [
-          101.7,
+          101.8,
           101.9,
-          103.4,
-          105.4,
+          103.5,
+          105.5,
           107.5,
-          108.1,
+          108.2,
           107.5,
           105.9,
-          105.9,
-          106.9,
-          109.6,
-          110.3
+          106.0,
+          107.0,
+          109.7,
+          110.7
         ],
         "p75": [
           105.4,
@@ -14458,12 +14478,12 @@ window.__QUANT_DATA__ = {
           114.2,
           118.2,
           119.4,
-          119.9,
-          118.4,
-          119.6,
-          122.6,
-          126.4,
-          128.7
+          120.0,
+          118.5,
+          119.7,
+          122.7,
+          126.5,
+          128.9
         ],
         "p90": [
           108.9,
@@ -14471,13 +14491,13 @@ window.__QUANT_DATA__ = {
           116.1,
           123.0,
           128.6,
-          131.2,
           131.3,
-          130.4,
-          132.9,
-          137.7,
-          143.4,
-          147.1
+          131.3,
+          130.5,
+          133.0,
+          137.8,
+          143.5,
+          147.4
         ],
         "seasonal_avg": [
           100.4,
@@ -14491,27 +14511,27 @@ window.__QUANT_DATA__ = {
           107.2,
           108.4,
           111.3,
-          112.7
+          112.9
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 87.2,
           "p25": 96.9,
-          "p50": 108.1,
+          "p50": 108.2,
           "p75": 119.4,
-          "p90": 131.2,
-          "med_ret_pct": 8.1,
+          "p90": 131.3,
+          "med_ret_pct": 8.2,
           "prob_up_pct": 68.5
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 82.0,
-          "p25": 95.0,
-          "p50": 110.3,
-          "p75": 128.7,
-          "p90": 147.1,
-          "med_ret_pct": 10.3,
-          "prob_up_pct": 66.7
+          "p10": 82.3,
+          "p25": 95.3,
+          "p50": 110.7,
+          "p75": 128.9,
+          "p90": 147.4,
+          "med_ret_pct": 10.7,
+          "prob_up_pct": 67.3
         }
       },
       "1626.T": {
@@ -14536,18 +14556,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          87.8,
-          84.2,
-          82.1,
-          78.5,
-          82.3,
-          92.3,
-          88.8,
-          93.0,
-          103.4,
-          103.4,
-          103.1,
-          98.8,
+          86.9,
+          83.4,
+          81.3,
+          77.8,
+          81.6,
+          91.4,
+          88.0,
+          92.2,
+          102.5,
+          102.4,
+          102.1,
+          97.9,
           100.0
         ],
         "future_dates": [
@@ -14568,14 +14588,14 @@ window.__QUANT_DATA__ = {
           91.5,
           90.3,
           90.5,
-          91.4,
-          91.6,
+          91.5,
+          91.7,
           91.8,
           92.0,
           91.9,
           91.1,
           89.1,
-          89.1,
+          89.2,
           89.1
         ],
         "p25": [
@@ -14584,12 +14604,12 @@ window.__QUANT_DATA__ = {
           95.6,
           96.7,
           97.7,
-          98.0,
+          98.1,
           98.7,
           98.8,
           98.9,
           97.5,
-          98.2,
+          98.3,
           98.7
         ],
         "p50": [
@@ -14602,9 +14622,9 @@ window.__QUANT_DATA__ = {
           106.5,
           107.0,
           108.0,
-          107.3,
-          108.9,
-          109.7
+          107.4,
+          109.0,
+          109.8
         ],
         "p75": [
           102.7,
@@ -14618,7 +14638,7 @@ window.__QUANT_DATA__ = {
           118.0,
           118.7,
           120.4,
-          121.6
+          121.7
         ],
         "p90": [
           106.9,
@@ -14627,12 +14647,12 @@ window.__QUANT_DATA__ = {
           116.1,
           119.7,
           121.9,
-          123.7,
+          123.8,
           125.6,
           128.3,
           129.4,
-          132.2,
-          134.5
+          132.3,
+          134.6
         ],
         "seasonal_avg": [
           99.7,
@@ -14646,27 +14666,27 @@ window.__QUANT_DATA__ = {
           109.2,
           108.7,
           110.3,
-          111.2
+          111.3
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 91.8,
-          "p25": 98.0,
+          "p25": 98.1,
           "p50": 105.7,
           "p75": 113.9,
           "p90": 121.9,
           "med_ret_pct": 5.7,
-          "prob_up_pct": 69.4
+          "prob_up_pct": 69.5
         },
         "summary_12m": {
           "date": "2027-12",
           "p10": 89.1,
           "p25": 98.7,
-          "p50": 109.7,
-          "p75": 121.6,
-          "p90": 134.5,
-          "med_ret_pct": 9.7,
-          "prob_up_pct": 72.0
+          "p50": 109.8,
+          "p75": 121.7,
+          "p90": 134.6,
+          "med_ret_pct": 9.8,
+          "prob_up_pct": 72.1
         }
       },
       "1627.T": {
@@ -14691,18 +14711,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          91.3,
-          93.2,
-          106.1,
-          101.8,
-          96.0,
-          93.7,
-          91.7,
-          94.2,
-          100.2,
-          100.7,
-          98.0,
-          100.7,
+          91.1,
+          93.0,
+          105.9,
+          101.6,
+          95.8,
+          93.5,
+          91.5,
+          94.0,
+          100.0,
+          100.5,
+          97.8,
+          100.4,
           100.0
         ],
         "future_dates": [
@@ -14728,7 +14748,7 @@ window.__QUANT_DATA__ = {
           85.0,
           81.0,
           81.2,
-          80.3,
+          80.4,
           79.3,
           79.6,
           80.0
@@ -14750,7 +14770,7 @@ window.__QUANT_DATA__ = {
         "p50": [
           100.9,
           100.1,
-          102.5,
+          102.6,
           101.6,
           101.9,
           103.6,
@@ -14773,7 +14793,7 @@ window.__QUANT_DATA__ = {
           116.6,
           116.6,
           119.0,
-          120.7
+          120.8
         ],
         "p90": [
           104.8,
@@ -14818,10 +14838,10 @@ window.__QUANT_DATA__ = {
           "p10": 80.0,
           "p25": 92.0,
           "p50": 105.8,
-          "p75": 120.7,
+          "p75": 120.8,
           "p90": 135.6,
           "med_ret_pct": 5.8,
-          "prob_up_pct": 60.4
+          "prob_up_pct": 60.5
         }
       },
       "1628.T": {
@@ -14846,18 +14866,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          88.1,
-          87.0,
-          93.5,
-          89.8,
-          86.0,
-          86.0,
-          85.4,
-          93.1,
-          94.9,
-          94.0,
-          97.2,
-          97.4,
+          90.0,
+          88.9,
+          95.5,
+          91.7,
+          87.9,
+          87.8,
+          87.2,
+          95.1,
+          97.0,
+          96.1,
+          99.3,
+          99.5,
           100.0
         ],
         "future_dates": [
@@ -14876,17 +14896,17 @@ window.__QUANT_DATA__ = {
         ],
         "p10": [
           94.9,
-          91.4,
+          91.3,
           91.0,
           90.2,
-          89.8,
-          90.0,
-          88.1,
+          89.7,
+          89.9,
+          88.0,
           87.5,
-          87.6,
-          84.8,
-          85.4,
-          86.2
+          87.5,
+          84.7,
+          85.3,
+          86.1
         ],
         "p25": [
           98.0,
@@ -14895,12 +14915,12 @@ window.__QUANT_DATA__ = {
           96.0,
           96.0,
           96.2,
-          95.4,
-          95.4,
-          95.4,
-          93.4,
+          95.3,
+          95.3,
+          95.3,
+          93.3,
           94.0,
-          95.1
+          94.9
         ],
         "p50": [
           99.3,
@@ -14911,38 +14931,38 @@ window.__QUANT_DATA__ = {
           103.7,
           103.5,
           104.0,
-          104.7,
+          104.6,
           103.4,
-          104.1,
-          105.8
+          104.0,
+          105.6
         ],
         "p75": [
           101.3,
           106.8,
           108.3,
-          108.9,
-          110.1,
+          108.8,
+          110.0,
           111.2,
           111.6,
-          113.0,
+          112.9,
           114.4,
           114.3,
-          115.8,
-          118.0
+          115.7,
+          117.7
         ],
         "p90": [
           107.9,
           110.9,
-          113.3,
-          114.6,
+          113.2,
+          114.5,
           116.7,
           118.7,
-          119.9,
+          119.8,
           122.3,
-          124.5,
-          124.2,
-          127.1,
-          129.5
+          124.4,
+          124.1,
+          127.0,
+          129.4
         ],
         "seasonal_avg": [
           100.3,
@@ -14954,29 +14974,29 @@ window.__QUANT_DATA__ = {
           103.9,
           104.8,
           105.5,
-          104.5,
-          105.8,
-          107.5
+          104.4,
+          105.7,
+          107.2
         ],
         "summary_6m": {
           "date": "2027-06",
-          "p10": 90.0,
+          "p10": 89.9,
           "p25": 96.2,
           "p50": 103.7,
           "p75": 111.2,
           "p90": 118.7,
           "med_ret_pct": 3.7,
-          "prob_up_pct": 62.9
+          "prob_up_pct": 62.8
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 86.2,
-          "p25": 95.1,
-          "p50": 105.8,
-          "p75": 118.0,
-          "p90": 129.5,
-          "med_ret_pct": 5.8,
-          "prob_up_pct": 64.1
+          "p10": 86.1,
+          "p25": 94.9,
+          "p50": 105.6,
+          "p75": 117.7,
+          "p90": 129.4,
+          "med_ret_pct": 5.6,
+          "prob_up_pct": 63.8
         }
       },
       "1629.T": {
@@ -15001,18 +15021,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          88.6,
-          96.3,
-          113.8,
-          106.5,
-          100.1,
-          100.0,
-          90.4,
-          98.0,
-          100.8,
-          102.5,
-          102.9,
-          102.2,
+          91.2,
+          99.2,
+          117.1,
+          109.7,
+          103.0,
+          103.0,
+          93.1,
+          100.9,
+          103.8,
+          105.5,
+          105.9,
+          105.2,
           100.0
         ],
         "future_dates": [
@@ -15036,68 +15056,68 @@ window.__QUANT_DATA__ = {
           94.8,
           94.1,
           91.7,
-          91.2,
-          90.4,
-          91.2,
           91.1,
-          92.5,
-          93.9
+          90.4,
+          91.1,
+          91.0,
+          92.4,
+          93.5
         ],
         "p25": [
-          98.4,
+          98.3,
           99.5,
           100.8,
           100.5,
           100.6,
           99.3,
-          99.1,
-          99.1,
+          99.0,
+          99.0,
+          100.0,
           100.1,
-          100.2,
-          102.5,
-          104.6
+          102.4,
+          104.3
         ],
         "p50": [
           101.8,
           104.4,
           107.2,
-          107.8,
-          108.9,
+          107.7,
+          108.8,
           108.4,
           108.7,
-          109.2,
+          109.1,
           111.2,
-          112.2,
-          114.7,
-          117.4
+          112.1,
+          114.6,
+          117.1
         ],
         "p75": [
-          105.6,
+          105.5,
           110.8,
           114.7,
           115.8,
-          117.9,
-          118.6,
+          117.8,
+          118.5,
           119.3,
-          120.9,
+          120.8,
           123.6,
-          125.7,
-          129.3,
-          133.2
+          125.6,
+          129.2,
+          132.9
         ],
         "p90": [
-          111.2,
-          116.1,
+          111.1,
+          116.0,
           121.7,
-          123.0,
-          126.7,
-          128.7,
-          129.6,
+          122.9,
+          126.6,
+          128.6,
+          129.5,
           132.1,
-          136.4,
-          138.5,
-          142.7,
-          147.7
+          136.3,
+          138.4,
+          142.6,
+          147.3
         ],
         "seasonal_avg": [
           102.5,
@@ -15106,32 +15126,32 @@ window.__QUANT_DATA__ = {
           108.4,
           109.7,
           109.3,
-          109.6,
-          110.4,
-          112.7,
-          113.8,
-          116.7,
-          119.7
+          109.5,
+          110.3,
+          112.6,
+          113.7,
+          116.6,
+          119.4
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 91.7,
           "p25": 99.3,
           "p50": 108.4,
-          "p75": 118.6,
-          "p90": 128.7,
+          "p75": 118.5,
+          "p90": 128.6,
           "med_ret_pct": 8.4,
-          "prob_up_pct": 73.4
+          "prob_up_pct": 73.3
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 93.9,
-          "p25": 104.6,
-          "p50": 117.4,
-          "p75": 133.2,
-          "p90": 147.7,
-          "med_ret_pct": 17.4,
-          "prob_up_pct": 81.9
+          "p10": 93.5,
+          "p25": 104.3,
+          "p50": 117.1,
+          "p75": 132.9,
+          "p90": 147.3,
+          "med_ret_pct": 17.1,
+          "prob_up_pct": 81.5
         }
       },
       "1630.T": {
@@ -15156,18 +15176,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          92.4,
-          89.9,
-          98.6,
-          91.4,
-          89.4,
-          92.8,
-          94.2,
-          96.5,
           95.6,
-          91.9,
-          97.1,
-          103.2,
+          93.0,
+          101.9,
+          94.4,
+          92.4,
+          96.0,
+          97.4,
+          99.8,
+          98.9,
+          95.0,
+          100.4,
+          106.7,
           100.0
         ],
         "future_dates": [
@@ -15192,67 +15212,67 @@ window.__QUANT_DATA__ = {
           88.1,
           89.0,
           88.5,
-          87.9,
+          87.8,
+          88.5,
+          86.6,
           88.6,
-          86.7,
-          88.7,
-          89.3
+          89.1
         ],
         "p25": [
           97.4,
           93.8,
-          95.1,
+          95.0,
           95.9,
-          95.3,
+          95.2,
           96.7,
           96.9,
-          96.3,
-          97.0,
-          96.0,
-          97.9,
-          98.7
+          96.2,
+          96.9,
+          95.9,
+          97.8,
+          98.4
         ],
         "p50": [
           99.9,
-          100.7,
-          102.8,
+          100.6,
+          102.7,
           103.8,
           104.2,
           105.6,
-          105.8,
-          106.0,
-          107.2,
-          106.4,
-          109.1,
-          110.5
+          105.7,
+          105.9,
+          107.1,
+          106.3,
+          108.9,
+          110.2
         ],
         "p75": [
           100.3,
           105.0,
           109.0,
           111.8,
-          112.6,
+          112.5,
           114.7,
-          115.2,
           115.1,
-          117.1,
-          116.8,
-          120.5,
-          122.5
+          115.0,
+          117.0,
+          116.7,
+          120.4,
+          122.3
         ],
         "p90": [
           105.0,
-          109.1,
+          109.0,
           115.0,
-          118.7,
-          120.4,
+          118.6,
+          120.3,
           122.9,
-          124.0,
-          124.4,
+          123.9,
+          124.3,
+          126.5,
           126.6,
-          126.8,
-          131.3,
-          133.9
+          131.1,
+          133.6
         ],
         "seasonal_avg": [
           99.3,
@@ -15266,7 +15286,7 @@ window.__QUANT_DATA__ = {
           107.3,
           106.7,
           109.5,
-          111.0
+          110.8
         ],
         "summary_6m": {
           "date": "2027-06",
@@ -15276,17 +15296,17 @@ window.__QUANT_DATA__ = {
           "p75": 114.7,
           "p90": 122.9,
           "med_ret_pct": 5.6,
-          "prob_up_pct": 66.3
+          "prob_up_pct": 66.2
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 89.3,
-          "p25": 98.7,
-          "p50": 110.5,
-          "p75": 122.5,
-          "p90": 133.9,
-          "med_ret_pct": 10.5,
-          "prob_up_pct": 72.4
+          "p10": 89.1,
+          "p25": 98.4,
+          "p50": 110.2,
+          "p75": 122.3,
+          "p90": 133.6,
+          "med_ret_pct": 10.2,
+          "prob_up_pct": 71.8
         }
       },
       "1631.T": {
@@ -15311,18 +15331,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          80.1,
-          90.5,
-          98.2,
-          86.5,
-          93.9,
-          99.5,
-          106.4,
-          114.8,
-          121.0,
-          124.4,
-          111.5,
-          107.8,
+          81.4,
+          92.0,
+          99.8,
+          88.0,
+          95.5,
+          101.2,
+          108.1,
+          116.7,
+          123.0,
+          126.5,
+          113.4,
+          109.6,
           100.0
         ],
         "future_dates": [
@@ -15349,37 +15369,37 @@ window.__QUANT_DATA__ = {
           84.8,
           82.6,
           82.7,
-          79.9,
-          81.5,
-          81.9
+          79.8,
+          81.4,
+          81.8
         ],
         "p25": [
           96.3,
           96.2,
-          94.3,
+          94.2,
           96.0,
+          95.0,
+          95.2,
+          95.7,
+          93.7,
+          95.2,
+          93.1,
           95.1,
-          95.2,
-          95.8,
-          93.8,
-          95.3,
-          93.2,
-          95.2,
-          96.2
+          96.1
         ],
         "p50": [
           104.7,
           104.3,
           104.7,
-          106.9,
+          106.8,
           107.0,
-          108.3,
+          108.2,
           109.5,
           107.9,
           110.3,
-          109.4,
+          109.3,
           112.3,
-          114.5
+          114.4
         ],
         "p75": [
           106.6,
@@ -15388,12 +15408,12 @@ window.__QUANT_DATA__ = {
           118.8,
           119.8,
           122.1,
-          124.5,
+          124.4,
           123.4,
           127.0,
           126.8,
-          131.7,
-          135.1
+          131.6,
+          134.9
         ],
         "p90": [
           113.6,
@@ -15403,45 +15423,45 @@ window.__QUANT_DATA__ = {
           132.7,
           136.4,
           139.1,
-          139.0,
+          138.9,
           143.7,
-          144.5,
-          150.4,
-          155.8
+          144.4,
+          150.3,
+          155.7
         ],
         "seasonal_avg": [
-          102.7,
-          104.2,
-          104.5,
-          108.0,
-          108.3,
-          109.7,
-          111.2,
-          110.1,
-          112.5,
-          111.3,
-          114.7,
-          117.6
+          102.6,
+          104.1,
+          104.4,
+          107.9,
+          108.2,
+          109.5,
+          111.0,
+          109.9,
+          112.3,
+          111.1,
+          114.4,
+          117.2
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 84.6,
           "p25": 95.2,
-          "p50": 108.3,
+          "p50": 108.2,
           "p75": 122.1,
           "p90": 136.4,
-          "med_ret_pct": 8.3,
+          "med_ret_pct": 8.2,
           "prob_up_pct": 66.2
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 81.9,
-          "p25": 96.2,
-          "p50": 114.5,
-          "p75": 135.1,
-          "p90": 155.8,
-          "med_ret_pct": 14.5,
-          "prob_up_pct": 70.5
+          "p10": 81.8,
+          "p25": 96.1,
+          "p50": 114.4,
+          "p75": 134.9,
+          "p90": 155.7,
+          "med_ret_pct": 14.4,
+          "prob_up_pct": 70.3
         }
       },
       "1632.T": {
@@ -15466,18 +15486,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
-          79.6,
-          81.6,
-          91.0,
-          87.7,
-          88.2,
-          92.4,
-          95.7,
-          104.5,
-          103.9,
-          104.5,
-          104.9,
-          107.6,
+          80.4,
+          82.4,
+          92.0,
+          88.6,
+          89.1,
+          93.4,
+          96.7,
+          105.6,
+          105.0,
+          105.6,
+          105.9,
+          108.7,
           100.0
         ],
         "future_dates": [
@@ -15497,8 +15517,8 @@ window.__QUANT_DATA__ = {
         "p10": [
           89.1,
           86.9,
-          86.4,
-          87.5,
+          86.3,
+          87.4,
           85.9,
           83.7,
           84.6,
@@ -15506,7 +15526,7 @@ window.__QUANT_DATA__ = {
           80.3,
           79.4,
           79.8,
-          81.4
+          81.3
         ],
         "p25": [
           98.1,
@@ -15517,10 +15537,10 @@ window.__QUANT_DATA__ = {
           94.1,
           95.0,
           92.7,
-          92.6,
+          92.5,
           92.2,
-          93.6,
-          95.4
+          93.5,
+          95.3
         ],
         "p50": [
           101.3,
@@ -15532,9 +15552,9 @@ window.__QUANT_DATA__ = {
           108.2,
           106.0,
           106.9,
-          107.8,
+          107.7,
           110.1,
-          113.2
+          113.1
         ],
         "p75": [
           104.2,
@@ -15544,11 +15564,11 @@ window.__QUANT_DATA__ = {
           119.9,
           120.5,
           123.4,
-          121.1,
+          121.0,
           122.8,
-          124.9,
-          128.5,
-          133.0
+          124.8,
+          128.4,
+          132.9
         ],
         "p90": [
           111.2,
@@ -15557,12 +15577,12 @@ window.__QUANT_DATA__ = {
           128.3,
           132.1,
           134.5,
-          137.1,
+          137.0,
           135.5,
-          137.8,
-          141.7,
+          137.7,
+          141.6,
           146.7,
-          152.4
+          152.3
         ],
         "seasonal_avg": [
           100.6,
@@ -15576,7 +15596,7 @@ window.__QUANT_DATA__ = {
           108.7,
           109.6,
           112.2,
-          115.4
+          115.3
         ],
         "summary_6m": {
           "date": "2027-06",
@@ -15590,13 +15610,13 @@ window.__QUANT_DATA__ = {
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 81.4,
-          "p25": 95.4,
-          "p50": 113.2,
-          "p75": 133.0,
-          "p90": 152.4,
-          "med_ret_pct": 13.2,
-          "prob_up_pct": 69.0
+          "p10": 81.3,
+          "p25": 95.3,
+          "p50": 113.1,
+          "p75": 132.9,
+          "p90": 152.3,
+          "med_ret_pct": 13.1,
+          "prob_up_pct": 68.7
         }
       },
       "1633.T": {
@@ -15621,18 +15641,18 @@ window.__QUANT_DATA__ = {
           "2026-12"
         ],
         "hist_vals": [
+          102.4,
+          105.5,
+          127.1,
+          107.5,
+          109.4,
+          100.3,
+          99.8,
           100.1,
-          103.1,
-          124.2,
-          105.0,
-          106.9,
-          98.0,
-          97.6,
-          97.8,
-          96.1,
-          92.8,
-          95.9,
-          96.6,
+          98.3,
+          95.0,
+          98.1,
+          98.8,
           100.0
         ],
         "future_dates": [
@@ -15651,114 +15671,114 @@ window.__QUANT_DATA__ = {
         ],
         "p10": [
           86.4,
-          86.4,
+          86.3,
           82.1,
           83.7,
           79.8,
           78.8,
-          78.4,
-          76.7,
+          78.3,
           76.6,
-          76.0,
+          76.6,
+          75.9,
           75.4,
-          76.3
+          76.2
         ],
         "p25": [
           96.9,
           92.3,
           91.3,
           93.2,
-          91.3,
-          90.3,
+          91.2,
+          90.2,
           90.0,
-          89.3,
+          89.2,
           88.9,
           88.9,
           88.7,
-          89.6
+          89.3
         ],
         "p50": [
           103.1,
           100.5,
           103.0,
-          106.5,
+          106.4,
           104.8,
           104.5,
-          104.7,
-          104.0,
-          104.5,
+          104.6,
+          103.9,
+          104.4,
           105.2,
-          106.1,
-          107.3
+          106.0,
+          107.0
         ],
         "p75": [
           104.2,
           109.1,
-          113.9,
+          113.8,
           119.4,
-          120.1,
+          120.0,
           120.5,
           121.0,
           121.0,
-          122.3,
-          123.4,
-          125.3,
-          127.9
+          122.2,
+          123.3,
+          125.2,
+          127.5
         ],
         "p90": [
           107.8,
-          118.4,
+          118.3,
           124.5,
           133.7,
           134.6,
-          136.0,
+          135.9,
           136.8,
-          137.9,
-          140.1,
-          141.8,
-          144.4,
-          148.4
+          137.8,
+          140.0,
+          141.7,
+          144.3,
+          147.9
         ],
         "seasonal_avg": [
           100.3,
-          101.6,
-          103.4,
-          108.0,
-          106.9,
-          107.0,
-          107.0,
+          101.5,
+          103.3,
+          107.9,
           106.8,
-          107.6,
-          108.2,
-          109.2,
-          111.0
+          106.9,
+          106.9,
+          106.7,
+          107.5,
+          108.1,
+          109.1,
+          110.8
         ],
         "summary_6m": {
           "date": "2027-06",
           "p10": 78.8,
-          "p25": 90.3,
+          "p25": 90.2,
           "p50": 104.5,
           "p75": 120.5,
-          "p90": 136.0,
+          "p90": 135.9,
           "med_ret_pct": 4.5,
           "prob_up_pct": 57.4
         },
         "summary_12m": {
           "date": "2027-12",
-          "p10": 76.3,
-          "p25": 89.6,
-          "p50": 107.3,
-          "p75": 127.9,
-          "p90": 148.4,
-          "med_ret_pct": 7.3,
-          "prob_up_pct": 59.6
+          "p10": 76.2,
+          "p25": 89.3,
+          "p50": 107.0,
+          "p75": 127.5,
+          "p90": 147.9,
+          "med_ret_pct": 7.0,
+          "prob_up_pct": 59.2
         }
       }
     }
   },
   "zodiac": {
     "n225_start": "1965-01-05",
-    "n225_end": "2026-12-14",
+    "n225_end": "2026-12-17",
     "n_years_total": 62,
     "current_year": 2026,
     "current_zodiac": {
@@ -15942,7 +15962,7 @@ window.__QUANT_DATA__ = {
           2014,
           2026
         ],
-        "mean_ret_pct": -1.3,
+        "mean_ret_pct": -0.94,
         "median_ret_pct": 4.77,
         "win_rate_pct": 66.7,
         "best_year": "1978年 (+23.4%)",
@@ -16200,7 +16220,7 @@ window.__QUANT_DATA__ = {
           2658.6,
           3169.5,
           3999.3,
-          4662.2
+          4748.2
         ],
         "avoid_weak3": [
           100.0,
@@ -16330,7 +16350,7 @@ window.__QUANT_DATA__ = {
           3031.4,
           3613.9,
           4560.1,
-          4938.0
+          4987.1
         ],
         "strong6_only": [
           100.0,
@@ -16402,10 +16422,10 @@ window.__QUANT_DATA__ = {
         {
           "key": "buy_hold",
           "name": "日経平均ずっと保有（全干支）",
-          "final_man": 4662.2,
-          "cagr_pct": 6.39,
-          "vol_pct": 23.32,
-          "sharpe": 0.27,
+          "final_man": 4748.2,
+          "cagr_pct": 6.43,
+          "vol_pct": 23.34,
+          "sharpe": 0.28,
           "mdd_pct": -78.27,
           "win_rate_pct": 67.7
         },
@@ -16422,8 +16442,8 @@ window.__QUANT_DATA__ = {
         {
           "key": "half_uma_hitsuji",
           "name": "午年・未年だけ投資を半分に縮小",
-          "final_man": 4938.0,
-          "cagr_pct": 6.49,
+          "final_man": 4987.1,
+          "cagr_pct": 6.51,
           "vol_pct": 22.41,
           "sharpe": 0.29,
           "mdd_pct": -70.73,
@@ -16543,126 +16563,4557 @@ window.__QUANT_DATA__ = {
         "sector": "医薬品",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 33.1,
-        "cur_z_avg_pct": 19.3
+        "cur_z_avg_pct": 16.3
       },
       {
         "ticker": "1630",
         "sector": "小売",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 31.0,
-        "cur_z_avg_pct": 8.0
+        "cur_z_avg_pct": 6.3
       },
       {
         "ticker": "1617",
         "sector": "食品",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 27.4,
-        "cur_z_avg_pct": 18.6
+        "cur_z_avg_pct": 17.3
       },
       {
         "ticker": "1306",
         "sector": "市場平均 TOPIX",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 25.9,
-        "cur_z_avg_pct": 12.3
+        "cur_z_avg_pct": 12.2
       },
       {
         "ticker": "1626",
         "sector": "情報通信・サービス",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 20.9,
-        "cur_z_avg_pct": 9.0
+        "cur_z_avg_pct": 9.6
       },
       {
         "ticker": "1628",
         "sector": "運輸・物流",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 16.6,
-        "cur_z_avg_pct": 17.7
+        "cur_z_avg_pct": 16.5
       },
       {
         "ticker": "1619",
         "sector": "建設・資材",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 16.0,
-        "cur_z_avg_pct": 6.2
+        "cur_z_avg_pct": 6.1
       },
       {
         "ticker": "1632",
         "sector": "金融(除く銀行)",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 15.2,
-        "cur_z_avg_pct": 11.3
+        "cur_z_avg_pct": 10.6
       },
       {
         "ticker": "1620",
         "sector": "素材・化学",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 14.7,
-        "cur_z_avg_pct": 23.1
+        "cur_z_avg_pct": 23.3
       },
       {
         "ticker": "1627",
         "sector": "電力・ガス",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 11.0,
-        "cur_z_avg_pct": 8.7
+        "cur_z_avg_pct": 8.8
       },
       {
         "ticker": "1631",
         "sector": "銀行",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 10.9,
-        "cur_z_avg_pct": 12.0
+        "cur_z_avg_pct": 10.9
       },
       {
         "ticker": "1622",
         "sector": "自動車・輸送機",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 5.9,
-        "cur_z_avg_pct": 10.0
+        "cur_z_avg_pct": 7.9
       },
       {
         "ticker": "1625",
         "sector": "電機・精密",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 4.2,
-        "cur_z_avg_pct": 17.6
+        "cur_z_avg_pct": 19.4
       },
       {
         "ticker": "1629",
         "sector": "商社・卸売",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": 1.9,
-        "cur_z_avg_pct": 11.5
+        "cur_z_avg_pct": 9.9
       },
       {
         "ticker": "1618",
         "sector": "エネルギー資源",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": -1.8,
-        "cur_z_avg_pct": 0.8
+        "cur_z_avg_pct": -0.5
       },
       {
         "ticker": "1633",
         "sector": "不動産",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": -3.1,
-        "cur_z_avg_pct": -7.7
+        "cur_z_avg_pct": -8.8
       },
       {
         "ticker": "1624",
         "sector": "機械",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": -4.4,
-        "cur_z_avg_pct": 6.1
+        "cur_z_avg_pct": 7.0
       },
       {
         "ticker": "1623",
         "sector": "鉄鋼・非鉄",
         "last_next_z_year": 2015,
         "last_next_z_ret_pct": -10.2,
-        "cur_z_avg_pct": -2.0
+        "cur_z_avg_pct": -0.7
+      }
+    ]
+  },
+  "intraday": {
+    "cutoff_date": "2024-11-05",
+    "data_limits_note": "Qlibの標準公式データには日本株の過去分足/時間足は含まれず、無料API（Yahoo Finance）の上限は60分足＝最大730営業日（2023/12〜現在）、5分足＝最大60営業日です。そのため『15:00終了時代の過去5年分(2019/11〜2024/11)』は日足ベースの夜間vs日中構造で完全比較し、1時間刻みの時間帯別分析は取得上限の730営業日（15:00時代 約10.5ヶ月 vs 15:30時代 全期間約2年超）で直接比較しています。さらに本ツールは毎月の自動更新時に過去の時間足・5分足CSVへ自動追記蓄積します。",
+    "hourly_slots": [
+      {
+        "key": "overnight",
+        "hm": null,
+        "label": "夜間ギャップ",
+        "short": "夜間",
+        "detail": "前日終値→当日9:00始値"
+      },
+      {
+        "key": "09:00",
+        "hm": "09:00",
+        "label": "9時台 (9:00〜10:00)",
+        "short": "9時台",
+        "detail": "寄り付き〜10:00"
+      },
+      {
+        "key": "10:00",
+        "hm": "10:00",
+        "label": "10時台 (10:00〜11:00)",
+        "short": "10時台",
+        "detail": "前場中盤"
+      },
+      {
+        "key": "11:00",
+        "hm": "11:00",
+        "label": "11時台 (11:00〜11:30)",
+        "short": "11時台",
+        "detail": "前場引けまで30分"
+      },
+      {
+        "key": "12:00",
+        "hm": "12:00",
+        "label": "12時台 (12:30〜13:00)",
+        "short": "12時台",
+        "detail": "後場寄り30分"
+      },
+      {
+        "key": "13:00",
+        "hm": "13:00",
+        "label": "13時台 (13:00〜14:00)",
+        "short": "13時台",
+        "detail": "後場中盤"
+      },
+      {
+        "key": "14:00",
+        "hm": "14:00",
+        "label": "14時台 (14:00〜15:00)",
+        "short": "14時台",
+        "detail": "旧大引け帯 / 延長前は終盤"
+      },
+      {
+        "key": "15:00",
+        "hm": "15:00",
+        "label": "15時台 (15:00〜15:30)",
+        "short": "15時台",
+        "detail": "延長30分枠 (2024/11/5〜新設)"
+      }
+    ],
+    "curve_labels": [
+      "前日終値",
+      "9:00始値(夜間)",
+      "10:00",
+      "11:00",
+      "11:30(前引)",
+      "13:00",
+      "14:00",
+      "15:00",
+      "15:30(大引)"
+    ],
+    "pre_hourly_span": "2023-12-20 〜 2024-11-01 (213営業日)",
+    "post_hourly_span": "2024-11-05 〜 2026-12-18 (516営業日)",
+    "fivemin_span": "2026-09-18 〜 2026-12-18 (60営業日)",
+    "daily_5y_pre_span": "2019-11-05 〜 2024-11-01 (過去5年)",
+    "daily_5y_post_span": "2024-11-05 〜 2026-12-18",
+    "default_ticker": "1306.T",
+    "targets": [
+      {
+        "ticker": "1306.T",
+        "label": "市場平均 TOPIX (1306)",
+        "short": "TOPIX",
+        "has_5m": true
+      },
+      {
+        "ticker": "1321.T",
+        "label": "日経平均 225 (1321)",
+        "short": "日経225",
+        "has_5m": true
+      },
+      {
+        "ticker": "1489.T",
+        "label": "日経高配当50 (1489)",
+        "short": "高配当50",
+        "has_5m": true
+      },
+      {
+        "ticker": "^N225",
+        "label": "日経平均 現物指数",
+        "short": "日経現物",
+        "has_5m": true
+      },
+      {
+        "ticker": "1631.T",
+        "label": "銀行 (1631)",
+        "short": "銀行",
+        "has_5m": false
+      },
+      {
+        "ticker": "1625.T",
+        "label": "電機・精密 (1625)",
+        "short": "電機",
+        "has_5m": false
+      },
+      {
+        "ticker": "1629.T",
+        "label": "商社・卸売 (1629)",
+        "short": "商社",
+        "has_5m": false
+      },
+      {
+        "ticker": "1617.T",
+        "label": "食品 (1617)",
+        "short": "食品",
+        "has_5m": false
+      }
+    ],
+    "hourly": {
+      "1306.T": {
+        "ticker": "1306.T",
+        "label": "市場平均 TOPIX (1306)",
+        "short": "TOPIX",
+        "color": "#f8fafc",
+        "has_5m": true,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 516,
+        "pre": {
+          "overnight": {
+            "n": 212,
+            "mean_pct": 0.0598,
+            "median_pct": 0.0973,
+            "win_rate_pct": 57.1,
+            "std_pct": 1.139,
+            "range_pct": null,
+            "ann_approx_pct": 15.8,
+            "p_val": 0.4452
+          },
+          "09:00": {
+            "n": 213,
+            "mean_pct": 0.0257,
+            "median_pct": 0.0354,
+            "win_rate_pct": 51.6,
+            "std_pct": 0.52,
+            "range_pct": 0.79,
+            "ann_approx_pct": 6.5,
+            "p_val": 0.4709
+          },
+          "10:00": {
+            "n": 213,
+            "mean_pct": 0.018,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.3,
+            "std_pct": 0.405,
+            "range_pct": 0.512,
+            "ann_approx_pct": 4.5,
+            "p_val": 0.5166
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": -0.0029,
+            "median_pct": -0.0167,
+            "win_rate_pct": 46.5,
+            "std_pct": 0.216,
+            "range_pct": 0.285,
+            "ann_approx_pct": -0.7,
+            "p_val": 0.8453
+          },
+          "12:00": {
+            "n": 213,
+            "mean_pct": -0.0033,
+            "median_pct": 0.0172,
+            "win_rate_pct": 51.2,
+            "std_pct": 0.253,
+            "range_pct": 0.344,
+            "ann_approx_pct": -0.8,
+            "p_val": 0.8511
+          },
+          "13:00": {
+            "n": 213,
+            "mean_pct": -0.0416,
+            "median_pct": -0.0332,
+            "win_rate_pct": 41.3,
+            "std_pct": 0.345,
+            "range_pct": 0.36,
+            "ann_approx_pct": -9.7,
+            "p_val": 0.08
+          },
+          "14:00": {
+            "n": 213,
+            "mean_pct": 0.0062,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.8,
+            "std_pct": 0.329,
+            "range_pct": 0.465,
+            "ann_approx_pct": 1.5,
+            "p_val": 0.7845
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 515,
+            "mean_pct": 0.0605,
+            "median_pct": 0.0699,
+            "win_rate_pct": 56.1,
+            "std_pct": 1.187,
+            "range_pct": null,
+            "ann_approx_pct": 16.0,
+            "p_val": 0.2477
+          },
+          "09:00": {
+            "n": 515,
+            "mean_pct": 0.0329,
+            "median_pct": 0.0179,
+            "win_rate_pct": 50.3,
+            "std_pct": 0.474,
+            "range_pct": 0.716,
+            "ann_approx_pct": 8.4,
+            "p_val": 0.116
+          },
+          "10:00": {
+            "n": 516,
+            "mean_pct": -0.0284,
+            "median_pct": -0.0172,
+            "win_rate_pct": 46.5,
+            "std_pct": 0.345,
+            "range_pct": 0.487,
+            "ann_approx_pct": -6.7,
+            "p_val": 0.062
+          },
+          "11:00": {
+            "n": 516,
+            "mean_pct": 0.0059,
+            "median_pct": 0.0,
+            "win_rate_pct": 48.8,
+            "std_pct": 0.186,
+            "range_pct": 0.267,
+            "ann_approx_pct": 1.5,
+            "p_val": 0.4687
+          },
+          "12:00": {
+            "n": 516,
+            "mean_pct": 0.0041,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.4,
+            "std_pct": 0.213,
+            "range_pct": 0.313,
+            "ann_approx_pct": 1.0,
+            "p_val": 0.6635
+          },
+          "13:00": {
+            "n": 516,
+            "mean_pct": -0.006,
+            "median_pct": 0.0,
+            "win_rate_pct": 48.4,
+            "std_pct": 0.206,
+            "range_pct": 0.314,
+            "ann_approx_pct": -1.5,
+            "p_val": 0.5088
+          },
+          "14:00": {
+            "n": 516,
+            "mean_pct": 0.0247,
+            "median_pct": 0.0237,
+            "win_rate_pct": 51.9,
+            "std_pct": 0.241,
+            "range_pct": 0.329,
+            "ann_approx_pct": 6.2,
+            "p_val": 0.0205
+          },
+          "15:00": {
+            "n": 504,
+            "mean_pct": -0.0082,
+            "median_pct": 0.0,
+            "win_rate_pct": 44.6,
+            "std_pct": 0.155,
+            "range_pct": 0.241,
+            "ann_approx_pct": -2.0,
+            "p_val": 0.2347
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.0598,
+          100.0855,
+          100.1035,
+          100.1006,
+          100.0973,
+          100.0557,
+          100.0619,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.0605,
+          100.0934,
+          100.065,
+          100.0709,
+          100.075,
+          100.069,
+          100.0937,
+          100.0855
+        ]
+      },
+      "1321.T": {
+        "ticker": "1321.T",
+        "label": "日経平均 225 (1321)",
+        "short": "日経225",
+        "color": "#3b82f6",
+        "has_5m": true,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 516,
+        "pre": {
+          "overnight": {
+            "n": 212,
+            "mean_pct": 0.0554,
+            "median_pct": 0.0777,
+            "win_rate_pct": 52.8,
+            "std_pct": 1.289,
+            "range_pct": null,
+            "ann_approx_pct": 14.5,
+            "p_val": 0.5322
+          },
+          "09:00": {
+            "n": 213,
+            "mean_pct": 0.0256,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.8,
+            "std_pct": 0.533,
+            "range_pct": 0.755,
+            "ann_approx_pct": 6.5,
+            "p_val": 0.4836
+          },
+          "10:00": {
+            "n": 213,
+            "mean_pct": 0.026,
+            "median_pct": 0.0,
+            "win_rate_pct": 48.4,
+            "std_pct": 0.438,
+            "range_pct": 0.573,
+            "ann_approx_pct": 6.6,
+            "p_val": 0.3872
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": -0.002,
+            "median_pct": 0.0,
+            "win_rate_pct": 47.4,
+            "std_pct": 0.238,
+            "range_pct": 0.317,
+            "ann_approx_pct": -0.5,
+            "p_val": 0.9006
+          },
+          "12:00": {
+            "n": 213,
+            "mean_pct": 0.0032,
+            "median_pct": 0.0271,
+            "win_rate_pct": 52.6,
+            "std_pct": 0.258,
+            "range_pct": 0.359,
+            "ann_approx_pct": 0.8,
+            "p_val": 0.8571
+          },
+          "13:00": {
+            "n": 213,
+            "mean_pct": -0.0355,
+            "median_pct": -0.0268,
+            "win_rate_pct": 40.4,
+            "std_pct": 0.359,
+            "range_pct": 0.389,
+            "ann_approx_pct": -8.3,
+            "p_val": 0.1506
+          },
+          "14:00": {
+            "n": 213,
+            "mean_pct": -0.0054,
+            "median_pct": 0.0242,
+            "win_rate_pct": 50.7,
+            "std_pct": 0.452,
+            "range_pct": 0.466,
+            "ann_approx_pct": -1.3,
+            "p_val": 0.8624
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 515,
+            "mean_pct": 0.1065,
+            "median_pct": 0.0957,
+            "win_rate_pct": 57.3,
+            "std_pct": 1.441,
+            "range_pct": null,
+            "ann_approx_pct": 29.8,
+            "p_val": 0.094
+          },
+          "09:00": {
+            "n": 515,
+            "mean_pct": -0.001,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.9,
+            "std_pct": 0.623,
+            "range_pct": 0.877,
+            "ann_approx_pct": -0.2,
+            "p_val": 0.9715
+          },
+          "10:00": {
+            "n": 516,
+            "mean_pct": -0.0202,
+            "median_pct": 0.0149,
+            "win_rate_pct": 50.2,
+            "std_pct": 0.446,
+            "range_pct": 0.623,
+            "ann_approx_pct": -4.8,
+            "p_val": 0.3044
+          },
+          "11:00": {
+            "n": 516,
+            "mean_pct": 0.0073,
+            "median_pct": 0.0,
+            "win_rate_pct": 47.9,
+            "std_pct": 0.236,
+            "range_pct": 0.336,
+            "ann_approx_pct": 1.8,
+            "p_val": 0.4832
+          },
+          "12:00": {
+            "n": 516,
+            "mean_pct": 0.0022,
+            "median_pct": 0.0206,
+            "win_rate_pct": 51.4,
+            "std_pct": 0.258,
+            "range_pct": 0.376,
+            "ann_approx_pct": 0.5,
+            "p_val": 0.8447
+          },
+          "13:00": {
+            "n": 516,
+            "mean_pct": -0.0139,
+            "median_pct": 0.0,
+            "win_rate_pct": 48.3,
+            "std_pct": 0.268,
+            "range_pct": 0.402,
+            "ann_approx_pct": -3.4,
+            "p_val": 0.2385
+          },
+          "14:00": {
+            "n": 516,
+            "mean_pct": 0.0232,
+            "median_pct": 0.0252,
+            "win_rate_pct": 54.5,
+            "std_pct": 0.3,
+            "range_pct": 0.409,
+            "ann_approx_pct": 5.8,
+            "p_val": 0.0801
+          },
+          "15:00": {
+            "n": 504,
+            "mean_pct": 0.0039,
+            "median_pct": 0.0,
+            "win_rate_pct": 48.8,
+            "std_pct": 0.181,
+            "range_pct": 0.271,
+            "ann_approx_pct": 1.0,
+            "p_val": 0.6279
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.0554,
+          100.081,
+          100.107,
+          100.105,
+          100.1082,
+          100.0727,
+          100.0673,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.1065,
+          100.1055,
+          100.0853,
+          100.0926,
+          100.0948,
+          100.0809,
+          100.1041,
+          100.108
+        ]
+      },
+      "1489.T": {
+        "ticker": "1489.T",
+        "label": "日経高配当50 (1489)",
+        "short": "高配当50",
+        "color": "#10b981",
+        "has_5m": true,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 516,
+        "pre": {
+          "overnight": {
+            "n": 212,
+            "mean_pct": 0.1082,
+            "median_pct": 0.1289,
+            "win_rate_pct": 57.1,
+            "std_pct": 1.233,
+            "range_pct": null,
+            "ann_approx_pct": 30.3,
+            "p_val": 0.2028
+          },
+          "09:00": {
+            "n": 213,
+            "mean_pct": -0.007,
+            "median_pct": -0.0431,
+            "win_rate_pct": 47.4,
+            "std_pct": 0.665,
+            "range_pct": 0.975,
+            "ann_approx_pct": -1.7,
+            "p_val": 0.8786
+          },
+          "10:00": {
+            "n": 213,
+            "mean_pct": 0.018,
+            "median_pct": 0.0,
+            "win_rate_pct": 48.8,
+            "std_pct": 0.418,
+            "range_pct": 0.551,
+            "ann_approx_pct": 4.5,
+            "p_val": 0.5302
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": 0.0087,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.8,
+            "std_pct": 0.229,
+            "range_pct": 0.309,
+            "ann_approx_pct": 2.1,
+            "p_val": 0.5809
+          },
+          "12:00": {
+            "n": 213,
+            "mean_pct": -0.0631,
+            "median_pct": -0.0435,
+            "win_rate_pct": 36.2,
+            "std_pct": 0.277,
+            "range_pct": 0.392,
+            "ann_approx_pct": -14.3,
+            "p_val": 0.001
+          },
+          "13:00": {
+            "n": 213,
+            "mean_pct": -0.0494,
+            "median_pct": -0.0424,
+            "win_rate_pct": 40.8,
+            "std_pct": 0.34,
+            "range_pct": 0.371,
+            "ann_approx_pct": -11.4,
+            "p_val": 0.0349
+          },
+          "14:00": {
+            "n": 213,
+            "mean_pct": 0.0153,
+            "median_pct": 0.0424,
+            "win_rate_pct": 52.6,
+            "std_pct": 0.345,
+            "range_pct": 0.445,
+            "ann_approx_pct": 3.8,
+            "p_val": 0.5186
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 515,
+            "mean_pct": 0.1011,
+            "median_pct": 0.1336,
+            "win_rate_pct": 57.7,
+            "std_pct": 1.174,
+            "range_pct": null,
+            "ann_approx_pct": 28.1,
+            "p_val": 0.0513
+          },
+          "09:00": {
+            "n": 515,
+            "mean_pct": -0.0094,
+            "median_pct": 0.0,
+            "win_rate_pct": 46.4,
+            "std_pct": 0.534,
+            "range_pct": 0.755,
+            "ann_approx_pct": -2.3,
+            "p_val": 0.6897
+          },
+          "10:00": {
+            "n": 516,
+            "mean_pct": -0.0094,
+            "median_pct": 0.0,
+            "win_rate_pct": 47.1,
+            "std_pct": 0.312,
+            "range_pct": 0.462,
+            "ann_approx_pct": -2.3,
+            "p_val": 0.4929
+          },
+          "11:00": {
+            "n": 516,
+            "mean_pct": 0.0083,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.2,
+            "std_pct": 0.189,
+            "range_pct": 0.266,
+            "ann_approx_pct": 2.1,
+            "p_val": 0.3165
+          },
+          "12:00": {
+            "n": 516,
+            "mean_pct": 0.0056,
+            "median_pct": 0.0,
+            "win_rate_pct": 47.3,
+            "std_pct": 0.215,
+            "range_pct": 0.324,
+            "ann_approx_pct": 1.4,
+            "p_val": 0.5568
+          },
+          "13:00": {
+            "n": 516,
+            "mean_pct": -0.006,
+            "median_pct": 0.0,
+            "win_rate_pct": 45.9,
+            "std_pct": 0.204,
+            "range_pct": 0.309,
+            "ann_approx_pct": -1.5,
+            "p_val": 0.5001
+          },
+          "14:00": {
+            "n": 516,
+            "mean_pct": 0.0266,
+            "median_pct": 0.0283,
+            "win_rate_pct": 50.2,
+            "std_pct": 0.214,
+            "range_pct": 0.303,
+            "ann_approx_pct": 6.7,
+            "p_val": 0.005
+          },
+          "15:00": {
+            "n": 504,
+            "mean_pct": -0.0076,
+            "median_pct": 0.0,
+            "win_rate_pct": 42.9,
+            "std_pct": 0.143,
+            "range_pct": 0.233,
+            "ann_approx_pct": -1.8,
+            "p_val": 0.2333
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.1082,
+          100.1012,
+          100.1192,
+          100.1279,
+          100.0647,
+          100.0153,
+          100.0306,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.1011,
+          100.0917,
+          100.0823,
+          100.0906,
+          100.0962,
+          100.0902,
+          100.1168,
+          100.1092
+        ]
+      },
+      "^N225": {
+        "ticker": "^N225",
+        "label": "日経平均 現物指数",
+        "short": "日経現物",
+        "color": "#f59e0b",
+        "has_5m": true,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 517,
+        "pre": {
+          "overnight": {
+            "n": 212,
+            "mean_pct": 0.0396,
+            "median_pct": 0.1245,
+            "win_rate_pct": 54.7,
+            "std_pct": 0.815,
+            "range_pct": null,
+            "ann_approx_pct": 10.2,
+            "p_val": 0.4807
+          },
+          "09:00": {
+            "n": 213,
+            "mean_pct": 0.033,
+            "median_pct": 0.0591,
+            "win_rate_pct": 54.5,
+            "std_pct": 0.882,
+            "range_pct": 0.839,
+            "ann_approx_pct": 8.4,
+            "p_val": 0.5849
+          },
+          "10:00": {
+            "n": 213,
+            "mean_pct": 0.0257,
+            "median_pct": 0.0038,
+            "win_rate_pct": 50.2,
+            "std_pct": 0.444,
+            "range_pct": 0.559,
+            "ann_approx_pct": 6.5,
+            "p_val": 0.399
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": -0.0007,
+            "median_pct": 0.0027,
+            "win_rate_pct": 50.2,
+            "std_pct": 0.243,
+            "range_pct": 0.308,
+            "ann_approx_pct": -0.2,
+            "p_val": 0.9687
+          },
+          "12:00": {
+            "n": 213,
+            "mean_pct": 0.0025,
+            "median_pct": 0.0316,
+            "win_rate_pct": 54.5,
+            "std_pct": 0.255,
+            "range_pct": 0.338,
+            "ann_approx_pct": 0.6,
+            "p_val": 0.885
+          },
+          "13:00": {
+            "n": 213,
+            "mean_pct": -0.0346,
+            "median_pct": -0.0336,
+            "win_rate_pct": 43.7,
+            "std_pct": 0.359,
+            "range_pct": 0.375,
+            "ann_approx_pct": -8.1,
+            "p_val": 0.1612
+          },
+          "14:00": {
+            "n": 213,
+            "mean_pct": 0.0025,
+            "median_pct": 0.0178,
+            "win_rate_pct": 53.5,
+            "std_pct": 0.432,
+            "range_pct": 0.45,
+            "ann_approx_pct": 0.6,
+            "p_val": 0.9317
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 517,
+            "mean_pct": 0.0844,
+            "median_pct": 0.1315,
+            "win_rate_pct": 58.0,
+            "std_pct": 0.763,
+            "range_pct": null,
+            "ann_approx_pct": 23.0,
+            "p_val": 0.0121
+          },
+          "09:00": {
+            "n": 517,
+            "mean_pct": 0.0187,
+            "median_pct": -0.0072,
+            "win_rate_pct": 49.9,
+            "std_pct": 1.025,
+            "range_pct": 1.092,
+            "ann_approx_pct": 4.7,
+            "p_val": 0.6791
+          },
+          "10:00": {
+            "n": 517,
+            "mean_pct": -0.0192,
+            "median_pct": 0.0045,
+            "win_rate_pct": 50.9,
+            "std_pct": 0.45,
+            "range_pct": 0.622,
+            "ann_approx_pct": -4.6,
+            "p_val": 0.3333
+          },
+          "11:00": {
+            "n": 517,
+            "mean_pct": 0.0054,
+            "median_pct": 0.0053,
+            "win_rate_pct": 51.5,
+            "std_pct": 0.243,
+            "range_pct": 0.335,
+            "ann_approx_pct": 1.3,
+            "p_val": 0.6157
+          },
+          "12:00": {
+            "n": 517,
+            "mean_pct": 0.0042,
+            "median_pct": 0.0184,
+            "win_rate_pct": 53.4,
+            "std_pct": 0.258,
+            "range_pct": 0.369,
+            "ann_approx_pct": 1.0,
+            "p_val": 0.7125
+          },
+          "13:00": {
+            "n": 517,
+            "mean_pct": -0.0141,
+            "median_pct": 0.0014,
+            "win_rate_pct": 50.3,
+            "std_pct": 0.269,
+            "range_pct": 0.4,
+            "ann_approx_pct": -3.4,
+            "p_val": 0.2328
+          },
+          "14:00": {
+            "n": 516,
+            "mean_pct": 0.0229,
+            "median_pct": 0.0361,
+            "win_rate_pct": 56.8,
+            "std_pct": 0.303,
+            "range_pct": 0.407,
+            "ann_approx_pct": 5.8,
+            "p_val": 0.0869
+          },
+          "15:00": {
+            "n": 504,
+            "mean_pct": 0.0043,
+            "median_pct": 0.0062,
+            "win_rate_pct": 51.8,
+            "std_pct": 0.183,
+            "range_pct": 0.281,
+            "ann_approx_pct": 1.1,
+            "p_val": 0.5986
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.0396,
+          100.0726,
+          100.0983,
+          100.0976,
+          100.1001,
+          100.0655,
+          100.068,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.0844,
+          100.1031,
+          100.0839,
+          100.0893,
+          100.0935,
+          100.0794,
+          100.1023,
+          100.1066
+        ]
+      },
+      "1631.T": {
+        "ticker": "1631.T",
+        "label": "銀行 (1631)",
+        "short": "銀行",
+        "color": "#f43f5e",
+        "has_5m": false,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 516,
+        "pre": {
+          "overnight": {
+            "n": 212,
+            "mean_pct": 0.2051,
+            "median_pct": 0.2534,
+            "win_rate_pct": 60.8,
+            "std_pct": 1.743,
+            "range_pct": null,
+            "ann_approx_pct": 65.2,
+            "p_val": 0.0882
+          },
+          "09:00": {
+            "n": 213,
+            "mean_pct": -0.008,
+            "median_pct": 0.0275,
+            "win_rate_pct": 50.7,
+            "std_pct": 1.154,
+            "range_pct": 1.49,
+            "ann_approx_pct": -1.9,
+            "p_val": 0.9192
+          },
+          "10:00": {
+            "n": 213,
+            "mean_pct": -0.0111,
+            "median_pct": 0.0295,
+            "win_rate_pct": 51.6,
+            "std_pct": 0.581,
+            "range_pct": 0.614,
+            "ann_approx_pct": -2.7,
+            "p_val": 0.7805
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": 0.0224,
+            "median_pct": 0.0262,
+            "win_rate_pct": 51.2,
+            "std_pct": 0.286,
+            "range_pct": 0.297,
+            "ann_approx_pct": 5.6,
+            "p_val": 0.2549
+          },
+          "12:00": {
+            "n": 213,
+            "mean_pct": -0.0656,
+            "median_pct": -0.037,
+            "win_rate_pct": 43.2,
+            "std_pct": 0.425,
+            "range_pct": 0.54,
+            "ann_approx_pct": -14.9,
+            "p_val": 0.0254
+          },
+          "13:00": {
+            "n": 213,
+            "mean_pct": -0.0641,
+            "median_pct": -0.0347,
+            "win_rate_pct": 41.8,
+            "std_pct": 0.427,
+            "range_pct": 0.404,
+            "ann_approx_pct": -14.5,
+            "p_val": 0.0295
+          },
+          "14:00": {
+            "n": 213,
+            "mean_pct": 0.0125,
+            "median_pct": 0.0277,
+            "win_rate_pct": 52.1,
+            "std_pct": 0.425,
+            "range_pct": 0.459,
+            "ann_approx_pct": 3.1,
+            "p_val": 0.6694
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 514,
+            "mean_pct": 0.0964,
+            "median_pct": 0.049,
+            "win_rate_pct": 53.5,
+            "std_pct": 1.477,
+            "range_pct": null,
+            "ann_approx_pct": 26.6,
+            "p_val": 0.1395
+          },
+          "09:00": {
+            "n": 515,
+            "mean_pct": 0.0691,
+            "median_pct": 0.048,
+            "win_rate_pct": 51.5,
+            "std_pct": 1.343,
+            "range_pct": 1.512,
+            "ann_approx_pct": 18.4,
+            "p_val": 0.2437
+          },
+          "10:00": {
+            "n": 516,
+            "mean_pct": -0.0467,
+            "median_pct": -0.0235,
+            "win_rate_pct": 46.3,
+            "std_pct": 0.526,
+            "range_pct": 0.632,
+            "ann_approx_pct": -10.8,
+            "p_val": 0.044
+          },
+          "11:00": {
+            "n": 513,
+            "mean_pct": 0.0171,
+            "median_pct": 0.0229,
+            "win_rate_pct": 50.5,
+            "std_pct": 0.255,
+            "range_pct": 0.296,
+            "ann_approx_pct": 4.3,
+            "p_val": 0.1293
+          },
+          "12:00": {
+            "n": 516,
+            "mean_pct": -0.0482,
+            "median_pct": -0.0247,
+            "win_rate_pct": 45.9,
+            "std_pct": 0.459,
+            "range_pct": 0.529,
+            "ann_approx_pct": -11.1,
+            "p_val": 0.0175
+          },
+          "13:00": {
+            "n": 515,
+            "mean_pct": 0.0086,
+            "median_pct": 0.0,
+            "win_rate_pct": 46.6,
+            "std_pct": 0.327,
+            "range_pct": 0.398,
+            "ann_approx_pct": 2.1,
+            "p_val": 0.5499
+          },
+          "14:00": {
+            "n": 514,
+            "mean_pct": 0.0199,
+            "median_pct": 0.036,
+            "win_rate_pct": 53.7,
+            "std_pct": 0.363,
+            "range_pct": 0.408,
+            "ann_approx_pct": 5.0,
+            "p_val": 0.2132
+          },
+          "15:00": {
+            "n": 504,
+            "mean_pct": -0.0021,
+            "median_pct": 0.0,
+            "win_rate_pct": 45.8,
+            "std_pct": 0.2,
+            "range_pct": 0.252,
+            "ann_approx_pct": -0.5,
+            "p_val": 0.8149
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.2051,
+          100.1971,
+          100.186,
+          100.2084,
+          100.1427,
+          100.0785,
+          100.091,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.0964,
+          100.1656,
+          100.1188,
+          100.1359,
+          100.0876,
+          100.0963,
+          100.1162,
+          100.1141
+        ]
+      },
+      "1625.T": {
+        "ticker": "1625.T",
+        "label": "電機・精密 (1625)",
+        "short": "電機",
+        "color": "#06b6d4",
+        "has_5m": false,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 516,
+        "pre": {
+          "overnight": {
+            "n": 202,
+            "mean_pct": 0.0786,
+            "median_pct": 0.0545,
+            "win_rate_pct": 52.5,
+            "std_pct": 1.572,
+            "range_pct": null,
+            "ann_approx_pct": 21.2,
+            "p_val": 0.478
+          },
+          "09:00": {
+            "n": 213,
+            "mean_pct": 0.0334,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.8,
+            "std_pct": 0.827,
+            "range_pct": 0.932,
+            "ann_approx_pct": 8.5,
+            "p_val": 0.5559
+          },
+          "10:00": {
+            "n": 207,
+            "mean_pct": -0.0153,
+            "median_pct": 0.0,
+            "win_rate_pct": 46.4,
+            "std_pct": 0.552,
+            "range_pct": 0.367,
+            "ann_approx_pct": -3.7,
+            "p_val": 0.6898
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": -0.0106,
+            "median_pct": 0.0,
+            "win_rate_pct": 24.9,
+            "std_pct": 0.2,
+            "range_pct": 0.124,
+            "ann_approx_pct": -2.6,
+            "p_val": 0.4396
+          },
+          "12:00": {
+            "n": 205,
+            "mean_pct": -0.0705,
+            "median_pct": 0.0,
+            "win_rate_pct": 36.1,
+            "std_pct": 0.443,
+            "range_pct": 0.325,
+            "ann_approx_pct": -15.9,
+            "p_val": 0.0238
+          },
+          "13:00": {
+            "n": 204,
+            "mean_pct": -0.0399,
+            "median_pct": 0.0,
+            "win_rate_pct": 38.2,
+            "std_pct": 0.295,
+            "range_pct": 0.24,
+            "ann_approx_pct": -9.3,
+            "p_val": 0.0548
+          },
+          "14:00": {
+            "n": 203,
+            "mean_pct": -0.0077,
+            "median_pct": 0.0,
+            "win_rate_pct": 44.3,
+            "std_pct": 0.559,
+            "range_pct": 0.303,
+            "ann_approx_pct": -1.9,
+            "p_val": 0.8444
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 515,
+            "mean_pct": 0.1158,
+            "median_pct": 0.0,
+            "win_rate_pct": 44.7,
+            "std_pct": 1.405,
+            "range_pct": null,
+            "ann_approx_pct": 32.8,
+            "p_val": 0.062
+          },
+          "09:00": {
+            "n": 515,
+            "mean_pct": 0.0111,
+            "median_pct": -0.0245,
+            "win_rate_pct": 47.6,
+            "std_pct": 1.326,
+            "range_pct": 1.367,
+            "ann_approx_pct": 2.7,
+            "p_val": 0.8498
+          },
+          "10:00": {
+            "n": 497,
+            "mean_pct": -0.0466,
+            "median_pct": 0.0,
+            "win_rate_pct": 43.1,
+            "std_pct": 0.514,
+            "range_pct": 0.491,
+            "ann_approx_pct": -10.8,
+            "p_val": 0.0437
+          },
+          "11:00": {
+            "n": 450,
+            "mean_pct": -0.0034,
+            "median_pct": 0.0,
+            "win_rate_pct": 39.8,
+            "std_pct": 0.269,
+            "range_pct": 0.226,
+            "ann_approx_pct": -0.8,
+            "p_val": 0.7875
+          },
+          "12:00": {
+            "n": 495,
+            "mean_pct": -0.0262,
+            "median_pct": 0.0,
+            "win_rate_pct": 42.2,
+            "std_pct": 0.431,
+            "range_pct": 0.396,
+            "ann_approx_pct": -6.2,
+            "p_val": 0.1772
+          },
+          "13:00": {
+            "n": 478,
+            "mean_pct": -0.0138,
+            "median_pct": 0.0,
+            "win_rate_pct": 41.4,
+            "std_pct": 0.283,
+            "range_pct": 0.285,
+            "ann_approx_pct": -3.3,
+            "p_val": 0.2888
+          },
+          "14:00": {
+            "n": 481,
+            "mean_pct": -0.0109,
+            "median_pct": 0.0,
+            "win_rate_pct": 38.5,
+            "std_pct": 0.333,
+            "range_pct": 0.317,
+            "ann_approx_pct": -2.6,
+            "p_val": 0.4729
+          },
+          "15:00": {
+            "n": 440,
+            "mean_pct": -0.0063,
+            "median_pct": 0.0,
+            "win_rate_pct": 35.2,
+            "std_pct": 0.186,
+            "range_pct": 0.185,
+            "ann_approx_pct": -1.5,
+            "p_val": 0.4766
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.0786,
+          100.112,
+          100.0967,
+          100.0861,
+          100.0155,
+          99.9756,
+          99.9679,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.1158,
+          100.1269,
+          100.0803,
+          100.0769,
+          100.0506,
+          100.0368,
+          100.0259,
+          100.0196
+        ]
+      },
+      "1629.T": {
+        "ticker": "1629.T",
+        "label": "商社・卸売 (1629)",
+        "short": "商社",
+        "color": "#22c55e",
+        "has_5m": false,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 516,
+        "pre": {
+          "overnight": {
+            "n": 212,
+            "mean_pct": 0.1522,
+            "median_pct": 0.0925,
+            "win_rate_pct": 58.0,
+            "std_pct": 1.469,
+            "range_pct": null,
+            "ann_approx_pct": 45.1,
+            "p_val": 0.133
+          },
+          "09:00": {
+            "n": 213,
+            "mean_pct": -0.0203,
+            "median_pct": 0.0339,
+            "win_rate_pct": 51.6,
+            "std_pct": 0.968,
+            "range_pct": 1.245,
+            "ann_approx_pct": -4.9,
+            "p_val": 0.7592
+          },
+          "10:00": {
+            "n": 213,
+            "mean_pct": 0.0466,
+            "median_pct": 0.0142,
+            "win_rate_pct": 51.2,
+            "std_pct": 0.491,
+            "range_pct": 0.573,
+            "ann_approx_pct": 12.1,
+            "p_val": 0.1677
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": -0.0096,
+            "median_pct": 0.0,
+            "win_rate_pct": 48.8,
+            "std_pct": 0.251,
+            "range_pct": 0.272,
+            "ann_approx_pct": -2.3,
+            "p_val": 0.5769
+          },
+          "12:00": {
+            "n": 213,
+            "mean_pct": -0.0162,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.8,
+            "std_pct": 0.398,
+            "range_pct": 0.422,
+            "ann_approx_pct": -3.9,
+            "p_val": 0.5527
+          },
+          "13:00": {
+            "n": 213,
+            "mean_pct": -0.0791,
+            "median_pct": -0.0328,
+            "win_rate_pct": 40.4,
+            "std_pct": 0.477,
+            "range_pct": 0.371,
+            "ann_approx_pct": -17.6,
+            "p_val": 0.0163
+          },
+          "14:00": {
+            "n": 213,
+            "mean_pct": 0.0029,
+            "median_pct": 0.0117,
+            "win_rate_pct": 51.2,
+            "std_pct": 0.531,
+            "range_pct": 0.457,
+            "ann_approx_pct": 0.7,
+            "p_val": 0.9369
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 515,
+            "mean_pct": 0.0993,
+            "median_pct": 0.0362,
+            "win_rate_pct": 52.6,
+            "std_pct": 1.037,
+            "range_pct": null,
+            "ann_approx_pct": 27.5,
+            "p_val": 0.0304
+          },
+          "09:00": {
+            "n": 515,
+            "mean_pct": 0.0097,
+            "median_pct": 0.0131,
+            "win_rate_pct": 50.5,
+            "std_pct": 1.038,
+            "range_pct": 1.25,
+            "ann_approx_pct": 2.4,
+            "p_val": 0.8326
+          },
+          "10:00": {
+            "n": 516,
+            "mean_pct": -0.0316,
+            "median_pct": -0.0465,
+            "win_rate_pct": 42.4,
+            "std_pct": 0.436,
+            "range_pct": 0.561,
+            "ann_approx_pct": -7.4,
+            "p_val": 0.1005
+          },
+          "11:00": {
+            "n": 515,
+            "mean_pct": -0.0007,
+            "median_pct": 0.0,
+            "win_rate_pct": 46.8,
+            "std_pct": 0.247,
+            "range_pct": 0.315,
+            "ann_approx_pct": -0.2,
+            "p_val": 0.9462
+          },
+          "12:00": {
+            "n": 516,
+            "mean_pct": -0.0287,
+            "median_pct": -0.0128,
+            "win_rate_pct": 43.4,
+            "std_pct": 0.367,
+            "range_pct": 0.458,
+            "ann_approx_pct": -6.8,
+            "p_val": 0.076
+          },
+          "13:00": {
+            "n": 515,
+            "mean_pct": -0.0098,
+            "median_pct": 0.0,
+            "win_rate_pct": 44.3,
+            "std_pct": 0.282,
+            "range_pct": 0.359,
+            "ann_approx_pct": -2.4,
+            "p_val": 0.4321
+          },
+          "14:00": {
+            "n": 516,
+            "mean_pct": 0.0335,
+            "median_pct": 0.0324,
+            "win_rate_pct": 52.9,
+            "std_pct": 0.332,
+            "range_pct": 0.377,
+            "ann_approx_pct": 8.6,
+            "p_val": 0.0221
+          },
+          "15:00": {
+            "n": 504,
+            "mean_pct": -0.0212,
+            "median_pct": -0.0123,
+            "win_rate_pct": 39.3,
+            "std_pct": 0.201,
+            "range_pct": 0.264,
+            "ann_approx_pct": -5.1,
+            "p_val": 0.0182
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.1522,
+          100.1319,
+          100.1785,
+          100.1689,
+          100.1527,
+          100.0735,
+          100.0764,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.0993,
+          100.109,
+          100.0774,
+          100.0767,
+          100.048,
+          100.0381,
+          100.0717,
+          100.0504
+        ]
+      },
+      "1617.T": {
+        "ticker": "1617.T",
+        "label": "食品 (1617)",
+        "short": "食品",
+        "color": "#a855f7",
+        "has_5m": false,
+        "pre_start": "2023-12-20",
+        "pre_end": "2024-11-01",
+        "pre_days": 213,
+        "post_start": "2024-11-05",
+        "post_end": "2026-12-18",
+        "post_days": 516,
+        "pre": {
+          "overnight": {
+            "n": 196,
+            "mean_pct": 0.0741,
+            "median_pct": 0.051,
+            "win_rate_pct": 54.1,
+            "std_pct": 0.918,
+            "range_pct": null,
+            "ann_approx_pct": 19.9,
+            "p_val": 0.2598
+          },
+          "09:00": {
+            "n": 211,
+            "mean_pct": -0.0288,
+            "median_pct": 0.0,
+            "win_rate_pct": 46.0,
+            "std_pct": 0.619,
+            "range_pct": 0.705,
+            "ann_approx_pct": -6.8,
+            "p_val": 0.4999
+          },
+          "10:00": {
+            "n": 196,
+            "mean_pct": 0.014,
+            "median_pct": 0.0,
+            "win_rate_pct": 35.2,
+            "std_pct": 0.378,
+            "range_pct": 0.225,
+            "ann_approx_pct": 3.5,
+            "p_val": 0.6034
+          },
+          "11:00": {
+            "n": 213,
+            "mean_pct": -0.0023,
+            "median_pct": 0.0,
+            "win_rate_pct": 13.1,
+            "std_pct": 0.088,
+            "range_pct": 0.041,
+            "ann_approx_pct": -0.6,
+            "p_val": 0.7003
+          },
+          "12:00": {
+            "n": 182,
+            "mean_pct": -0.0309,
+            "median_pct": 0.0,
+            "win_rate_pct": 29.1,
+            "std_pct": 0.341,
+            "range_pct": 0.197,
+            "ann_approx_pct": -7.3,
+            "p_val": 0.2236
+          },
+          "13:00": {
+            "n": 202,
+            "mean_pct": -0.0325,
+            "median_pct": 0.0,
+            "win_rate_pct": 31.7,
+            "std_pct": 0.218,
+            "range_pct": 0.146,
+            "ann_approx_pct": -7.6,
+            "p_val": 0.0354
+          },
+          "14:00": {
+            "n": 199,
+            "mean_pct": 0.0115,
+            "median_pct": 0.0,
+            "win_rate_pct": 36.2,
+            "std_pct": 0.23,
+            "range_pct": 0.172,
+            "ann_approx_pct": 2.8,
+            "p_val": 0.4825
+          },
+          "15:00": null
+        },
+        "post": {
+          "overnight": {
+            "n": 514,
+            "mean_pct": 0.0275,
+            "median_pct": 0.0,
+            "win_rate_pct": 39.1,
+            "std_pct": 0.573,
+            "range_pct": null,
+            "ann_approx_pct": 7.0,
+            "p_val": 0.2775
+          },
+          "09:00": {
+            "n": 514,
+            "mean_pct": 0.0211,
+            "median_pct": 0.0,
+            "win_rate_pct": 49.6,
+            "std_pct": 0.787,
+            "range_pct": 0.784,
+            "ann_approx_pct": 5.3,
+            "p_val": 0.5445
+          },
+          "10:00": {
+            "n": 452,
+            "mean_pct": -0.0087,
+            "median_pct": 0.0,
+            "win_rate_pct": 34.5,
+            "std_pct": 0.226,
+            "range_pct": 0.205,
+            "ann_approx_pct": -2.1,
+            "p_val": 0.4131
+          },
+          "11:00": {
+            "n": 394,
+            "mean_pct": 0.0026,
+            "median_pct": 0.0,
+            "win_rate_pct": 29.4,
+            "std_pct": 0.134,
+            "range_pct": 0.104,
+            "ann_approx_pct": 0.6,
+            "p_val": 0.7001
+          },
+          "12:00": {
+            "n": 465,
+            "mean_pct": -0.0319,
+            "median_pct": 0.0,
+            "win_rate_pct": 33.1,
+            "std_pct": 0.285,
+            "range_pct": 0.231,
+            "ann_approx_pct": -7.5,
+            "p_val": 0.0162
+          },
+          "13:00": {
+            "n": 437,
+            "mean_pct": -0.0296,
+            "median_pct": 0.0,
+            "win_rate_pct": 30.4,
+            "std_pct": 0.158,
+            "range_pct": 0.135,
+            "ann_approx_pct": -7.0,
+            "p_val": 0.0001
+          },
+          "14:00": {
+            "n": 412,
+            "mean_pct": -0.0003,
+            "median_pct": 0.0,
+            "win_rate_pct": 38.3,
+            "std_pct": 0.158,
+            "range_pct": 0.143,
+            "ann_approx_pct": -0.1,
+            "p_val": 0.9703
+          },
+          "15:00": {
+            "n": 358,
+            "mean_pct": -0.0115,
+            "median_pct": 0.0,
+            "win_rate_pct": 28.8,
+            "std_pct": 0.128,
+            "range_pct": 0.119,
+            "ann_approx_pct": -2.8,
+            "p_val": 0.0895
+          }
+        },
+        "curve_pre": [
+          100.0,
+          100.0741,
+          100.0453,
+          100.0593,
+          100.057,
+          100.0261,
+          99.9936,
+          100.0051,
+          null
+        ],
+        "curve_post": [
+          100.0,
+          100.0275,
+          100.0486,
+          100.0399,
+          100.0425,
+          100.0106,
+          99.981,
+          99.9807,
+          99.9692
+        ]
+      }
+    },
+    "fivemin": {
+      "1306.T": {
+        "ticker": "1306.T",
+        "label": "市場平均 TOPIX (1306)",
+        "short": "TOPIX",
+        "color": "#f8fafc",
+        "has_5m": true,
+        "start": "2026-09-18",
+        "end": "2026-12-18",
+        "n_days": 60,
+        "slots": [
+          {
+            "hm": "09:00",
+            "n": 15,
+            "mean_ret_pct": 0.0527,
+            "rel_idx_mean": 100.0527,
+            "range_pct": 0.4387,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.0175,
+            "rel_idx_mean": 99.9584,
+            "range_pct": 0.2895,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0112,
+            "rel_idx_mean": 99.9783,
+            "range_pct": 0.2215,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": 0.0055,
+            "rel_idx_mean": 100.0276,
+            "range_pct": 0.2191,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": 0.0093,
+            "rel_idx_mean": 100.0641,
+            "range_pct": 0.1845,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0326,
+            "rel_idx_mean": 100.1033,
+            "range_pct": 0.1749,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.0355,
+            "rel_idx_mean": 100.0156,
+            "range_pct": 0.1824,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "09:35",
+            "n": 60,
+            "mean_ret_pct": -0.0008,
+            "rel_idx_mean": 99.9886,
+            "range_pct": 0.1544,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:40",
+            "n": 60,
+            "mean_ret_pct": 0.0134,
+            "rel_idx_mean": 99.9807,
+            "range_pct": 0.1526,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:45",
+            "n": 60,
+            "mean_ret_pct": 0.0035,
+            "rel_idx_mean": 100.0185,
+            "range_pct": 0.155,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:50",
+            "n": 60,
+            "mean_ret_pct": -0.0246,
+            "rel_idx_mean": 100.0409,
+            "range_pct": 0.1447,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "09:55",
+            "n": 60,
+            "mean_ret_pct": 0.0132,
+            "rel_idx_mean": 100.0504,
+            "range_pct": 0.1277,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "10:00",
+            "n": 60,
+            "mean_ret_pct": -0.0545,
+            "rel_idx_mean": 100.0029,
+            "range_pct": 0.1789,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "10:05",
+            "n": 60,
+            "mean_ret_pct": 0.0089,
+            "rel_idx_mean": 100.0363,
+            "range_pct": 0.1446,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "10:10",
+            "n": 60,
+            "mean_ret_pct": -0.0127,
+            "rel_idx_mean": 100.0211,
+            "range_pct": 0.1429,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "10:15",
+            "n": 60,
+            "mean_ret_pct": -0.0222,
+            "rel_idx_mean": 100.0174,
+            "range_pct": 0.1437,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "10:20",
+            "n": 60,
+            "mean_ret_pct": -0.0076,
+            "rel_idx_mean": 100.025,
+            "range_pct": 0.134,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "10:25",
+            "n": 60,
+            "mean_ret_pct": 0.0024,
+            "rel_idx_mean": 100.0095,
+            "range_pct": 0.1247,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "10:30",
+            "n": 60,
+            "mean_ret_pct": 0.0022,
+            "rel_idx_mean": 100.0355,
+            "range_pct": 0.1629,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "10:35",
+            "n": 60,
+            "mean_ret_pct": -0.0037,
+            "rel_idx_mean": 100.0564,
+            "range_pct": 0.1212,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "10:40",
+            "n": 60,
+            "mean_ret_pct": -0.0153,
+            "rel_idx_mean": 100.0284,
+            "range_pct": 0.1251,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "10:45",
+            "n": 60,
+            "mean_ret_pct": -0.0288,
+            "rel_idx_mean": 100.0183,
+            "range_pct": 0.1218,
+            "win_rate_pct": 28.3
+          },
+          {
+            "hm": "10:50",
+            "n": 60,
+            "mean_ret_pct": 0.0009,
+            "rel_idx_mean": 99.9902,
+            "range_pct": 0.1217,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "10:55",
+            "n": 60,
+            "mean_ret_pct": -0.0107,
+            "rel_idx_mean": 99.9296,
+            "range_pct": 0.1221,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "11:00",
+            "n": 60,
+            "mean_ret_pct": 0.0204,
+            "rel_idx_mean": 99.9563,
+            "range_pct": 0.127,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "11:05",
+            "n": 60,
+            "mean_ret_pct": -0.0125,
+            "rel_idx_mean": 99.9543,
+            "range_pct": 0.1022,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "11:10",
+            "n": 60,
+            "mean_ret_pct": 0.0066,
+            "rel_idx_mean": 99.9815,
+            "range_pct": 0.1112,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "11:15",
+            "n": 60,
+            "mean_ret_pct": -0.0013,
+            "rel_idx_mean": 99.986,
+            "range_pct": 0.1139,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "11:20",
+            "n": 60,
+            "mean_ret_pct": 0.0021,
+            "rel_idx_mean": 99.9896,
+            "range_pct": 0.1112,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "11:25",
+            "n": 60,
+            "mean_ret_pct": 0.0291,
+            "rel_idx_mean": 100.0033,
+            "range_pct": 0.1139,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "12:30",
+            "n": 60,
+            "mean_ret_pct": -0.0096,
+            "rel_idx_mean": 100.022,
+            "range_pct": 0.1964,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "12:35",
+            "n": 60,
+            "mean_ret_pct": -0.0077,
+            "rel_idx_mean": 100.0278,
+            "range_pct": 0.1292,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "12:40",
+            "n": 60,
+            "mean_ret_pct": 0.0157,
+            "rel_idx_mean": 100.0642,
+            "range_pct": 0.1182,
+            "win_rate_pct": 56.7
+          },
+          {
+            "hm": "12:45",
+            "n": 60,
+            "mean_ret_pct": -0.0064,
+            "rel_idx_mean": 100.0694,
+            "range_pct": 0.1037,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "12:50",
+            "n": 60,
+            "mean_ret_pct": 0.0075,
+            "rel_idx_mean": 100.0695,
+            "range_pct": 0.1045,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "12:55",
+            "n": 60,
+            "mean_ret_pct": 0.0047,
+            "rel_idx_mean": 100.0765,
+            "range_pct": 0.0949,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "13:00",
+            "n": 60,
+            "mean_ret_pct": -0.0251,
+            "rel_idx_mean": 100.071,
+            "range_pct": 0.1015,
+            "win_rate_pct": 30.0
+          },
+          {
+            "hm": "13:05",
+            "n": 60,
+            "mean_ret_pct": 0.0018,
+            "rel_idx_mean": 100.0866,
+            "range_pct": 0.0938,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "13:10",
+            "n": 60,
+            "mean_ret_pct": 0.0097,
+            "rel_idx_mean": 100.1023,
+            "range_pct": 0.0932,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "13:15",
+            "n": 60,
+            "mean_ret_pct": 0.0033,
+            "rel_idx_mean": 100.0957,
+            "range_pct": 0.0952,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "13:20",
+            "n": 60,
+            "mean_ret_pct": -0.0003,
+            "rel_idx_mean": 100.0922,
+            "range_pct": 0.0869,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "13:25",
+            "n": 60,
+            "mean_ret_pct": 0.0081,
+            "rel_idx_mean": 100.0871,
+            "range_pct": 0.0813,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "13:30",
+            "n": 60,
+            "mean_ret_pct": -0.0015,
+            "rel_idx_mean": 100.0867,
+            "range_pct": 0.0951,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "13:35",
+            "n": 60,
+            "mean_ret_pct": 0.0007,
+            "rel_idx_mean": 100.0969,
+            "range_pct": 0.0778,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "13:40",
+            "n": 60,
+            "mean_ret_pct": 0.009,
+            "rel_idx_mean": 100.0792,
+            "range_pct": 0.0828,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "13:45",
+            "n": 60,
+            "mean_ret_pct": 0.014,
+            "rel_idx_mean": 100.0853,
+            "range_pct": 0.083,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "13:50",
+            "n": 60,
+            "mean_ret_pct": 0.0034,
+            "rel_idx_mean": 100.0877,
+            "range_pct": 0.0843,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "13:55",
+            "n": 60,
+            "mean_ret_pct": 0.0058,
+            "rel_idx_mean": 100.0957,
+            "range_pct": 0.0771,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:00",
+            "n": 60,
+            "mean_ret_pct": 0.0071,
+            "rel_idx_mean": 100.1004,
+            "range_pct": 0.1013,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:05",
+            "n": 60,
+            "mean_ret_pct": 0.0097,
+            "rel_idx_mean": 100.1131,
+            "range_pct": 0.0921,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "14:10",
+            "n": 60,
+            "mean_ret_pct": -0.0066,
+            "rel_idx_mean": 100.0858,
+            "range_pct": 0.0908,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "14:15",
+            "n": 60,
+            "mean_ret_pct": 0.0135,
+            "rel_idx_mean": 100.0963,
+            "range_pct": 0.093,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "14:20",
+            "n": 60,
+            "mean_ret_pct": -0.0054,
+            "rel_idx_mean": 100.09,
+            "range_pct": 0.0915,
+            "win_rate_pct": 28.3
+          },
+          {
+            "hm": "14:25",
+            "n": 60,
+            "mean_ret_pct": 0.0028,
+            "rel_idx_mean": 100.0824,
+            "range_pct": 0.0888,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "14:30",
+            "n": 60,
+            "mean_ret_pct": -0.012,
+            "rel_idx_mean": 100.0904,
+            "range_pct": 0.0989,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:35",
+            "n": 60,
+            "mean_ret_pct": 0.0146,
+            "rel_idx_mean": 100.0811,
+            "range_pct": 0.0901,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:40",
+            "n": 60,
+            "mean_ret_pct": 0.0024,
+            "rel_idx_mean": 100.0777,
+            "range_pct": 0.0917,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.014,
+            "rel_idx_mean": 100.061,
+            "range_pct": 0.0907,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0091,
+            "rel_idx_mean": 100.0213,
+            "range_pct": 0.0829,
+            "win_rate_pct": 31.7
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0001,
+            "rel_idx_mean": 100.029,
+            "range_pct": 0.0929,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0078,
+            "rel_idx_mean": 100.0033,
+            "range_pct": 0.111,
+            "win_rate_pct": 39.0
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.0239,
+            "rel_idx_mean": 100.0103,
+            "range_pct": 0.0948,
+            "win_rate_pct": 57.6
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0066,
+            "rel_idx_mean": 100.0002,
+            "range_pct": 0.1029,
+            "win_rate_pct": 44.1
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": -0.0132,
+            "rel_idx_mean": 99.9877,
+            "range_pct": 0.1142,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.0096,
+            "rel_idx_mean": 99.9634,
+            "range_pct": 0.125,
+            "win_rate_pct": 51.7
+          }
+        ],
+        "extension_slots": [
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.014,
+            "rel_idx_mean": 100.061,
+            "range_pct": 0.0907,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0091,
+            "rel_idx_mean": 100.0213,
+            "range_pct": 0.0829,
+            "win_rate_pct": 31.7
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0001,
+            "rel_idx_mean": 100.029,
+            "range_pct": 0.0929,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0078,
+            "rel_idx_mean": 100.0033,
+            "range_pct": 0.111,
+            "win_rate_pct": 39.0
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.0239,
+            "rel_idx_mean": 100.0103,
+            "range_pct": 0.0948,
+            "win_rate_pct": 57.6
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0066,
+            "rel_idx_mean": 100.0002,
+            "range_pct": 0.1029,
+            "win_rate_pct": 44.1
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": -0.0132,
+            "rel_idx_mean": 99.9877,
+            "range_pct": 0.1142,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.0096,
+            "rel_idx_mean": 99.9634,
+            "range_pct": 0.125,
+            "win_rate_pct": 51.7
+          }
+        ],
+        "opening_slots": [
+          {
+            "hm": "09:00",
+            "n": 15,
+            "mean_ret_pct": 0.0527,
+            "rel_idx_mean": 100.0527,
+            "range_pct": 0.4387,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.0175,
+            "rel_idx_mean": 99.9584,
+            "range_pct": 0.2895,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0112,
+            "rel_idx_mean": 99.9783,
+            "range_pct": 0.2215,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": 0.0055,
+            "rel_idx_mean": 100.0276,
+            "range_pct": 0.2191,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": 0.0093,
+            "rel_idx_mean": 100.0641,
+            "range_pct": 0.1845,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0326,
+            "rel_idx_mean": 100.1033,
+            "range_pct": 0.1749,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.0355,
+            "rel_idx_mean": 100.0156,
+            "range_pct": 0.1824,
+            "win_rate_pct": 38.3
+          }
+        ]
+      },
+      "1321.T": {
+        "ticker": "1321.T",
+        "label": "日経平均 225 (1321)",
+        "short": "日経225",
+        "color": "#3b82f6",
+        "has_5m": true,
+        "start": "2026-09-18",
+        "end": "2026-12-18",
+        "n_days": 60,
+        "slots": [
+          {
+            "hm": "09:00",
+            "n": 15,
+            "mean_ret_pct": 0.033,
+            "rel_idx_mean": 100.033,
+            "range_pct": 0.4027,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.018,
+            "rel_idx_mean": 99.9708,
+            "range_pct": 0.3739,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0196,
+            "rel_idx_mean": 99.9738,
+            "range_pct": 0.3525,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": 0.012,
+            "rel_idx_mean": 99.9743,
+            "range_pct": 0.3129,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": 0.0348,
+            "rel_idx_mean": 100.0555,
+            "range_pct": 0.2779,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0391,
+            "rel_idx_mean": 100.1214,
+            "range_pct": 0.2735,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.0297,
+            "rel_idx_mean": 100.0336,
+            "range_pct": 0.272,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "09:35",
+            "n": 60,
+            "mean_ret_pct": -0.021,
+            "rel_idx_mean": 99.9858,
+            "range_pct": 0.2492,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "09:40",
+            "n": 60,
+            "mean_ret_pct": 0.0225,
+            "rel_idx_mean": 99.96,
+            "range_pct": 0.2331,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "09:45",
+            "n": 60,
+            "mean_ret_pct": 0.0093,
+            "rel_idx_mean": 100.0157,
+            "range_pct": 0.2538,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "09:50",
+            "n": 60,
+            "mean_ret_pct": -0.0357,
+            "rel_idx_mean": 100.0042,
+            "range_pct": 0.2296,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "09:55",
+            "n": 60,
+            "mean_ret_pct": 0.0278,
+            "rel_idx_mean": 100.0512,
+            "range_pct": 0.2092,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "10:00",
+            "n": 60,
+            "mean_ret_pct": -0.0531,
+            "rel_idx_mean": 100.0138,
+            "range_pct": 0.2716,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "10:05",
+            "n": 60,
+            "mean_ret_pct": 0.0135,
+            "rel_idx_mean": 100.0484,
+            "range_pct": 0.2322,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "10:10",
+            "n": 60,
+            "mean_ret_pct": -0.0058,
+            "rel_idx_mean": 100.0372,
+            "range_pct": 0.2372,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "10:15",
+            "n": 60,
+            "mean_ret_pct": -0.0336,
+            "rel_idx_mean": 100.0306,
+            "range_pct": 0.2448,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "10:20",
+            "n": 60,
+            "mean_ret_pct": -0.0179,
+            "rel_idx_mean": 100.0371,
+            "range_pct": 0.2227,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "10:25",
+            "n": 60,
+            "mean_ret_pct": -0.0025,
+            "rel_idx_mean": 100.0425,
+            "range_pct": 0.2175,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "10:30",
+            "n": 60,
+            "mean_ret_pct": 0.0114,
+            "rel_idx_mean": 100.0835,
+            "range_pct": 0.2545,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "10:35",
+            "n": 60,
+            "mean_ret_pct": -0.0119,
+            "rel_idx_mean": 100.0948,
+            "range_pct": 0.2116,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "10:40",
+            "n": 60,
+            "mean_ret_pct": 0.0013,
+            "rel_idx_mean": 100.0465,
+            "range_pct": 0.2171,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "10:45",
+            "n": 60,
+            "mean_ret_pct": -0.0306,
+            "rel_idx_mean": 100.0184,
+            "range_pct": 0.2011,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "10:50",
+            "n": 60,
+            "mean_ret_pct": 0.0096,
+            "rel_idx_mean": 100.0073,
+            "range_pct": 0.1954,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "10:55",
+            "n": 60,
+            "mean_ret_pct": -0.0214,
+            "rel_idx_mean": 99.944,
+            "range_pct": 0.2051,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "11:00",
+            "n": 60,
+            "mean_ret_pct": 0.0288,
+            "rel_idx_mean": 100.0061,
+            "range_pct": 0.2013,
+            "win_rate_pct": 56.7
+          },
+          {
+            "hm": "11:05",
+            "n": 60,
+            "mean_ret_pct": -0.0051,
+            "rel_idx_mean": 100.034,
+            "range_pct": 0.1778,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "11:10",
+            "n": 60,
+            "mean_ret_pct": 0.0121,
+            "rel_idx_mean": 100.0654,
+            "range_pct": 0.1871,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "11:15",
+            "n": 60,
+            "mean_ret_pct": -0.0008,
+            "rel_idx_mean": 100.0675,
+            "range_pct": 0.1777,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "11:20",
+            "n": 60,
+            "mean_ret_pct": 0.0009,
+            "rel_idx_mean": 100.0368,
+            "range_pct": 0.1711,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "11:25",
+            "n": 60,
+            "mean_ret_pct": 0.0274,
+            "rel_idx_mean": 100.0818,
+            "range_pct": 0.1649,
+            "win_rate_pct": 60.0
+          },
+          {
+            "hm": "12:30",
+            "n": 60,
+            "mean_ret_pct": -0.0009,
+            "rel_idx_mean": 100.144,
+            "range_pct": 0.2616,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "12:35",
+            "n": 60,
+            "mean_ret_pct": -0.0097,
+            "rel_idx_mean": 100.1685,
+            "range_pct": 0.2044,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "12:40",
+            "n": 60,
+            "mean_ret_pct": 0.0078,
+            "rel_idx_mean": 100.1892,
+            "range_pct": 0.1738,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "12:45",
+            "n": 60,
+            "mean_ret_pct": -0.0036,
+            "rel_idx_mean": 100.1892,
+            "range_pct": 0.1683,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "12:50",
+            "n": 60,
+            "mean_ret_pct": 0.0133,
+            "rel_idx_mean": 100.1929,
+            "range_pct": 0.1632,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "12:55",
+            "n": 60,
+            "mean_ret_pct": 0.0027,
+            "rel_idx_mean": 100.1932,
+            "range_pct": 0.1455,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "13:00",
+            "n": 60,
+            "mean_ret_pct": -0.0299,
+            "rel_idx_mean": 100.1761,
+            "range_pct": 0.1512,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "13:05",
+            "n": 60,
+            "mean_ret_pct": -0.0035,
+            "rel_idx_mean": 100.1628,
+            "range_pct": 0.1414,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "13:10",
+            "n": 60,
+            "mean_ret_pct": 0.0162,
+            "rel_idx_mean": 100.1786,
+            "range_pct": 0.1437,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "13:15",
+            "n": 60,
+            "mean_ret_pct": 0.0,
+            "rel_idx_mean": 100.1747,
+            "range_pct": 0.139,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "13:20",
+            "n": 60,
+            "mean_ret_pct": 0.0058,
+            "rel_idx_mean": 100.1846,
+            "range_pct": 0.1299,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "13:25",
+            "n": 60,
+            "mean_ret_pct": 0.0096,
+            "rel_idx_mean": 100.1794,
+            "range_pct": 0.1287,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "13:30",
+            "n": 60,
+            "mean_ret_pct": 0.0024,
+            "rel_idx_mean": 100.1824,
+            "range_pct": 0.1509,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "13:35",
+            "n": 60,
+            "mean_ret_pct": -0.0058,
+            "rel_idx_mean": 100.1917,
+            "range_pct": 0.1289,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "13:40",
+            "n": 60,
+            "mean_ret_pct": 0.0117,
+            "rel_idx_mean": 100.1532,
+            "range_pct": 0.1234,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "13:45",
+            "n": 60,
+            "mean_ret_pct": 0.015,
+            "rel_idx_mean": 100.1566,
+            "range_pct": 0.1178,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "13:50",
+            "n": 60,
+            "mean_ret_pct": 0.0009,
+            "rel_idx_mean": 100.1549,
+            "range_pct": 0.1299,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "13:55",
+            "n": 60,
+            "mean_ret_pct": 0.0025,
+            "rel_idx_mean": 100.1669,
+            "range_pct": 0.1191,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "14:00",
+            "n": 60,
+            "mean_ret_pct": 0.016,
+            "rel_idx_mean": 100.1587,
+            "range_pct": 0.1669,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "14:05",
+            "n": 60,
+            "mean_ret_pct": 0.0152,
+            "rel_idx_mean": 100.1677,
+            "range_pct": 0.1347,
+            "win_rate_pct": 66.7
+          },
+          {
+            "hm": "14:10",
+            "n": 60,
+            "mean_ret_pct": -0.013,
+            "rel_idx_mean": 100.151,
+            "range_pct": 0.1402,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "14:15",
+            "n": 60,
+            "mean_ret_pct": 0.0176,
+            "rel_idx_mean": 100.1457,
+            "range_pct": 0.1468,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:20",
+            "n": 60,
+            "mean_ret_pct": -0.0166,
+            "rel_idx_mean": 100.1481,
+            "range_pct": 0.1393,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:25",
+            "n": 60,
+            "mean_ret_pct": 0.0039,
+            "rel_idx_mean": 100.1492,
+            "range_pct": 0.1354,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "14:30",
+            "n": 60,
+            "mean_ret_pct": -0.0153,
+            "rel_idx_mean": 100.1425,
+            "range_pct": 0.1465,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "14:35",
+            "n": 60,
+            "mean_ret_pct": 0.0231,
+            "rel_idx_mean": 100.1521,
+            "range_pct": 0.1395,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "14:40",
+            "n": 60,
+            "mean_ret_pct": -0.0097,
+            "rel_idx_mean": 100.1309,
+            "range_pct": 0.1381,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.0141,
+            "rel_idx_mean": 100.1212,
+            "range_pct": 0.1308,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0219,
+            "rel_idx_mean": 100.0763,
+            "range_pct": 0.124,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0044,
+            "rel_idx_mean": 100.0635,
+            "range_pct": 0.1316,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0111,
+            "rel_idx_mean": 100.0235,
+            "range_pct": 0.1582,
+            "win_rate_pct": 45.8
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.0185,
+            "rel_idx_mean": 100.0322,
+            "range_pct": 0.1333,
+            "win_rate_pct": 61.0
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0076,
+            "rel_idx_mean": 100.0152,
+            "range_pct": 0.1335,
+            "win_rate_pct": 42.4
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": 0.0008,
+            "rel_idx_mean": 100.0356,
+            "range_pct": 0.1493,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.0005,
+            "rel_idx_mean": 100.0259,
+            "range_pct": 0.1417,
+            "win_rate_pct": 45.0
+          }
+        ],
+        "extension_slots": [
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.0141,
+            "rel_idx_mean": 100.1212,
+            "range_pct": 0.1308,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0219,
+            "rel_idx_mean": 100.0763,
+            "range_pct": 0.124,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0044,
+            "rel_idx_mean": 100.0635,
+            "range_pct": 0.1316,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0111,
+            "rel_idx_mean": 100.0235,
+            "range_pct": 0.1582,
+            "win_rate_pct": 45.8
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.0185,
+            "rel_idx_mean": 100.0322,
+            "range_pct": 0.1333,
+            "win_rate_pct": 61.0
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0076,
+            "rel_idx_mean": 100.0152,
+            "range_pct": 0.1335,
+            "win_rate_pct": 42.4
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": 0.0008,
+            "rel_idx_mean": 100.0356,
+            "range_pct": 0.1493,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.0005,
+            "rel_idx_mean": 100.0259,
+            "range_pct": 0.1417,
+            "win_rate_pct": 45.0
+          }
+        ],
+        "opening_slots": [
+          {
+            "hm": "09:00",
+            "n": 15,
+            "mean_ret_pct": 0.033,
+            "rel_idx_mean": 100.033,
+            "range_pct": 0.4027,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.018,
+            "rel_idx_mean": 99.9708,
+            "range_pct": 0.3739,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0196,
+            "rel_idx_mean": 99.9738,
+            "range_pct": 0.3525,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": 0.012,
+            "rel_idx_mean": 99.9743,
+            "range_pct": 0.3129,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": 0.0348,
+            "rel_idx_mean": 100.0555,
+            "range_pct": 0.2779,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0391,
+            "rel_idx_mean": 100.1214,
+            "range_pct": 0.2735,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.0297,
+            "rel_idx_mean": 100.0336,
+            "range_pct": 0.272,
+            "win_rate_pct": 40.0
+          }
+        ]
+      },
+      "1489.T": {
+        "ticker": "1489.T",
+        "label": "日経高配当50 (1489)",
+        "short": "高配当50",
+        "color": "#10b981",
+        "has_5m": true,
+        "start": "2026-09-18",
+        "end": "2026-12-18",
+        "n_days": 60,
+        "slots": [
+          {
+            "hm": "09:00",
+            "n": 17,
+            "mean_ret_pct": -0.1839,
+            "rel_idx_mean": 99.8161,
+            "range_pct": 0.4338,
+            "win_rate_pct": 17.6
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.0122,
+            "rel_idx_mean": 99.7466,
+            "range_pct": 0.3924,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0048,
+            "rel_idx_mean": 99.7831,
+            "range_pct": 0.2638,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": -0.0211,
+            "rel_idx_mean": 99.8049,
+            "range_pct": 0.2656,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": -0.0037,
+            "rel_idx_mean": 99.8401,
+            "range_pct": 0.2159,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0211,
+            "rel_idx_mean": 99.8767,
+            "range_pct": 0.205,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.0286,
+            "rel_idx_mean": 99.7858,
+            "range_pct": 0.1965,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "09:35",
+            "n": 60,
+            "mean_ret_pct": 0.0143,
+            "rel_idx_mean": 99.7973,
+            "range_pct": 0.1701,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "09:40",
+            "n": 60,
+            "mean_ret_pct": -0.0018,
+            "rel_idx_mean": 99.7982,
+            "range_pct": 0.1619,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "09:45",
+            "n": 60,
+            "mean_ret_pct": -0.0127,
+            "rel_idx_mean": 99.8238,
+            "range_pct": 0.151,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "09:50",
+            "n": 60,
+            "mean_ret_pct": -0.013,
+            "rel_idx_mean": 99.8271,
+            "range_pct": 0.1367,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:55",
+            "n": 60,
+            "mean_ret_pct": -0.0033,
+            "rel_idx_mean": 99.8235,
+            "range_pct": 0.1242,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "10:00",
+            "n": 60,
+            "mean_ret_pct": -0.0245,
+            "rel_idx_mean": 99.7841,
+            "range_pct": 0.1618,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "10:05",
+            "n": 60,
+            "mean_ret_pct": 0.0006,
+            "rel_idx_mean": 99.7826,
+            "range_pct": 0.1483,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "10:10",
+            "n": 60,
+            "mean_ret_pct": -0.0198,
+            "rel_idx_mean": 99.7788,
+            "range_pct": 0.1329,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "10:15",
+            "n": 60,
+            "mean_ret_pct": -0.0226,
+            "rel_idx_mean": 99.7572,
+            "range_pct": 0.1385,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "10:20",
+            "n": 60,
+            "mean_ret_pct": -0.0051,
+            "rel_idx_mean": 99.7604,
+            "range_pct": 0.1301,
+            "win_rate_pct": 31.7
+          },
+          {
+            "hm": "10:25",
+            "n": 60,
+            "mean_ret_pct": 0.0092,
+            "rel_idx_mean": 99.7439,
+            "range_pct": 0.1173,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "10:30",
+            "n": 60,
+            "mean_ret_pct": -0.0,
+            "rel_idx_mean": 99.7607,
+            "range_pct": 0.1434,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "10:35",
+            "n": 60,
+            "mean_ret_pct": 0.0035,
+            "rel_idx_mean": 99.7886,
+            "range_pct": 0.1152,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "10:40",
+            "n": 60,
+            "mean_ret_pct": -0.0075,
+            "rel_idx_mean": 99.7874,
+            "range_pct": 0.113,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "10:45",
+            "n": 60,
+            "mean_ret_pct": -0.0306,
+            "rel_idx_mean": 99.779,
+            "range_pct": 0.1164,
+            "win_rate_pct": 21.7
+          },
+          {
+            "hm": "10:50",
+            "n": 60,
+            "mean_ret_pct": -0.0085,
+            "rel_idx_mean": 99.7652,
+            "range_pct": 0.1135,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "10:55",
+            "n": 60,
+            "mean_ret_pct": 0.0076,
+            "rel_idx_mean": 99.7329,
+            "range_pct": 0.1084,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "11:00",
+            "n": 60,
+            "mean_ret_pct": 0.0039,
+            "rel_idx_mean": 99.7363,
+            "range_pct": 0.1039,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "11:05",
+            "n": 60,
+            "mean_ret_pct": -0.0125,
+            "rel_idx_mean": 99.7182,
+            "range_pct": 0.1111,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "11:10",
+            "n": 60,
+            "mean_ret_pct": 0.0016,
+            "rel_idx_mean": 99.7351,
+            "range_pct": 0.1131,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "11:15",
+            "n": 60,
+            "mean_ret_pct": 0.0008,
+            "rel_idx_mean": 99.7331,
+            "range_pct": 0.0988,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "11:20",
+            "n": 60,
+            "mean_ret_pct": 0.0028,
+            "rel_idx_mean": 99.7201,
+            "range_pct": 0.0959,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "11:25",
+            "n": 60,
+            "mean_ret_pct": 0.0205,
+            "rel_idx_mean": 99.7438,
+            "range_pct": 0.0974,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "12:30",
+            "n": 60,
+            "mean_ret_pct": -0.0351,
+            "rel_idx_mean": 99.7246,
+            "range_pct": 0.2139,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "12:35",
+            "n": 60,
+            "mean_ret_pct": 0.0091,
+            "rel_idx_mean": 99.7333,
+            "range_pct": 0.1202,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "12:40",
+            "n": 60,
+            "mean_ret_pct": 0.0018,
+            "rel_idx_mean": 99.7349,
+            "range_pct": 0.1035,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "12:45",
+            "n": 60,
+            "mean_ret_pct": 0.0029,
+            "rel_idx_mean": 99.7515,
+            "range_pct": 0.1059,
+            "win_rate_pct": 31.7
+          },
+          {
+            "hm": "12:50",
+            "n": 60,
+            "mean_ret_pct": 0.0081,
+            "rel_idx_mean": 99.7795,
+            "range_pct": 0.1,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "12:55",
+            "n": 60,
+            "mean_ret_pct": 0.0008,
+            "rel_idx_mean": 99.7897,
+            "range_pct": 0.0947,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "13:00",
+            "n": 60,
+            "mean_ret_pct": -0.0158,
+            "rel_idx_mean": 99.7684,
+            "range_pct": 0.0963,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "13:05",
+            "n": 60,
+            "mean_ret_pct": 0.0081,
+            "rel_idx_mean": 99.795,
+            "range_pct": 0.0859,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "13:10",
+            "n": 60,
+            "mean_ret_pct": -0.0004,
+            "rel_idx_mean": 99.8001,
+            "range_pct": 0.0834,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "13:15",
+            "n": 60,
+            "mean_ret_pct": 0.0129,
+            "rel_idx_mean": 99.8137,
+            "range_pct": 0.0797,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "13:20",
+            "n": 60,
+            "mean_ret_pct": 0.0029,
+            "rel_idx_mean": 99.8053,
+            "range_pct": 0.0757,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "13:25",
+            "n": 60,
+            "mean_ret_pct": -0.0009,
+            "rel_idx_mean": 99.7967,
+            "range_pct": 0.0743,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "13:30",
+            "n": 60,
+            "mean_ret_pct": -0.0136,
+            "rel_idx_mean": 99.7744,
+            "range_pct": 0.0895,
+            "win_rate_pct": 28.3
+          },
+          {
+            "hm": "13:35",
+            "n": 60,
+            "mean_ret_pct": 0.0049,
+            "rel_idx_mean": 99.8045,
+            "range_pct": 0.0749,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "13:40",
+            "n": 60,
+            "mean_ret_pct": 0.0063,
+            "rel_idx_mean": 99.8148,
+            "range_pct": 0.073,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "13:45",
+            "n": 60,
+            "mean_ret_pct": 0.0119,
+            "rel_idx_mean": 99.8099,
+            "range_pct": 0.069,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "13:50",
+            "n": 60,
+            "mean_ret_pct": 0.0006,
+            "rel_idx_mean": 99.823,
+            "range_pct": 0.0753,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "13:55",
+            "n": 60,
+            "mean_ret_pct": 0.0038,
+            "rel_idx_mean": 99.8413,
+            "range_pct": 0.0657,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "14:00",
+            "n": 60,
+            "mean_ret_pct": 0.0172,
+            "rel_idx_mean": 99.8664,
+            "range_pct": 0.0859,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "14:05",
+            "n": 60,
+            "mean_ret_pct": 0.0034,
+            "rel_idx_mean": 99.8648,
+            "range_pct": 0.084,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "14:10",
+            "n": 60,
+            "mean_ret_pct": -0.0085,
+            "rel_idx_mean": 99.8549,
+            "range_pct": 0.0796,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "14:15",
+            "n": 60,
+            "mean_ret_pct": 0.0134,
+            "rel_idx_mean": 99.8686,
+            "range_pct": 0.0758,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "14:20",
+            "n": 60,
+            "mean_ret_pct": -0.0053,
+            "rel_idx_mean": 99.8505,
+            "range_pct": 0.0792,
+            "win_rate_pct": 30.0
+          },
+          {
+            "hm": "14:25",
+            "n": 60,
+            "mean_ret_pct": 0.0021,
+            "rel_idx_mean": 99.8454,
+            "range_pct": 0.0787,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:30",
+            "n": 60,
+            "mean_ret_pct": -0.02,
+            "rel_idx_mean": 99.8491,
+            "range_pct": 0.0929,
+            "win_rate_pct": 33.3
+          },
+          {
+            "hm": "14:35",
+            "n": 60,
+            "mean_ret_pct": 0.0174,
+            "rel_idx_mean": 99.8576,
+            "range_pct": 0.0835,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "14:40",
+            "n": 60,
+            "mean_ret_pct": 0.0024,
+            "rel_idx_mean": 99.8508,
+            "range_pct": 0.0715,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.0075,
+            "rel_idx_mean": 99.8371,
+            "range_pct": 0.0858,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0076,
+            "rel_idx_mean": 99.8286,
+            "range_pct": 0.0744,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0048,
+            "rel_idx_mean": 99.8269,
+            "range_pct": 0.082,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0117,
+            "rel_idx_mean": 99.7985,
+            "range_pct": 0.0912,
+            "win_rate_pct": 33.9
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.016,
+            "rel_idx_mean": 99.8083,
+            "range_pct": 0.0887,
+            "win_rate_pct": 49.2
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0085,
+            "rel_idx_mean": 99.8069,
+            "range_pct": 0.0951,
+            "win_rate_pct": 39.0
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": -0.0081,
+            "rel_idx_mean": 99.7782,
+            "range_pct": 0.1031,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.0092,
+            "rel_idx_mean": 99.7887,
+            "range_pct": 0.1149,
+            "win_rate_pct": 46.7
+          }
+        ],
+        "extension_slots": [
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.0075,
+            "rel_idx_mean": 99.8371,
+            "range_pct": 0.0858,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0076,
+            "rel_idx_mean": 99.8286,
+            "range_pct": 0.0744,
+            "win_rate_pct": 35.0
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0048,
+            "rel_idx_mean": 99.8269,
+            "range_pct": 0.082,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0117,
+            "rel_idx_mean": 99.7985,
+            "range_pct": 0.0912,
+            "win_rate_pct": 33.9
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.016,
+            "rel_idx_mean": 99.8083,
+            "range_pct": 0.0887,
+            "win_rate_pct": 49.2
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0085,
+            "rel_idx_mean": 99.8069,
+            "range_pct": 0.0951,
+            "win_rate_pct": 39.0
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": -0.0081,
+            "rel_idx_mean": 99.7782,
+            "range_pct": 0.1031,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.0092,
+            "rel_idx_mean": 99.7887,
+            "range_pct": 0.1149,
+            "win_rate_pct": 46.7
+          }
+        ],
+        "opening_slots": [
+          {
+            "hm": "09:00",
+            "n": 17,
+            "mean_ret_pct": -0.1839,
+            "rel_idx_mean": 99.8161,
+            "range_pct": 0.4338,
+            "win_rate_pct": 17.6
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.0122,
+            "rel_idx_mean": 99.7466,
+            "range_pct": 0.3924,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0048,
+            "rel_idx_mean": 99.7831,
+            "range_pct": 0.2638,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": -0.0211,
+            "rel_idx_mean": 99.8049,
+            "range_pct": 0.2656,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": -0.0037,
+            "rel_idx_mean": 99.8401,
+            "range_pct": 0.2159,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0211,
+            "rel_idx_mean": 99.8767,
+            "range_pct": 0.205,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.0286,
+            "rel_idx_mean": 99.7858,
+            "range_pct": 0.1965,
+            "win_rate_pct": 36.7
+          }
+        ]
+      },
+      "^N225": {
+        "ticker": "^N225",
+        "label": "日経平均 現物指数",
+        "short": "日経現物",
+        "color": "#f59e0b",
+        "has_5m": true,
+        "start": "2026-09-18",
+        "end": "2026-12-18",
+        "n_days": 60,
+        "slots": [
+          {
+            "hm": "09:00",
+            "n": 60,
+            "mean_ret_pct": 0.0296,
+            "rel_idx_mean": 100.0296,
+            "range_pct": 0.6219,
+            "win_rate_pct": 63.3
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.0758,
+            "rel_idx_mean": 99.9589,
+            "range_pct": 0.4842,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0164,
+            "rel_idx_mean": 99.9713,
+            "range_pct": 0.3357,
+            "win_rate_pct": 56.7
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": -0.013,
+            "rel_idx_mean": 99.9564,
+            "range_pct": 0.2993,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": 0.0225,
+            "rel_idx_mean": 99.9786,
+            "range_pct": 0.2725,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0331,
+            "rel_idx_mean": 100.0093,
+            "range_pct": 0.259,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.03,
+            "rel_idx_mean": 99.9775,
+            "range_pct": 0.2572,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "09:35",
+            "n": 60,
+            "mean_ret_pct": -0.0156,
+            "rel_idx_mean": 99.961,
+            "range_pct": 0.2412,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "09:40",
+            "n": 60,
+            "mean_ret_pct": 0.0162,
+            "rel_idx_mean": 99.9735,
+            "range_pct": 0.2242,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "09:45",
+            "n": 60,
+            "mean_ret_pct": 0.0106,
+            "rel_idx_mean": 99.9847,
+            "range_pct": 0.243,
+            "win_rate_pct": 56.7
+          },
+          {
+            "hm": "09:50",
+            "n": 60,
+            "mean_ret_pct": -0.0334,
+            "rel_idx_mean": 99.9524,
+            "range_pct": 0.215,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "09:55",
+            "n": 60,
+            "mean_ret_pct": 0.0238,
+            "rel_idx_mean": 99.977,
+            "range_pct": 0.199,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "10:00",
+            "n": 60,
+            "mean_ret_pct": -0.0489,
+            "rel_idx_mean": 99.9295,
+            "range_pct": 0.2576,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "10:05",
+            "n": 60,
+            "mean_ret_pct": 0.0109,
+            "rel_idx_mean": 99.9379,
+            "range_pct": 0.2203,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "10:10",
+            "n": 60,
+            "mean_ret_pct": -0.0018,
+            "rel_idx_mean": 99.9363,
+            "range_pct": 0.2261,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "10:15",
+            "n": 60,
+            "mean_ret_pct": -0.0318,
+            "rel_idx_mean": 99.9031,
+            "range_pct": 0.2325,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "10:20",
+            "n": 60,
+            "mean_ret_pct": -0.0173,
+            "rel_idx_mean": 99.8838,
+            "range_pct": 0.2097,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "10:25",
+            "n": 60,
+            "mean_ret_pct": 0.0062,
+            "rel_idx_mean": 99.8864,
+            "range_pct": 0.2053,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "10:30",
+            "n": 60,
+            "mean_ret_pct": 0.0029,
+            "rel_idx_mean": 99.8857,
+            "range_pct": 0.2446,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "10:35",
+            "n": 60,
+            "mean_ret_pct": -0.0062,
+            "rel_idx_mean": 99.8767,
+            "range_pct": 0.195,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "10:40",
+            "n": 60,
+            "mean_ret_pct": -0.003,
+            "rel_idx_mean": 99.8732,
+            "range_pct": 0.2039,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "10:45",
+            "n": 60,
+            "mean_ret_pct": -0.0292,
+            "rel_idx_mean": 99.8392,
+            "range_pct": 0.1889,
+            "win_rate_pct": 36.7
+          },
+          {
+            "hm": "10:50",
+            "n": 60,
+            "mean_ret_pct": 0.0104,
+            "rel_idx_mean": 99.8486,
+            "range_pct": 0.188,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "10:55",
+            "n": 60,
+            "mean_ret_pct": -0.0204,
+            "rel_idx_mean": 99.825,
+            "range_pct": 0.1964,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "11:00",
+            "n": 60,
+            "mean_ret_pct": 0.0238,
+            "rel_idx_mean": 99.8458,
+            "range_pct": 0.1954,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "11:05",
+            "n": 60,
+            "mean_ret_pct": -0.0073,
+            "rel_idx_mean": 99.8402,
+            "range_pct": 0.1704,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "11:10",
+            "n": 60,
+            "mean_ret_pct": 0.0073,
+            "rel_idx_mean": 99.8453,
+            "range_pct": 0.1766,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "11:15",
+            "n": 60,
+            "mean_ret_pct": 0.0007,
+            "rel_idx_mean": 99.8488,
+            "range_pct": 0.17,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "11:20",
+            "n": 60,
+            "mean_ret_pct": -0.0004,
+            "rel_idx_mean": 99.8477,
+            "range_pct": 0.1639,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "11:25",
+            "n": 60,
+            "mean_ret_pct": 0.031,
+            "rel_idx_mean": 99.8765,
+            "range_pct": 0.1515,
+            "win_rate_pct": 63.3
+          },
+          {
+            "hm": "12:30",
+            "n": 60,
+            "mean_ret_pct": 0.0129,
+            "rel_idx_mean": 99.8978,
+            "range_pct": 0.2305,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "12:35",
+            "n": 60,
+            "mean_ret_pct": -0.0152,
+            "rel_idx_mean": 99.8799,
+            "range_pct": 0.1983,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "12:40",
+            "n": 60,
+            "mean_ret_pct": 0.0074,
+            "rel_idx_mean": 99.8868,
+            "range_pct": 0.1633,
+            "win_rate_pct": 60.0
+          },
+          {
+            "hm": "12:45",
+            "n": 60,
+            "mean_ret_pct": -0.0051,
+            "rel_idx_mean": 99.8817,
+            "range_pct": 0.1561,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "12:50",
+            "n": 60,
+            "mean_ret_pct": 0.0152,
+            "rel_idx_mean": 99.8943,
+            "range_pct": 0.1547,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "12:55",
+            "n": 60,
+            "mean_ret_pct": 0.0058,
+            "rel_idx_mean": 99.8994,
+            "range_pct": 0.1371,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "13:00",
+            "n": 60,
+            "mean_ret_pct": -0.028,
+            "rel_idx_mean": 99.8702,
+            "range_pct": 0.1477,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "13:05",
+            "n": 60,
+            "mean_ret_pct": -0.004,
+            "rel_idx_mean": 99.8635,
+            "range_pct": 0.1317,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "13:10",
+            "n": 60,
+            "mean_ret_pct": 0.0185,
+            "rel_idx_mean": 99.8799,
+            "range_pct": 0.1317,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "13:15",
+            "n": 60,
+            "mean_ret_pct": -0.005,
+            "rel_idx_mean": 99.8747,
+            "range_pct": 0.132,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "13:20",
+            "n": 60,
+            "mean_ret_pct": 0.0081,
+            "rel_idx_mean": 99.8831,
+            "range_pct": 0.1222,
+            "win_rate_pct": 56.7
+          },
+          {
+            "hm": "13:25",
+            "n": 60,
+            "mean_ret_pct": 0.0125,
+            "rel_idx_mean": 99.895,
+            "range_pct": 0.1227,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "13:30",
+            "n": 60,
+            "mean_ret_pct": -0.0013,
+            "rel_idx_mean": 99.8932,
+            "range_pct": 0.1438,
+            "win_rate_pct": 56.7
+          },
+          {
+            "hm": "13:35",
+            "n": 60,
+            "mean_ret_pct": -0.0039,
+            "rel_idx_mean": 99.8887,
+            "range_pct": 0.12,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "13:40",
+            "n": 60,
+            "mean_ret_pct": 0.0094,
+            "rel_idx_mean": 99.8953,
+            "range_pct": 0.117,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "13:45",
+            "n": 60,
+            "mean_ret_pct": 0.0117,
+            "rel_idx_mean": 99.9051,
+            "range_pct": 0.1092,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "13:50",
+            "n": 60,
+            "mean_ret_pct": -0.0014,
+            "rel_idx_mean": 99.9035,
+            "range_pct": 0.125,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "13:55",
+            "n": 60,
+            "mean_ret_pct": 0.0014,
+            "rel_idx_mean": 99.9066,
+            "range_pct": 0.1127,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "14:00",
+            "n": 60,
+            "mean_ret_pct": 0.0116,
+            "rel_idx_mean": 99.9194,
+            "range_pct": 0.1595,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "14:05",
+            "n": 60,
+            "mean_ret_pct": 0.0191,
+            "rel_idx_mean": 99.9383,
+            "range_pct": 0.129,
+            "win_rate_pct": 63.3
+          },
+          {
+            "hm": "14:10",
+            "n": 60,
+            "mean_ret_pct": -0.0108,
+            "rel_idx_mean": 99.926,
+            "range_pct": 0.1328,
+            "win_rate_pct": 41.7
+          },
+          {
+            "hm": "14:15",
+            "n": 60,
+            "mean_ret_pct": 0.0202,
+            "rel_idx_mean": 99.9428,
+            "range_pct": 0.1361,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "14:20",
+            "n": 60,
+            "mean_ret_pct": -0.0166,
+            "rel_idx_mean": 99.9245,
+            "range_pct": 0.1335,
+            "win_rate_pct": 43.3
+          },
+          {
+            "hm": "14:25",
+            "n": 60,
+            "mean_ret_pct": 0.0097,
+            "rel_idx_mean": 99.9343,
+            "range_pct": 0.1263,
+            "win_rate_pct": 55.0
+          },
+          {
+            "hm": "14:30",
+            "n": 60,
+            "mean_ret_pct": -0.0163,
+            "rel_idx_mean": 99.9166,
+            "range_pct": 0.1343,
+            "win_rate_pct": 46.7
+          },
+          {
+            "hm": "14:35",
+            "n": 60,
+            "mean_ret_pct": 0.0193,
+            "rel_idx_mean": 99.9348,
+            "range_pct": 0.1306,
+            "win_rate_pct": 50.0
+          },
+          {
+            "hm": "14:40",
+            "n": 60,
+            "mean_ret_pct": -0.0083,
+            "rel_idx_mean": 99.9275,
+            "range_pct": 0.1319,
+            "win_rate_pct": 48.3
+          },
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.0169,
+            "rel_idx_mean": 99.9099,
+            "range_pct": 0.1228,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0252,
+            "rel_idx_mean": 99.8834,
+            "range_pct": 0.1144,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0052,
+            "rel_idx_mean": 99.8787,
+            "range_pct": 0.1214,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0126,
+            "rel_idx_mean": 99.9273,
+            "range_pct": 0.1453,
+            "win_rate_pct": 47.5
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.0192,
+            "rel_idx_mean": 99.9437,
+            "range_pct": 0.121,
+            "win_rate_pct": 62.7
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0046,
+            "rel_idx_mean": 99.9374,
+            "range_pct": 0.1208,
+            "win_rate_pct": 52.5
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": -0.0002,
+            "rel_idx_mean": 99.8765,
+            "range_pct": 0.1346,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.002,
+            "rel_idx_mean": 99.8741,
+            "range_pct": 0.1262,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "15:25",
+            "n": 60,
+            "mean_ret_pct": 0.0,
+            "rel_idx_mean": 99.8765,
+            "range_pct": 0.0,
+            "win_rate_pct": 3.3
+          }
+        ],
+        "extension_slots": [
+          {
+            "hm": "14:45",
+            "n": 60,
+            "mean_ret_pct": -0.0169,
+            "rel_idx_mean": 99.9099,
+            "range_pct": 0.1228,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "14:50",
+            "n": 60,
+            "mean_ret_pct": -0.0252,
+            "rel_idx_mean": 99.8834,
+            "range_pct": 0.1144,
+            "win_rate_pct": 38.3
+          },
+          {
+            "hm": "14:55",
+            "n": 60,
+            "mean_ret_pct": -0.0052,
+            "rel_idx_mean": 99.8787,
+            "range_pct": 0.1214,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "15:00",
+            "n": 59,
+            "mean_ret_pct": -0.0126,
+            "rel_idx_mean": 99.9273,
+            "range_pct": 0.1453,
+            "win_rate_pct": 47.5
+          },
+          {
+            "hm": "15:05",
+            "n": 59,
+            "mean_ret_pct": 0.0192,
+            "rel_idx_mean": 99.9437,
+            "range_pct": 0.121,
+            "win_rate_pct": 62.7
+          },
+          {
+            "hm": "15:10",
+            "n": 59,
+            "mean_ret_pct": -0.0046,
+            "rel_idx_mean": 99.9374,
+            "range_pct": 0.1208,
+            "win_rate_pct": 52.5
+          },
+          {
+            "hm": "15:15",
+            "n": 60,
+            "mean_ret_pct": -0.0002,
+            "rel_idx_mean": 99.8765,
+            "range_pct": 0.1346,
+            "win_rate_pct": 51.7
+          },
+          {
+            "hm": "15:20",
+            "n": 60,
+            "mean_ret_pct": 0.002,
+            "rel_idx_mean": 99.8741,
+            "range_pct": 0.1262,
+            "win_rate_pct": 53.3
+          },
+          {
+            "hm": "15:25",
+            "n": 60,
+            "mean_ret_pct": 0.0,
+            "rel_idx_mean": 99.8765,
+            "range_pct": 0.0,
+            "win_rate_pct": 3.3
+          }
+        ],
+        "opening_slots": [
+          {
+            "hm": "09:00",
+            "n": 60,
+            "mean_ret_pct": 0.0296,
+            "rel_idx_mean": 100.0296,
+            "range_pct": 0.6219,
+            "win_rate_pct": 63.3
+          },
+          {
+            "hm": "09:05",
+            "n": 60,
+            "mean_ret_pct": -0.0758,
+            "rel_idx_mean": 99.9589,
+            "range_pct": 0.4842,
+            "win_rate_pct": 45.0
+          },
+          {
+            "hm": "09:10",
+            "n": 60,
+            "mean_ret_pct": 0.0164,
+            "rel_idx_mean": 99.9713,
+            "range_pct": 0.3357,
+            "win_rate_pct": 56.7
+          },
+          {
+            "hm": "09:15",
+            "n": 60,
+            "mean_ret_pct": -0.013,
+            "rel_idx_mean": 99.9564,
+            "range_pct": 0.2993,
+            "win_rate_pct": 40.0
+          },
+          {
+            "hm": "09:20",
+            "n": 60,
+            "mean_ret_pct": 0.0225,
+            "rel_idx_mean": 99.9786,
+            "range_pct": 0.2725,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "09:25",
+            "n": 60,
+            "mean_ret_pct": 0.0331,
+            "rel_idx_mean": 100.0093,
+            "range_pct": 0.259,
+            "win_rate_pct": 58.3
+          },
+          {
+            "hm": "09:30",
+            "n": 60,
+            "mean_ret_pct": -0.03,
+            "rel_idx_mean": 99.9775,
+            "range_pct": 0.2572,
+            "win_rate_pct": 43.3
+          }
+        ]
+      }
+    },
+    "daily_5y_compare": [
+      {
+        "ticker": "1306.T",
+        "label": "市場平均 TOPIX (1306)",
+        "short": "TOPIX",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.0564,
+        "pre5_intraday_pct": -0.0019,
+        "pre5_intraday_win": 49.6,
+        "pre5_range_pct": 1.102,
+        "pre5_vol_ann": 18.6,
+        "post_days": 516,
+        "post_overnight_pct": 0.1082,
+        "post_intraday_pct": -0.019,
+        "post_intraday_win": 45.3,
+        "post_range_pct": 1.18,
+        "post_vol_ann": 21.1
+      },
+      {
+        "ticker": "1321.T",
+        "label": "日経平均 225 (1321)",
+        "short": "日経225",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.0516,
+        "pre5_intraday_pct": 0.0058,
+        "pre5_intraday_win": 49.3,
+        "pre5_range_pct": 1.172,
+        "pre5_vol_ann": 21.0,
+        "post_days": 515,
+        "post_overnight_pct": 0.1071,
+        "post_intraday_pct": 0.0037,
+        "post_intraday_win": 48.7,
+        "post_range_pct": 1.458,
+        "post_vol_ann": 25.9
+      },
+      {
+        "ticker": "1489.T",
+        "label": "日経高配当50 (1489)",
+        "short": "高配当50",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.1302,
+        "pre5_intraday_pct": -0.0414,
+        "pre5_intraday_win": 45.3,
+        "pre5_range_pct": 1.177,
+        "pre5_vol_ann": 19.5,
+        "post_days": 515,
+        "post_overnight_pct": 0.1343,
+        "post_intraday_pct": -0.0293,
+        "post_intraday_win": 45.4,
+        "post_range_pct": 1.217,
+        "post_vol_ann": 19.7
+      },
+      {
+        "ticker": "^N225",
+        "label": "日経平均 現物指数",
+        "short": "日経現物",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.0405,
+        "pre5_intraday_pct": 0.0088,
+        "pre5_intraday_win": 49.9,
+        "pre5_range_pct": 1.188,
+        "pre5_vol_ann": 21.4,
+        "post_days": 516,
+        "post_overnight_pct": 0.09,
+        "post_intraday_pct": 0.008,
+        "post_intraday_win": 49.2,
+        "post_range_pct": 1.616,
+        "post_vol_ann": 26.6
+      },
+      {
+        "ticker": "1631.T",
+        "label": "銀行 (1631)",
+        "short": "銀行",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.1411,
+        "pre5_intraday_pct": -0.0458,
+        "pre5_intraday_win": 46.2,
+        "pre5_range_pct": 1.625,
+        "pre5_vol_ann": 27.5,
+        "post_days": 515,
+        "post_overnight_pct": 0.2059,
+        "post_intraday_pct": -0.0405,
+        "post_intraday_win": 48.3,
+        "post_range_pct": 2.151,
+        "post_vol_ann": 32.2
+      },
+      {
+        "ticker": "1625.T",
+        "label": "電機・精密 (1625)",
+        "short": "電機",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.1129,
+        "pre5_intraday_pct": -0.0457,
+        "pre5_intraday_win": 46.2,
+        "pre5_range_pct": 1.249,
+        "pre5_vol_ann": 24.0,
+        "post_days": 515,
+        "post_overnight_pct": 0.1501,
+        "post_intraday_pct": -0.0383,
+        "post_intraday_win": 49.3,
+        "post_range_pct": 1.849,
+        "post_vol_ann": 31.9
+      },
+      {
+        "ticker": "1629.T",
+        "label": "商社・卸売 (1629)",
+        "short": "商社",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.1419,
+        "pre5_intraday_pct": -0.046,
+        "pre5_intraday_win": 44.3,
+        "pre5_range_pct": 1.287,
+        "pre5_vol_ann": 24.5,
+        "post_days": 516,
+        "post_overnight_pct": 0.199,
+        "post_intraday_pct": -0.0957,
+        "post_intraday_win": 42.4,
+        "post_range_pct": 1.843,
+        "post_vol_ann": 24.4
+      },
+      {
+        "ticker": "1617.T",
+        "label": "食品 (1617)",
+        "short": "食品",
+        "pre5_days": 1222,
+        "pre5_overnight_pct": 0.086,
+        "pre5_intraday_pct": -0.0497,
+        "pre5_intraday_win": 42.4,
+        "pre5_range_pct": 0.902,
+        "pre5_vol_ann": 16.3,
+        "post_days": 515,
+        "post_overnight_pct": 0.0903,
+        "post_intraday_pct": -0.0317,
+        "post_intraday_win": 47.2,
+        "post_range_pct": 1.202,
+        "post_vol_ann": 17.5
       }
     ]
   }

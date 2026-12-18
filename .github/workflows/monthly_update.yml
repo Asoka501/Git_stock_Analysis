@@ -34,7 +34,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run quant analysis (4-window, forecast, zodiac 12y, NISA watch, 10 charts)
+      - name: Run quant analysis (4-window, forecast, zodiac 12y, intraday, NISA watch, 11 charts)
         run: |
           python scripts/run_analysis.py
 
@@ -51,19 +51,20 @@ jobs:
           qlib_files = list(Path("data/processed/qlib_csv").glob("*.csv"))
           charts = list(Path("charts").glob("*.png"))
 
-          for name in ["web_payload.json", "nisa_watch.json", "forecast.json", "zodiac.json", "dashboard_data.json", "lgbm_summary.json"]:
+          for name in ["web_payload.json", "nisa_watch.json", "forecast.json", "zodiac.json", "intraday.json", "dashboard_data.json", "lgbm_summary.json"]:
               txt = (Path("data/processed") / name).read_text(encoding="utf-8")
               json.loads(txt, parse_constant=reject_const)
 
           payload = json.loads(Path("data/processed/web_payload.json").read_text(encoding="utf-8"), parse_constant=reject_const)
           assert Path("data/processed/web_payload.js").exists(), "web_payload.js missing"
-          assert len(raw_files) >= 27, f"Too few raw CSVs: {len(raw_files)}"
+          assert len(raw_files) >= 35, f"Too few raw CSVs: {len(raw_files)}"
           assert len(qlib_files) >= 24, f"Too few Qlib CSVs: {len(qlib_files)}"
-          assert len(charts) >= 10, f"Too few charts: {len(charts)}"
+          assert len(charts) >= 11, f"Too few charts: {len(charts)}"
           assert set(payload.get("windows", {}).keys()) == {"all", "5y", "3y", "1y"}, "4 windows missing"
           assert len(payload.get("nisa_watch", {}).get("items", [])) >= 7, "NISA watchlist incomplete"
           assert len(payload.get("forecast", {}).get("ranking", [])) >= 15, "Forecast incomplete"
           assert len(payload.get("zodiac", {}).get("zodiac_stats", [])) == 12, "Zodiac 12 branches missing"
+          assert len(payload.get("intraday", {}).get("targets", [])) >= 4, "Intraday targets missing"
           print(f"Validation PASSED: raw={len(raw_files)}, charts={len(charts)}, end={payload['meta']['end']}")
           EOF
 
