@@ -840,10 +840,53 @@
         </div>
       </div>
 
-      <!-- 対象銘柄切替ボタン -->
+      <!-- 対象銘柄切替ボタン（主要＋全21銘柄プルダウン） -->
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold text-slate-400 mr-1">対象銘柄:</span>
+        <span class="text-xs font-semibold text-slate-400 mr-1">個別表示:</span>
         <div id="idTickerBtns" class="flex flex-wrap gap-2"></div>
+        <select id="idTickerSelect" class="ml-auto px-3 py-1.5 rounded-lg bg-quantBg border border-slate-600 text-xs text-white focus:outline-none focus:border-cyan-400"></select>
+      </div>
+
+      <!-- 全17業種 × 時間帯ヒートマップ（1日のセクター別傾向一覧） -->
+      <div class="rounded-xl bg-quantCard border border-cyan-500/35 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">全17業種 × 時間帯ヒートマップ（1日のセクター別クセ早見表）</h3>
+            <p class="text-xs text-slate-400 mt-0.5">行をクリックすると下の個別グラフに即反映されます。緑色＝上がりやすい時間帯、赤色＝押し目になりやすい時間帯。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder">
+              <button data-idera="post" class="id-era-btn active px-2.5 py-1 rounded-md text-xs font-bold bg-cyan-500 text-slate-950 transition">15:30終了時代</button>
+              <button data-idera="pre" class="id-era-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">15:00終了時代</button>
+            </div>
+            <div class="inline-flex rounded-lg bg-quantBg p-1 border border-quantBorder">
+              <button data-idhm="mean_pct" class="id-hm-btn active px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition">騰落率(%)</button>
+              <button data-idhm="win_rate_pct" class="id-hm-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">勝率(%)</button>
+              <button data-idhm="range_pct" class="id-hm-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">値幅(%)</button>
+            </div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="idSectorHeatmapTable" class="w-full text-xs border-separate border-spacing-1"></table>
+        </div>
+      </div>
+
+      <!-- セクター別 1日の平均値動きカーブ重ね合わせ（15:30時代） -->
+      <div class="rounded-xl bg-quantCard border border-quantBorder p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white">セクター別 1日の平均値動きカーブ比較（15:30終了時代・前日終値=100）</h3>
+            <p class="text-xs text-slate-400 mt-0.5">業種ごとの「夜間ギャップの強さ」「寄り天か寄り底か」「14時〜15時台の強弱」を一目で比較。</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-idgrp="featured" class="id-grp-btn active px-2.5 py-1 rounded-lg border border-blue-500 bg-blue-500/20 text-xs font-medium text-blue-200 transition">注目業種 (鉄鋼・銀行・商社・エネ・情報通信)</button>
+            <button data-idgrp="defensive" class="id-grp-btn px-2.5 py-1 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">守り・内需 (食品・医薬・小売・電力・運輸)</button>
+            <button data-idgrp="cyclical" class="id-grp-btn px-2.5 py-1 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition">景気・外需 (自動車・機械・電機・素材・不動産)</button>
+          </div>
+        </div>
+        <div class="relative w-full h-[360px] bg-quantBg/70 rounded-xl border border-quantBorder/80 p-3">
+          <canvas id="intradaySectorCurvesChart"></canvas>
+        </div>
       </div>
 
       <!-- 時間帯別サマリーKPI 4枚 -->
@@ -1278,6 +1321,9 @@
     let currentIdTicker = '1306.T';
     let currentIdMetric = 'mean_pct';
     let currentId5mTicker = '1306.T';
+    let currentIdEra = 'post';
+    let currentIdHmMetric = 'mean_pct';
+    let currentIdGrp = 'featured';
 
     function getWin() {
       return (DATA.windows && DATA.windows[currentWindow]) ? DATA.windows[currentWindow] : DATA;
@@ -1338,6 +1384,7 @@
         initNextZodiacPathChart();
         initNextZodiacSecChart();
       } else if (currentTab === 'intraday') {
+        initIntradaySectorCurvesChart();
         initIntradayHourlyChart();
         initIntradayDayCurveChart();
         initIntraday5mChart();
@@ -2673,6 +2720,19 @@
     // =========================================================
     // TAB 7: ⏱️ 1日の時間帯別アナリシス (15:00 vs 15:30)
     // =========================================================
+    function selectIntradayTicker(ticker) {
+      if (!DATA?.intraday?.hourly?.[ticker]) return;
+      currentIdTicker = ticker;
+      const sel = document.getElementById('idTickerSelect');
+      if (sel) sel.value = ticker;
+      document.querySelectorAll('.id-ticker-btn').forEach(x => x.classList.toggle('active', x.dataset.idticker === currentIdTicker));
+      updateIntradayHourlyViews();
+      if (currentTab === 'intraday') {
+        initIntradayHourlyChart();
+        initIntradayDayCurveChart();
+      }
+    }
+
     function renderIntradayStatic() {
       const id = DATA.intraday;
       if (!id) return;
@@ -2681,26 +2741,63 @@
       document.getElementById('idLimitsNote').textContent = id.data_limits_note;
       document.getElementById('id5mSub').textContent = `直近5分足期間: ${id.fivemin_span}（9:00始値 = 100.00 / 黄色帯＝延長30分枠 15:00〜15:30）`;
       document.getElementById('idDaily5ySub').textContent =
-        `日足5年比較：15:00時代 [${id.daily_5y_pre_span}] vs 15:30時代 [${id.daily_5y_post_span}]。夜間（前日終値→9:00始値）と日中（9:00始値→大引け）に分解比較。`;
+        `日足5年比較：15:00時代 [${id.daily_5y_pre_span}] vs 15:30時代 [${id.daily_5y_post_span}]。全21銘柄（指数4＋東証17業種）を夜間と日中に分解比較。`;
 
-      // 対象銘柄ボタン生成
+      // 代表6銘柄クイックボタン ＋ 全21銘柄プルダウン
+      const quickKeys = ['1306.T', '1321.T', '1489.T', '1631.T', '1629.T', '1623.T'];
       const tWrap = document.getElementById('idTickerBtns');
       tWrap.innerHTML = '';
-      (id.targets || []).forEach(t => {
+      (id.targets || []).filter(t => quickKeys.includes(t.ticker)).forEach(t => {
         const b = document.createElement('button');
         b.dataset.idticker = t.ticker;
         b.className = `id-ticker-btn ${t.ticker === currentIdTicker ? 'active' : ''} px-3 py-1.5 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition`;
-        b.textContent = t.label;
-        b.addEventListener('click', () => {
-          currentIdTicker = t.ticker;
-          document.querySelectorAll('.id-ticker-btn').forEach(x => x.classList.toggle('active', x.dataset.idticker === currentIdTicker));
-          updateIntradayHourlyViews();
-          if (currentTab === 'intraday') {
-            initIntradayHourlyChart();
-            initIntradayDayCurveChart();
-          }
-        });
+        b.textContent = t.short;
+        b.addEventListener('click', () => selectIntradayTicker(t.ticker));
         tWrap.appendChild(b);
+      });
+
+      const sel = document.getElementById('idTickerSelect');
+      if (sel) {
+        sel.innerHTML = (id.targets || []).map(t => `<option value="${t.ticker}">[${t.group || '業種'}] ${t.label}</option>`).join('');
+        sel.value = currentIdTicker;
+        sel.onchange = (e) => selectIntradayTicker(e.target.value);
+      }
+
+      // セクターヒートマップ切替ボタン（時代 / 指標）
+      document.querySelectorAll('.id-era-btn').forEach(btn => {
+        btn.onclick = () => {
+          currentIdEra = btn.dataset.idera;
+          document.querySelectorAll('.id-era-btn').forEach(x => {
+            x.className = x.dataset.idera === currentIdEra
+              ? 'id-era-btn active px-2.5 py-1 rounded-md text-xs font-bold bg-cyan-500 text-slate-950 transition'
+              : 'id-era-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition';
+          });
+          renderIntradaySectorHeatmap();
+        };
+      });
+      document.querySelectorAll('.id-hm-btn').forEach(btn => {
+        btn.onclick = () => {
+          currentIdHmMetric = btn.dataset.idhm;
+          document.querySelectorAll('.id-hm-btn').forEach(x => {
+            x.className = x.dataset.idhm === currentIdHmMetric
+              ? 'id-hm-btn active px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition'
+              : 'id-hm-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition';
+          });
+          renderIntradaySectorHeatmap();
+        };
+      });
+
+      // セクターカーブ プリセット切替
+      document.querySelectorAll('.id-grp-btn').forEach(btn => {
+        btn.onclick = () => {
+          currentIdGrp = btn.dataset.idgrp;
+          document.querySelectorAll('.id-grp-btn').forEach(x => {
+            x.className = x.dataset.idgrp === currentIdGrp
+              ? 'id-grp-btn active px-2.5 py-1 rounded-lg border border-blue-500 bg-blue-500/20 text-xs font-medium text-blue-200 transition'
+              : 'id-grp-btn px-2.5 py-1 rounded-lg border border-quantBorder bg-quantBg text-xs font-medium text-slate-300 hover:border-slate-500 transition';
+          });
+          if (currentTab === 'intraday') initIntradaySectorCurvesChart();
+        };
       });
 
       // 5分足対象銘柄ボタン
@@ -2732,24 +2829,140 @@
         };
       });
 
-      // 日足5年比較テーブル
+      // 日足5年比較テーブル（全21銘柄）
       document.getElementById('idDaily5yBody').innerHTML = (id.daily_5y_compare || []).map(r => {
         const rngDiff = r.post_range_pct - r.pre5_range_pct;
+        const isBench = ['1306.T', '1321.T', '1489.T', '^N225'].includes(r.ticker);
         return `
-          <tr class="hover:bg-quantCardHover/60">
-            <td class="py-2.5 px-2 font-medium text-white whitespace-nowrap">${r.label}</td>
-            <td class="py-2.5 px-2 text-right num ${r.pre5_overnight_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.pre5_overnight_pct >= 0 ? '+' : ''}${r.pre5_overnight_pct.toFixed(3)}%</td>
-            <td class="py-2.5 px-2 text-right num ${r.pre5_intraday_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.pre5_intraday_pct >= 0 ? '+' : ''}${r.pre5_intraday_pct.toFixed(3)}%</td>
-            <td class="py-2.5 px-2 text-right num text-slate-300">${r.pre5_range_pct.toFixed(2)}%</td>
-            <td class="py-2.5 px-2 text-right num font-semibold ${r.post_overnight_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.post_overnight_pct >= 0 ? '+' : ''}${r.post_overnight_pct.toFixed(3)}%</td>
-            <td class="py-2.5 px-2 text-right num font-semibold ${r.post_intraday_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.post_intraday_pct >= 0 ? '+' : ''}${r.post_intraday_pct.toFixed(3)}%</td>
-            <td class="py-2.5 px-2 text-right num font-semibold text-cyan-300">${r.post_range_pct.toFixed(2)}%</td>
-            <td class="py-2.5 px-2 text-right num font-bold ${rngDiff >= 0 ? 'text-amber-300' : 'text-emerald-300'}">${rngDiff >= 0 ? '+' : ''}${rngDiff.toFixed(2)}pt</td>
+          <tr class="hover:bg-quantCardHover/60 cursor-pointer ${isBench ? 'bg-slate-800/35' : ''}" onclick="selectIntradayTicker('${r.ticker}')">
+            <td class="py-2 px-2 font-medium text-white whitespace-nowrap">${r.label}</td>
+            <td class="py-2 px-2 text-right num ${r.pre5_overnight_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.pre5_overnight_pct >= 0 ? '+' : ''}${r.pre5_overnight_pct.toFixed(3)}%</td>
+            <td class="py-2 px-2 text-right num ${r.pre5_intraday_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.pre5_intraday_pct >= 0 ? '+' : ''}${r.pre5_intraday_pct.toFixed(3)}%</td>
+            <td class="py-2 px-2 text-right num text-slate-300">${r.pre5_range_pct.toFixed(2)}%</td>
+            <td class="py-2 px-2 text-right num font-semibold ${r.post_overnight_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.post_overnight_pct >= 0 ? '+' : ''}${r.post_overnight_pct.toFixed(3)}%</td>
+            <td class="py-2 px-2 text-right num font-semibold ${r.post_intraday_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.post_intraday_pct >= 0 ? '+' : ''}${r.post_intraday_pct.toFixed(3)}%</td>
+            <td class="py-2 px-2 text-right num font-semibold text-cyan-300">${r.post_range_pct.toFixed(2)}%</td>
+            <td class="py-2 px-2 text-right num font-bold ${rngDiff >= 0 ? 'text-amber-300' : 'text-emerald-300'}">${rngDiff >= 0 ? '+' : ''}${rngDiff.toFixed(2)}pt</td>
           </tr>
         `;
       }).join('');
 
+      renderIntradaySectorHeatmap();
       updateIntradayHourlyViews();
+    }
+
+    function renderIntradaySectorHeatmap() {
+      const id = DATA?.intraday;
+      if (!id) return;
+      const table = document.getElementById('idSectorHeatmapTable');
+      if (!table) return;
+      const slots = id.hourly_slots;
+      const eraKey = currentIdEra;
+      const mKey = currentIdHmMetric;
+      const eraLabel = eraKey === 'post' ? '15:30終了時代' : '15:00終了時代';
+
+      let html = `<thead><tr><th class="text-left py-2 px-2 text-slate-400 font-semibold min-w-[140px]">銘柄・業種 (${eraLabel})</th>`;
+      slots.forEach(s => {
+        html += `<th class="py-2 px-1 text-center text-slate-400 font-semibold whitespace-nowrap">${s.short}</th>`;
+      });
+      html += `</tr></thead><tbody>`;
+
+      (id.targets || []).forEach(t => {
+        const h = id.hourly[t.ticker];
+        if (!h) return;
+        const slotMap = h[eraKey] || {};
+        const isBench = t.group === '指数';
+        html += `<tr class="cursor-pointer" onclick="selectIntradayTicker('${t.ticker}'); document.getElementById('intradayHourlyChart').scrollIntoView({behavior:'smooth', block:'center'});">`;
+        html += `<td class="py-1.5 px-2 whitespace-nowrap bg-quantBg/80 rounded ${isBench ? 'text-cyan-200 font-bold' : 'text-slate-200 font-medium'} hover:text-white">${t.short}</td>`;
+
+        slots.forEach(s => {
+          const st = slotMap[s.key];
+          if (!st || st[mKey] === null || st[mKey] === undefined) {
+            html += `<td class="num text-center py-1.5 px-1 rounded text-slate-600 bg-quantBg/40">—</td>`;
+            return;
+          }
+          const v = st[mKey];
+          let bg = 'rgba(30,41,59,0.5)';
+          let txt = '';
+          let tc = 'text-slate-200';
+          if (mKey === 'mean_pct') {
+            const cap = s.key === 'overnight' ? 0.18 : 0.06;
+            bg = getHeatColor(v, cap);
+            txt = `${v >= 0 ? '+' : ''}${v.toFixed(3)}`;
+            if (Math.abs(v) > cap * 0.55) tc = 'text-white font-bold';
+          } else if (mKey === 'win_rate_pct') {
+            bg = getHeatColor(v - 50.0, 12.0);
+            txt = `${v.toFixed(1)}%`;
+            if (Math.abs(v - 50.0) > 6.0) tc = 'text-white font-bold';
+          } else {
+            const ratio = Math.min(v / 1.1, 1.0);
+            bg = `rgba(56, 189, 248, ${(0.10 + ratio * 0.58).toFixed(2)})`;
+            txt = `${v.toFixed(2)}%`;
+            if (v > 0.65) tc = 'text-white font-bold';
+          }
+          html += `<td class="hm-cell num text-center py-1.5 px-1 rounded ${tc}" style="background:${bg}" title="${t.label} ${s.label}: ${txt}">${txt}</td>`;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody>`;
+      table.innerHTML = html;
+    }
+
+    function initIntradaySectorCurvesChart() {
+      const id = DATA?.intraday;
+      if (!id) return;
+      const ctx = document.getElementById('intradaySectorCurvesChart')?.getContext('2d');
+      if (!ctx) return;
+      if (charts.intradaySectorCurves) charts.intradaySectorCurves.destroy();
+
+      const groups = {
+        featured: ['1306.T', '1623.T', '1631.T', '1629.T', '1618.T', '1626.T'],
+        defensive: ['1306.T', '1617.T', '1621.T', '1630.T', '1627.T', '1628.T'],
+        cyclical: ['1306.T', '1622.T', '1624.T', '1625.T', '1620.T', '1633.T']
+      };
+      const keys = groups[currentIdGrp] || groups.featured;
+
+      const datasets = keys.filter(k => id.hourly[k]).map(k => {
+        const h = id.hourly[k];
+        const isBench = k === '1306.T';
+        return {
+          label: h.short,
+          data: h.curve_post,
+          borderColor: h.color,
+          backgroundColor: h.color,
+          borderDash: isBench ? [6, 4] : [],
+          borderWidth: isBench ? 2.6 : 2.3,
+          pointRadius: 3,
+          tension: 0.2
+        };
+      });
+
+      charts.intradaySectorCurves = new Chart(ctx, {
+        type: 'line',
+        data: { labels: id.curve_labels, datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  if (ctx.parsed.y === null) return null;
+                  const diff = ctx.parsed.y - 100.0;
+                  return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)} (${diff >= 0 ? '+' : ''}${diff.toFixed(3)}%)`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: (ctx) => ctx.tick && Math.abs(ctx.tick.value - 100) < 0.0005 ? 'rgba(248, 250, 252, 0.45)' : 'rgba(30, 41, 59, 0.7)' },
+              ticks: { callback: v => v.toFixed(2) }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
     }
 
     function updateIntradayHourlyViews() {

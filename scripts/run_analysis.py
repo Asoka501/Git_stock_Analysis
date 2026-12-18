@@ -1424,14 +1424,27 @@ def analyze_zodiac_cycle(close_df: pd.DataFrame):
 
 
 INTRADAY_TARGETS = [
-    {"ticker": "1306.T", "label": "市場平均 TOPIX (1306)", "short": "TOPIX", "color": "#f8fafc", "has_5m": True},
-    {"ticker": "1321.T", "label": "日経平均 225 (1321)", "short": "日経225", "color": "#3b82f6", "has_5m": True},
-    {"ticker": "1489.T", "label": "日経高配当50 (1489)", "short": "高配当50", "color": "#10b981", "has_5m": True},
-    {"ticker": "^N225",  "label": "日経平均 現物指数",    "short": "日経現物", "color": "#f59e0b", "has_5m": True},
-    {"ticker": "1631.T", "label": "銀行 (1631)",           "short": "銀行",    "color": "#f43f5e", "has_5m": False},
-    {"ticker": "1625.T", "label": "電機・精密 (1625)",     "short": "電機",    "color": "#06b6d4", "has_5m": False},
-    {"ticker": "1629.T", "label": "商社・卸売 (1629)",     "short": "商社",    "color": "#22c55e", "has_5m": False},
-    {"ticker": "1617.T", "label": "食品 (1617)",           "short": "食品",    "color": "#a855f7", "has_5m": False},
+    {"ticker": "1306.T", "label": "市場平均 TOPIX (1306)", "short": "TOPIX", "group": "指数", "color": "#f8fafc", "has_5m": True},
+    {"ticker": "1321.T", "label": "日経平均 225 (1321)", "short": "日経225", "group": "指数", "color": "#3b82f6", "has_5m": True},
+    {"ticker": "1489.T", "label": "日経高配当50 (1489)", "short": "高配当50", "group": "指数", "color": "#10b981", "has_5m": True},
+    {"ticker": "^N225",  "label": "日経平均 現物指数",    "short": "日経現物", "group": "指数", "color": "#f59e0b", "has_5m": True},
+    {"ticker": "1617.T", "label": "食品 (1617)",           "short": "食品", "group": "業種", "color": "#22c55e", "has_5m": False},
+    {"ticker": "1618.T", "label": "エネルギー資源 (1618)", "short": "エネルギー資源", "group": "業種", "color": "#f97316", "has_5m": False},
+    {"ticker": "1619.T", "label": "建設・資材 (1619)",     "short": "建設・資材", "group": "業種", "color": "#84cc16", "has_5m": False},
+    {"ticker": "1620.T", "label": "素材・化学 (1620)",     "short": "素材・化学", "group": "業種", "color": "#14b8a6", "has_5m": False},
+    {"ticker": "1621.T", "label": "医薬品 (1621)",         "short": "医薬品", "group": "業種", "color": "#38bdf8", "has_5m": False},
+    {"ticker": "1622.T", "label": "自動車・輸送機 (1622)", "short": "自動車・輸送機", "group": "業種", "color": "#6366f1", "has_5m": False},
+    {"ticker": "1623.T", "label": "鉄鋼・非鉄 (1623)",     "short": "鉄鋼・非鉄", "group": "業種", "color": "#ef4444", "has_5m": False},
+    {"ticker": "1624.T", "label": "機械 (1624)",           "short": "機械", "group": "業種", "color": "#06b6d4", "has_5m": False},
+    {"ticker": "1625.T", "label": "電機・精密 (1625)",     "short": "電機・精密", "group": "業種", "color": "#3b82f6", "has_5m": False},
+    {"ticker": "1626.T", "label": "情報通信・サービス (1626)", "short": "情報通信・サービス", "group": "業種", "color": "#f59e0b", "has_5m": False},
+    {"ticker": "1627.T", "label": "電力・ガス (1627)",     "short": "電力・ガス", "group": "業種", "color": "#64748b", "has_5m": False},
+    {"ticker": "1628.T", "label": "運輸・物流 (1628)",     "short": "運輸・物流", "group": "業種", "color": "#94a3b8", "has_5m": False},
+    {"ticker": "1629.T", "label": "商社・卸売 (1629)",     "short": "商社・卸売", "group": "業種", "color": "#10b981", "has_5m": False},
+    {"ticker": "1630.T", "label": "小売 (1630)",           "short": "小売", "group": "業種", "color": "#ec4899", "has_5m": False},
+    {"ticker": "1631.T", "label": "銀行 (1631)",           "short": "銀行", "group": "業種", "color": "#f43f5e", "has_5m": False},
+    {"ticker": "1632.T", "label": "金融(除く銀行) (1632)", "short": "金融(除く銀行)", "group": "業種", "color": "#a855f7", "has_5m": False},
+    {"ticker": "1633.T", "label": "不動産 (1633)",         "short": "不動産", "group": "業種", "color": "#eab308", "has_5m": False},
 ]
 
 HOURLY_SLOTS = [
@@ -1554,18 +1567,18 @@ def analyze_intraday_patterns(ohlcv_daily: dict):
                 pre_slots[k] = calc_slot_stats(sub_pre["ret_oc"], sub_pre["range_pct"])
                 post_slots[k] = calc_slot_stats(sub_post["ret_oc"], sub_post["range_pct"])
 
-            if t in ("1306.T", "1321.T", "1489.T", "^N225"):
-                flat_hourly_rows.append({
-                    "ticker": t,
-                    "label": meta["short"],
-                    "slot": sl["label"],
-                    "pre_mean_pct": pre_slots[k]["mean_pct"] if pre_slots[k] else None,
-                    "pre_win_pct": pre_slots[k]["win_rate_pct"] if pre_slots[k] else None,
-                    "pre_range_pct": pre_slots[k]["range_pct"] if pre_slots[k] else None,
-                    "post_mean_pct": post_slots[k]["mean_pct"] if post_slots[k] else None,
-                    "post_win_pct": post_slots[k]["win_rate_pct"] if post_slots[k] else None,
-                    "post_range_pct": post_slots[k]["range_pct"] if post_slots[k] else None,
-                })
+            flat_hourly_rows.append({
+                "ticker": t,
+                "label": meta["short"],
+                "group": meta.get("group", "業種"),
+                "slot": sl["label"],
+                "pre_mean_pct": pre_slots[k]["mean_pct"] if pre_slots[k] else None,
+                "pre_win_pct": pre_slots[k]["win_rate_pct"] if pre_slots[k] else None,
+                "pre_range_pct": pre_slots[k]["range_pct"] if pre_slots[k] else None,
+                "post_mean_pct": post_slots[k]["mean_pct"] if post_slots[k] else None,
+                "post_win_pct": post_slots[k]["win_rate_pct"] if post_slots[k] else None,
+                "post_range_pct": post_slots[k]["range_pct"] if post_slots[k] else None,
+            })
 
         # Build average cumulative 1-day intraday curve (prev close = 100.000)
         def build_day_curve(slot_dict: dict, include_15: bool):
@@ -1702,7 +1715,10 @@ def analyze_intraday_patterns(ohlcv_daily: dict):
         "daily_5y_pre_span": "2019-11-05 〜 2024-11-01 (過去5年)",
         "daily_5y_post_span": f"2024-11-05 〜 {topix_h.get('post_end')}",
         "default_ticker": "1306.T",
-        "targets": [{"ticker": m["ticker"], "label": m["label"], "short": m["short"], "has_5m": m["has_5m"]} for m in INTRADAY_TARGETS if m["ticker"] in hourly_by_ticker],
+        "targets": [
+            {"ticker": m["ticker"], "label": m["label"], "short": m["short"], "group": m.get("group", "業種"), "color": m["color"], "has_5m": m["has_5m"]}
+            for m in INTRADAY_TARGETS if m["ticker"] in hourly_by_ticker
+        ],
         "hourly": hourly_by_ticker,
         "fivemin": fivemin_by_ticker,
         "daily_5y_compare": daily_5y_compare,
